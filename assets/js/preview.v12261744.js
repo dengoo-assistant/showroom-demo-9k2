@@ -1,6 +1,6 @@
-import { brand } from './brand/index.v12261741.js';
-import * as cart from './store.v12261741.js';
-import { esc, money, toast, pieceCount } from './ui.v12261741.js';
+import { brand } from './brand/index.v12261744.js';
+import * as cart from './store.v12261744.js';
+import { esc, money, toast, pieceCount, icons } from './ui.v12261744.js';
 
 const P = () => brand.ui;
 const T = () => brand.theme;
@@ -80,7 +80,7 @@ function paintList() {
       <span class="pv-num">${arNum(i + 1)}</span>
       <span class="pv-rn">${esc(it.p.name)}<em>${arNum(w)}×${arNum(d)} ${esc(P().cm)} · ${money(it.p.price)}</em></span>
       <button class="pv-ib" data-pv-rot="${i}" aria-label="${esc(P().previewRotate)}">${IC.rot}</button>
-      <button class="pv-ib" data-pv-del="${i}" aria-label="${esc(P().previewRemove)}">${IC.del}</button>
+      <button class="pv-ib" data-pv-del="${i}" aria-label="${esc(P().previewRemove)}" title="${esc(P().previewRemove)}">${icons.trash}</button>
     </li>`;
   }).join('');
   const sum = document.querySelector('[data-pv-sum]');
