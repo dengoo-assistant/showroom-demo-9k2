@@ -25,7 +25,7 @@ function roomBuilder(room, items) {
     <div class="b-list">
       ${items.map(i => `<label class="b-item"><input type="checkbox" data-bpick="${i.id}" ${i.price ? 'checked' : ''}>
         <span class="b-name">${esc(i.name)}</span>
-        <span class="b-price">${i.price ? money(i.price) : esc(U.priceOnRequest)}</span></label>`).join('')}
+        <span class="b-price">${money(i.price)}</span></label>`).join('')}
     </div>
     <div class="b-foot">
       <div class="b-sum">
@@ -106,7 +106,7 @@ export function card(p) {
     <div class="card-body">
       <h3>${esc(p.name)}</h3>
       <span class="meta">${esc(roomOf(p.room).title)} · ${p.specs.width}×${p.specs.depth} ${esc(U.cm)}</span>
-      <span class="card-price">${p.price ? money(p.price) : `<span>${esc(U.priceOnRequest)}</span>`}</span>
+      <span class="card-price">${money(p.price)}</span>
     </div>
   </a>`;
 }
@@ -434,7 +434,7 @@ export function viewProduct(slug) {
         <h1 class="h-lg">${esc(p.name)}</h1>
         <p class="lead">${esc(p.summary)}</p>
       </div>
-      <div class="pdp-price">${p.price ? money(p.price) : `<span style="font-size:1rem;color:rgba(12,11,10,.55)">${esc(U.priceOnRequest)}</span>`}</div>
+      <div class="pdp-price">${money(p.price)}</div>
       ${p.priceNote ? `<span class="dim" style="font-size:.78rem;margin-top:-.9rem">${esc(p.priceNote)}</span>` : ''}
       ${instLine(p.price)}
       <div class="spec-table">
@@ -485,7 +485,8 @@ export function viewCart() {
         <img src="${i.image}" alt="">
         <div class="li"><b>${esc(i.name)}</b>
           <small>${[i.finish, i.size, i.room].filter(Boolean).map(esc).join(' · ')}</small>
-          <span style="font-size:.85rem">${i.price ? money(i.price) : `<span class="dim">${esc(U.priceOnRequest)}</span>`}</span>
+          <span style="font-size:.85rem">${money(i.price)}</span>
+          ${i.priceNote ? `<span class="est-note">${esc(i.priceNote)}</span>` : ''}
         </div>
         <div class="lr">
           <div class="qty"><button data-line-q="${i.key}" data-d="-1">−</button><span>${i.qty}</span><button data-line-q="${i.key}" data-d="1">+</button></div>
@@ -500,8 +501,9 @@ export function viewCart() {
     </div>
     <aside class="summary">
       <h3 class="h-md">${esc(U.orderSummary)}</h3>
-      <div class="row" style="justify-content:space-between"><span>${esc(U.total)}</span><b>${cart.hasPriced() ? money(cart.total()) : esc(U.priceOnRequest)}</b></div>
-      ${cart.hasPriced() ? instLine(cart.total()) : ''}
+      <div class="row" style="justify-content:space-between"><span>${esc(U.total)}</span><b>${money(cart.total())}</b></div>
+      ${items.some(i => i.priceNote) ? `<p class="est-note" style="margin:-.4rem 0 .2rem">${esc(items.find(i => i.priceNote).priceNote)}</p>` : ''}
+      ${instLine(cart.total())}
       ${warrantyStrip()}
       <p style="font-size:.78rem;opacity:.6">${esc(U.deliveryNote)} · ${esc(U.warranty)}</p>
       <a class="btn btn-dark btn-block" href="#/checkout">${esc(U.checkout)}</a>
@@ -542,8 +544,9 @@ export function viewCheckout() {
     </div>
     <aside class="summary">
       <h3 class="h-md">${esc(U.orderSummary)}</h3>
-      ${items.map(i => `<div class="row" style="justify-content:space-between;font-size:.85rem"><span>${esc(i.name)} × ${i.qty}</span><span>${i.price ? money(i.price * i.qty) : `<span class="dim">${esc(U.askPrice)}</span>`}</span></div>`).join('')}
-      <div class="row big" style="justify-content:space-between"><span>${esc(U.total)}</span><b>${cart.hasPriced() ? money(cart.total()) : esc(U.priceOnRequest)}</b></div>
+      ${items.map(i => `<div class="row" style="justify-content:space-between;font-size:.85rem"><span>${esc(i.name)} × ${i.qty}</span><span>${money(i.price * i.qty)}</span></div>`).join('')}
+      <div class="row big" style="justify-content:space-between"><span>${esc(U.total)}</span><b>${money(cart.total())}</b></div>
+      ${items.some(i => i.priceNote) ? `<p class="est-note">${esc(items.find(i => i.priceNote).priceNote)}</p>` : ''}
     </aside>
   </section>`;
 }

@@ -40,7 +40,7 @@ export function orderText(order = {}) {
     if (i.finish) meta.push(`تشطيب: ${i.finish}`);
     if (i.size) meta.push(`مقاس: ${i.size}`);
     if (i.room) meta.push(`غرفة: ${i.room}`);
-    const price = i.price ? money(i.price * i.qty) : brand.ui.priceOnRequest;
+    const price = i.price ? money(i.price * i.qty) : '—';
     return `${n + 1}) ${i.name}${meta.length ? ` — ${meta.join(' · ')}` : ''} × ${i.qty} — ${price}`;
   });
   const head = [
@@ -52,7 +52,8 @@ export function orderText(order = {}) {
     order.delivery ? `الاستلام: ${order.delivery}` : '',
     order.payment ? `الدفع: ${order.payment}` : ''
   ].filter(Boolean);
-  const foot = [`الإجمالي: ${hasPriced() ? money(total()) : brand.ui.priceOnRequest}`];
+  const foot = [`الإجمالي: ${money(total())}`];
+  if (items.some(i => i.priceNote)) foot.push('الإجمالي يشمل سعرًا تقديريًا للقطع على المقاس — يتأكد بعد القياس.');
   if (order.notes) foot.push(`ملاحظات: ${order.notes}`);
   return [...head, '', 'القطع:', ...lines, '', ...foot].join('\n');
 }

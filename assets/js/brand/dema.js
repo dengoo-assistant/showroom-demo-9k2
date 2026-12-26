@@ -56,8 +56,6 @@ export default {
     nav: { home: 'الرئيسية', rooms: 'الأوض', measure: 'بالمقاس', visit: 'زيارة المعرض', about: 'المعرض', cart: 'السلة' },
     browseRooms: 'تصفح بالأوضة',
     viewRoom: 'شوف الأوضة',
-    priceOnRequest: 'السعر عند الطلب',
-    askPrice: 'اطلب السعر',
     addToCart: 'أضف للسلة',
     added: 'اتضاف للسلة',
     addRoomBundle: 'اطلب الأوضة كاملة',

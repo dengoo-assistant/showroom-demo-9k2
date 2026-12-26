@@ -744,3 +744,7 @@ body.has-pick{padding-top:0}
   .cross .cards{grid-template-columns:repeat(2,1fr)}
   .cross .cards .card:last-child{display:none}
 }
+
+/* estimated price note (custom-size pieces) */
+.est-note{display:block;font-size:.72rem;line-height:1.5;color:var(--accent);opacity:.85}
+.summary .est-note{color:rgba(12,11,10,.55)}
