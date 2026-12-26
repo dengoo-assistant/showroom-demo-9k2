@@ -1,8 +1,8 @@
-import { brand } from './brand/index.v12261829.js';
-import { esc, money, icons, waLink, pieceCount } from './ui.v12261829.js';
-import { buildRoomHTML } from './buildroom.v12261829.js';
-import * as cart from './store.v12261829.js';
-import { measureHTML } from './measure.v12261829.js';
+import { brand } from './brand/index.v12261854.js';
+import { esc, money, icons, waLink, pieceCount } from './ui.v12261854.js';
+import { buildRoomHTML } from './buildroom.v12261854.js';
+import * as cart from './store.v12261854.js';
+import { measureHTML } from './measure.v12261854.js';
 
 const U = brand.ui;
 const byRoom = id => brand.products.filter(p => p.room === id);
@@ -272,9 +272,8 @@ function showroomCta() {
 
 export function viewHome() {
   const best = brand.products.filter(p => p.badge).concat(brand.products).slice(0, 4);
-  return `${hero()}${marquee()}
+  return `${hero()}${buildRoomHTML()}${marquee()}
     ${roomsSection()}
-    ${buildRoomHTML()}
     ${visitBand()}
     <section class="section" id="measure-sec" style="padding-top:clamp(2rem,4vw,3.4rem)"><div class="shell">${measureHTML()}</div></section>
     <section class="section" style="padding-top:0">

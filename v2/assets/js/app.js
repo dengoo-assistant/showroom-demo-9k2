@@ -1,10 +1,10 @@
-import { brand } from './brand/index.v12261829.js';
-import {   $, $$, esc, icons, toast, sheet, closeSheet, money, waLink, pieceCount, toastAction } from './ui.v12261829.js';
-import * as cart from './store.v12261829.js';
-import { bindMeasure } from './measure.v12261829.js';
-import { bindPreview, openPreview } from './preview.v12261829.js';
-import { bindBuildRoom } from './buildroom.v12261829.js';
-import { viewHome, viewRooms, viewRoom, viewProduct, viewCart, viewCheckout, viewAbout, viewMeasure, viewVisit } from './views.v12261829.js';
+import { brand } from './brand/index.v12261854.js';
+import {   $, $$, esc, icons, toast, sheet, closeSheet, money, waLink, pieceCount, toastAction } from './ui.v12261854.js';
+import * as cart from './store.v12261854.js';
+import { bindMeasure } from './measure.v12261854.js';
+import { bindPreview, openPreview } from './preview.v12261854.js';
+import { bindBuildRoom } from './buildroom.v12261854.js';
+import { viewHome, viewRooms, viewRoom, viewProduct, viewCart, viewCheckout, viewAbout, viewMeasure, viewVisit } from './views.v12261854.js';
 
 /* ---------- theme ---------- */
 function applyTheme() {
@@ -35,6 +35,7 @@ function chrome() {
       <a class="brand-lock" href="#/" aria-label="${esc(brand.name.ar)}">
         <img data-logo src="${brand.logo.mark}" alt="${esc(brand.name.ar)}">
         <span class="brand-name"><b>${esc(brand.name.ar)}</b><span>${esc(brand.name.en)}</span></span>
+        ${U.betaTag ? `<span class="beta-tag">${esc(U.betaTag)}</span>` : ''}
       </a>
       <nav class="nav-desk">
         <a href="#/" data-nav="home">${esc(U.nav.home)}</a>

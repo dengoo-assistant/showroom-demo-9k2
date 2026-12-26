@@ -656,6 +656,13 @@ body:not(.ready) .hero-title{animation:none}
 }
 
 
+
+/* v2 marker next to the lockup */
+.beta-tag{display:inline-grid;place-items:center;min-width:1.9rem;height:1.15rem;padding:0 .4rem;margin-inline-start:.5rem;
+  border-radius:999px;border:1px solid rgba(201,164,76,.65);background:rgba(201,164,76,.14);
+  font-family:var(--font-latin,inherit);font-size:.62rem;letter-spacing:.08em;font-weight:600;color:#8A6B22;
+  transform:translateY(-2px)}
+
 /* ===== v2: the room builds itself as you scroll ===== */
 .br{position:relative;height:calc((var(--n,3) + 1) * 100svh);background:var(--ink);color:var(--onDark)}
 .br-static .br-stick{height:auto}

@@ -69,6 +69,7 @@ export default {
     piecesForms: { one: 'قطعة', two: 'قطعتين', few: 'قطع', many: 'قطعة' },
     removed: 'اتشال من السلة',
     undo: 'رجّعه',
+    betaTag: 'v2',
     buildKicker: 'قطعة قطعة',
     buildTitle: 'شوف الأوضة بتتكمل',
     buildHint: 'كمّل سكرول — كل قطعة بتدخل مكانها والإجمالي بيتحسب',
