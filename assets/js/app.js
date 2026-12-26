@@ -2,6 +2,7 @@ import { brand } from './brand/index.js';
 import { $, $$, esc, icons, toast, sheet, closeSheet, money, waLink } from './ui.js';
 import * as cart from './store.js';
 import { bindMeasure } from './measure.js';
+import { bindPreview, openPreview } from './preview.js';
 import { viewHome, viewRooms, viewRoom, viewProduct, viewCart, viewCheckout, viewAbout, viewMeasure, viewVisit } from './views.js';
 
 /* ---------- theme ---------- */
@@ -307,6 +308,9 @@ function bindProduct() {
     qty = Math.max(1, Math.min(99, qty + Number(b.dataset.q)));
     $('[data-qty]').textContent = qty;
   }));
+  const pvBtn = $('[data-preview]');
+  if (pvBtn) pvBtn.addEventListener('click', () => openPreview(p));
+
   const fit = $('[data-fit]');
   if (fit) {
     const out = fit.querySelector('[data-fitout]');
@@ -416,6 +420,7 @@ function route() {
   bindVisit();
   bindCheckout();
   bindPrep();
+  bindPreview();
   bindHero();
   motion();
   bindHead();

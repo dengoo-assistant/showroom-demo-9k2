@@ -475,6 +475,7 @@ export function viewProduct(slug) {
         <div><span>${esc(U.materials)}</span><span style="text-align:left">${p.materials.map(esc).join(' · ')}</span></div>
         ${p.includes ? `<div><span>بيتشمل</span><span style="text-align:left">${p.includes.map(esc).join(' · ')}</span></div>` : ''}
       </div>
+      <button class="btn btn-ghost btn-block pv-open" data-preview="${p.id}">${esc(U.preview)} ${icons.ruler}</button>
       <div class="fitbox" data-fit data-w="${p.specs.width}" data-d="${p.specs.depth}" data-name="${esc(p.name)}">
         <div class="fit-head"><b>هل تناسب أوضتك؟</b><span class="dim">اكتب مقاس أوضتك بالسنتيمتر</span></div>
         <div class="fit-row">
