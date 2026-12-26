@@ -1,9 +1,10 @@
-import { brand } from './brand/index.v12261747.js';
-import {   $, $$, esc, icons, toast, sheet, closeSheet, money, waLink, pieceCount, toastAction } from './ui.v12261747.js';
-import * as cart from './store.v12261747.js';
-import { bindMeasure } from './measure.v12261747.js';
-import { bindPreview, openPreview } from './preview.v12261747.js';
-import { viewHome, viewRooms, viewRoom, viewProduct, viewCart, viewCheckout, viewAbout, viewMeasure, viewVisit } from './views.v12261747.js';
+import { brand } from './brand/index.v12261829.js';
+import {   $, $$, esc, icons, toast, sheet, closeSheet, money, waLink, pieceCount, toastAction } from './ui.v12261829.js';
+import * as cart from './store.v12261829.js';
+import { bindMeasure } from './measure.v12261829.js';
+import { bindPreview, openPreview } from './preview.v12261829.js';
+import { bindBuildRoom } from './buildroom.v12261829.js';
+import { viewHome, viewRooms, viewRoom, viewProduct, viewCart, viewCheckout, viewAbout, viewMeasure, viewVisit } from './views.v12261829.js';
 
 /* ---------- theme ---------- */
 function applyTheme() {
@@ -415,6 +416,7 @@ function route() {
   $$('[data-nav]').forEach(a => a.classList.toggle('active', a.dataset.nav === nav && (a.closest('.nav-desk') || a.closest('.bottom-nav'))));
   window.scrollTo({ top: 0, behavior: 'instant' in document.documentElement.style ? 'instant' : 'auto' });
   bindMeasure(document);
+  bindBuildRoom(document);
   bindProduct();
   bindBuilder();
   bindVisit();

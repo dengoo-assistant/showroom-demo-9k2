@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" preserveAspectRatio="xMidYMid slice">
+  <rect width="1200" height="900" fill="#EDE4D6"/>
+  <g stroke="#0C0B0A" stroke-opacity=".09" stroke-width="1">
+    <path d="M0 60H1200M0 140H1200M0 220H1200M0 300H1200M0 380H1200M0 460H1200M0 540H1200M0 620H1200M0 700H1200M0 780H1200M0 860H1200"/>
+    <path d="M60 0V900M140 0V900M220 0V900M300 0V900M380 0V900M460 0V900M540 0V900M620 0V900M700 0V900M780 0V900M860 0V900M940 0V900M1020 0V900M1100 0V900M1180 0V900"/>
+  </g>
+  <g fill="none" stroke="#0C0B0A" stroke-opacity=".55" stroke-width="3"><rect x="200" y="150" width="800" height="600" rx="6"/></g>
+  <g fill="none" stroke="#C9A44C" stroke-width="7">
+    <rect x="240" y="190" width="230" height="330" rx="10"/>
+    <rect x="520" y="190" width="150" height="150" rx="10"/>
+    <path d="M760 190h180v90H760z"/>
+  </g>
+  <g fill="none" stroke="#0C0B0A" stroke-opacity=".3" stroke-width="2" stroke-dasharray="8 8"><path d="M240 590h620"/></g>
+  <g fill="#0C0B0A" fill-opacity=".45" font-family="system-ui, sans-serif" font-size="22"><text x="560" y="690">غرفة أطفال بالمقاس — مخطط أفقي</text></g>
+</svg>
