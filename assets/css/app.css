@@ -493,7 +493,7 @@ body:not(.ready) .hero-title{animation:none}
 
 /* ================= إنترو ب: الضوء بيكشف الأوضة ================= */
 .in-light{position:absolute;inset:0;overflow:hidden;display:grid;place-items:center}
-.light-photo{position:absolute;inset:0;background-size:cover;background-position:center;filter:brightness(.5) saturate(.9);transform:scale(1.12);animation:lightZoom 2s cubic-bezier(.3,0,.2,1) forwards}
+.light-photo{position:absolute;inset:0;background-size:cover;background-position:center;filter:brightness(.6) saturate(.95);transform:scale(1.12);animation:lightZoom 2s cubic-bezier(.3,0,.2,1) forwards}
 @keyframes lightZoom{to{transform:scale(1.02)}}
 .light-spot{position:absolute;top:-20%;bottom:-20%;width:62vw;background:radial-gradient(closest-side,rgba(255,240,205,.85),rgba(201,164,76,.28) 45%,transparent 72%);mix-blend-mode:screen;filter:blur(10px);animation:lightSweep 1.35s cubic-bezier(.45,0,.25,1) .05s forwards}
 @keyframes lightSweep{from{transform:translateX(-70vw) rotate(6deg)}to{transform:translateX(70vw) rotate(6deg)}}
@@ -502,8 +502,12 @@ body:not(.ready) .hero-title{animation:none}
 .light-copy{position:relative;z-index:2;display:grid;justify-items:center;gap:.9rem;text-align:center}
 .light-mark{width:96px;height:96px;opacity:0;transform:translateY(10px) scale(.9);animation:introMark .9s cubic-bezier(.22,1,.36,1) .85s forwards;filter:drop-shadow(0 8px 30px rgba(0,0,0,.55))}
 .light-mark img,.light-mark .logo-svg{width:100%;height:100%;display:block}
-.in-light .intro-name{text-shadow:0 2px 24px rgba(0,0,0,.6)}
-.in-light .intro-sub{color:rgba(247,242,233,.7);text-shadow:0 2px 18px rgba(0,0,0,.7)}
+.in-light .light-copy::before{content:"";position:absolute;z-index:-1;inset:-34% -30%;background:radial-gradient(closest-side,rgba(10,9,8,.72),rgba(10,9,8,.34) 55%,transparent 78%);pointer-events:none}
+.in-light .intro-name{font-size:clamp(1.75rem,6.6vw,2.5rem);font-weight:900;color:#fff;letter-spacing:-.015em;text-shadow:0 2px 6px rgba(0,0,0,.55),0 10px 40px rgba(0,0,0,.75)}
+.in-light .intro-sub{color:rgba(250,246,238,.88);font-size:.86rem;letter-spacing:.26em;text-shadow:0 2px 14px rgba(0,0,0,.85)}
+.in-light .light-mark{width:104px;height:104px}
+.in-light .intro-name span{animation-duration:.55s}
+.in-light .intro-sub{animation-delay:.95s;animation-duration:.6s}
 
 /* ================= إنترو ج: مسطرة ومقاس ================= */
 .in-measure{display:grid;justify-items:center;gap:1.1rem;width:min(560px,88vw)}

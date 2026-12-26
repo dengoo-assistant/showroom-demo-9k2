@@ -456,7 +456,8 @@ if (new URLSearchParams(location.search).has('still')) document.documentElement.
 /* ---------- intro / loading screen ---------- */
 function introHTML(kind) {
   const words = brand.name.ar.split(' ').filter(Boolean);
-  const name = `<div class="intro-name">${words.map((w, i) => `<span style="animation-delay:${(0.42 + i * 0.08).toFixed(2)}s">${esc(w)}</span>`).join(' ')}</div>`;
+  const nameAt = (base, step) => `<div class="intro-name">${words.map((w, i) => `<span style="animation-delay:${(base + i * step).toFixed(2)}s">${esc(w)}</span>`).join(' ')}</div>`;
+  const name = nameAt(0.42, 0.08);
   const sub = `<div class="intro-sub">${esc(brand.name.en)}</div>`;
   const logo = `<img data-logo src="${brand.logo.mark}" alt="">`;
 
@@ -481,7 +482,7 @@ function introHTML(kind) {
       <div class="light-vig"></div>
       <div class="light-copy">
         <div class="light-mark">${logo}</div>
-        ${name}${sub}
+        ${nameAt(0.5, 0.06)}${sub}
       </div>
     </div>`;
   }
@@ -542,7 +543,7 @@ function playIntro(kind, opts = {}) {
     requestAnimationFrame(tick);
   }
 
-  const dur = seen ? 520 : (kind === 'ring' ? 1750 : 1900);
+  const dur = seen ? 480 : (kind === 'b' ? 1750 : kind === 'ring' ? 1750 : 1900);
   let finished = false;
   const ac = new AbortController();
   const finish = () => {
@@ -576,7 +577,7 @@ function playIntro(kind, opts = {}) {
 }
 
 function mountPick(initial) {
-  const items = [['ring', 'القديم'], ['a', 'a'], ['b', 'b'], ['c', 'c']];
+  const items = [['b', 'b (الافتراضي)'], ['a', 'a'], ['c', 'c'], ['ring', 'القديم']];
   const bar = document.createElement('div');
   bar.className = 'intro-pick';
   bar.innerHTML = `<span class="ip-label">معاينة الإنترو</span>
@@ -595,8 +596,8 @@ function mountPick(initial) {
 
 function runIntro() {
   const params = new URLSearchParams(location.search);
-  let kind = (params.get('intro') || 'ring').toLowerCase();
-  if (!['ring', 'a', 'b', 'c'].includes(kind)) kind = 'ring';
+  let kind = (params.get('intro') || 'b').toLowerCase();
+  if (!['ring', 'a', 'b', 'c'].includes(kind)) kind = 'b';
 
   // ?pick=1 — وضع معاينة: شريط أزرار يبدّل الإنترو من غير ريفريش
   if (params.has('pick')) {
