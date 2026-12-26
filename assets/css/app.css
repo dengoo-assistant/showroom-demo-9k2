@@ -712,3 +712,31 @@ body.has-pick{padding-top:0}
   .hero-copy{gap:.8rem}
   .hero-stats{padding-top:.7rem}
 }
+
+/* page headers, steps, closing band, visit photo, cart cross-sell */
+.page-head{display:grid;gap:.7rem;max-width:760px;margin-bottom:clamp(1.6rem,3vw,2.4rem)}
+.page-head .h-xl{font-size:clamp(2.1rem,4.4vw,3.6rem)}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);
+  border-radius:var(--radiusSm);overflow:hidden;margin-bottom:clamp(1.4rem,3vw,2.2rem)}
+.step{background:var(--paper);padding:1rem 1.1rem;display:grid;gap:.35rem}
+.step span{font-family:var(--font-l);font-size:1.4rem;color:var(--gold);line-height:1}
+.step p{font-size:.82rem;line-height:1.6;color:rgba(12,11,10,.68)}
+.close-band{display:flex;justify-content:space-between;align-items:center;gap:1.4rem;flex-wrap:wrap;
+  background:var(--ink);color:var(--onDark);border-radius:calc(var(--radius) + 2px);
+  padding:clamp(1.3rem,3vw,2.2rem);margin-top:clamp(1.6rem,3vw,2.4rem)}
+.close-band b{font-family:var(--font-d);font-size:clamp(1.05rem,2vw,1.35rem);display:block;margin:.3rem 0 .4rem}
+.close-band .dim{color:rgba(247,242,233,.6);font-size:.82rem;max-width:52ch}
+.visit-hero{position:relative;border-radius:calc(var(--radius) + 2px);overflow:hidden;margin-bottom:clamp(1.6rem,3vw,2.6rem)}
+.visit-hero img{width:100%;height:clamp(240px,38vw,440px);object-fit:cover}
+.visit-hero::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(9,8,7,.82),rgba(9,8,7,0) 58%)}
+.vh-cap{position:absolute;inset-inline-start:clamp(1rem,2.4vw,2rem);bottom:clamp(1rem,2.4vw,1.8rem);z-index:2;
+  color:var(--onDark);display:grid;gap:.2rem}
+.vh-cap .eyebrow{color:var(--goldSoft)}
+.vh-cap b{font-family:var(--font-d);font-size:1.05rem}
+.cross{margin-top:clamp(1.6rem,3vw,2.4rem);display:grid;gap:.8rem}
+.cross .cards{grid-template-columns:repeat(3,1fr)}
+@media(max-width:900px){
+  .steps{grid-template-columns:1fr}
+  .cross .cards{grid-template-columns:repeat(2,1fr)}
+  .cross .cards .card:last-child{display:none}
+}

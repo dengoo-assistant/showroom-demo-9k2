@@ -21,11 +21,6 @@ export function measureHTML(compact = false) {
   return `<section class="studio" id="studio">
     <div class="studio-in">
       <div class="studio-panel">
-        <div class="stack">
-          <span class="eyebrow" style="color:var(--goldSoft)">${esc(brand.sections.measureKicker)}</span>
-          <h2 class="h-lg" style="color:var(--onDark)">${esc(brand.sections.measureTitle)}</h2>
-          <p class="lead" style="color:rgba(247,242,233,.7)">${esc(brand.sections.measureLead)}</p>
-        </div>
         <div class="field">
           <label>${esc(brand.ui.pieceType)}</label>
           <div class="seg" data-seg>${m.types.map(t => `<button data-type="${t.id}" class="${t.id === state.type ? 'on' : ''}">${esc(t.name)}</button>`).join('')}</div>

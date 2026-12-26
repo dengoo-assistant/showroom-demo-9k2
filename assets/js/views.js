@@ -279,6 +279,15 @@ export function visitDays(n) {
 export function viewVisit() {
   const days = visitDays(brand.visit.days);
   return `<section class="section" style="padding-top:clamp(6rem,9vw,8rem)">
+    <div class="shell">
+      <div class="visit-hero">
+        <img src="${brand.about.gallery[1] || brand.rooms[0].image}" alt="معرض ${esc(brand.name.ar)}" loading="lazy">
+        <div class="vh-cap">
+          <span class="eyebrow">${esc(brand.name.ar)} — ${esc(brand.contact.address)}</span>
+          <b>${esc(brand.contact.hours)}</b>
+        </div>
+      </div>
+    </div>
     <div class="shell visit-wrap">
       <div class="stack" style="gap:.9rem">
         <span class="eyebrow">${esc(brand.contact.address)}</span>
@@ -483,11 +492,17 @@ export function viewCart() {
           <button style="font-size:.78rem;color:var(--accent)" data-line-del="${i.key}">${esc(U.remove)}</button>
         </div>
       </div>`).join('')}
+      ${(() => {
+        const sugg = brand.products.filter(p => p.price && !items.some(i => i.productId === p.id)).slice(0, 3);
+        if (!sugg.length) return '';
+        return `<div class="cross"><span class="eyebrow">كمّل الأوضة</span><div class="cards">${sugg.map(card).join('')}</div></div>`;
+      })()}
     </div>
     <aside class="summary">
       <h3 class="h-md">${esc(U.orderSummary)}</h3>
       <div class="row" style="justify-content:space-between"><span>${esc(U.total)}</span><b>${cart.hasPriced() ? money(cart.total()) : esc(U.priceOnRequest)}</b></div>
       ${cart.hasPriced() ? instLine(cart.total()) : ''}
+      ${warrantyStrip()}
       <p style="font-size:.78rem;opacity:.6">${esc(U.deliveryNote)} · ${esc(U.warranty)}</p>
       <a class="btn btn-dark btn-block" href="#/checkout">${esc(U.checkout)}</a>
       <a class="btn btn-ghost btn-block" href="#/rooms">${esc(U.continueShopping)}</a>
@@ -568,7 +583,24 @@ export function viewAbout() {
 }
 
 export function viewMeasure() {
-  return `<section class="section" style="padding-top:clamp(6.5rem,9vw,8rem)">
-    <div class="shell"><p class="lead" style="margin-bottom:1.6rem">${esc(U.measureIntro)}</p>${measureHTML()}</div>
+  const steps = [['١', 'اكتب عرض وعمق أوضتك'], ['٢', 'اختار نوع القطعة'], ['٣', 'شوف بتناسب مكانها ولا لأ والسعر التقديري']];
+  return `<section class="section" style="padding-top:clamp(6rem,8vw,7.5rem)">
+    <div class="shell">
+      <div class="page-head">
+        <span class="eyebrow">${esc(brand.sections.measureKicker)}</span>
+        <h1 class="h-xl">${esc(brand.sections.measureTitle)}</h1>
+        <p class="lead">${esc(brand.sections.measureLead)}</p>
+      </div>
+      <div class="steps">${steps.map(([n, t]) => `<div class="step"><span>${n}</span><p>${esc(t)}</p></div>`).join('')}</div>
+      ${measureHTML()}
+      <div class="close-band">
+        <div>
+          <span class="eyebrow">${esc(brand.delivery?.kicker || '')}</span>
+          <b>القطعة بتتصنع على مقاسك، ومبتتحاسبش غير لما تشوفها.</b>
+          <p class="dim">${esc(brand.delivery?.note || '')}</p>
+        </div>
+        <a class="btn btn-dark" href="${waLink('مرحبًا، عايز أطلب قطعة على مقاس أوضتي — المقاس اللي عندي: ')}" target="_blank" rel="noopener">كلّمنا على واتساب</a>
+      </div>
+    </div>
   </section>`;
 }
