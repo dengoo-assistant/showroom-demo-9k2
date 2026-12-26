@@ -7,6 +7,15 @@ const state = { type: brand.measure.types[0].id, rw: 340, rd: 320, pw: 180, pd: 
 const typeOf = id => brand.measure.types.find(t => t.id === id) || brand.measure.types[0];
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 
+// سعر تقديري للقطعة على المقاس: بيتحرك مع العرض والعمق حوالين سعر المقاس الافتراضي
+function estimate(t) {
+  if (!t.price) return null;
+  const wr = state.pw / t.w[1];
+  const dr = state.pd / t.d[1];
+  const f = clamp(0.55 + 0.45 * wr, 0.7, 1.55) * clamp(0.9 + 0.1 * dr, 0.9, 1.15);
+  return Math.round((t.price * f) / 500) * 500;
+}
+
 export function measureHTML(compact = false) {
   const m = brand.measure;
   return `<section class="studio" id="studio">
@@ -135,11 +144,13 @@ export function bindMeasure(root = document) {
     }
     if (e.target.closest('[data-add-custom]')) {
       const t = typeOf(state.type);
+      const est = estimate(t);
       cart.add({
         productId: 'custom-' + state.type,
         name: `${brand.ui.customPiece} — ${t.name}`,
         image: brand.measure.customImage || brand.rooms[0].image,
-        price: null,
+        price: est,
+        priceNote: 'تقدير مبدئي على المقاس — يتأكد بعد القياس',
         size: `${state.pw}×${state.pd} ${brand.ui.cm}`,
         room: `${state.rw}×${state.rd} ${brand.ui.cm}`
       });

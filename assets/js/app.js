@@ -83,7 +83,10 @@ function chrome() {
 function paintCart() {
   const n = cart.count();
   const b = $('#cart-count');
-  if (b) { b.textContent = n; b.hidden = !n; }
+  if (b) {
+    b.textContent = n; b.hidden = !n;
+    if (n) { b.classList.remove('pop'); void b.offsetWidth; b.classList.add('pop'); }
+  }
 }
 
 /* ---------- hero rotation ---------- */
@@ -114,6 +117,12 @@ function bindHero() {
 
 /* ---------- motion ---------- */
 function motion() {
+  // wrap section headings for the mask reveal
+  $$('.reveal h1, .reveal h2').forEach(h => {
+    if (h.dataset.masked) return;
+    h.dataset.masked = '1';
+    h.innerHTML = `<span class="mask-h"><span>${h.innerHTML}</span></span>`;
+  });
   const els = $$('.reveal');
   if (!('IntersectionObserver' in window)) { els.forEach(e => e.classList.add('in')); return; }
   const io = new IntersectionObserver((entries) => {
@@ -141,9 +150,13 @@ function motion() {
 /* ---------- header state ---------- */
 function bindHead() {
   const head = $('#head');
+  let lastY = window.scrollY;
   const onScroll = () => {
     const y = window.scrollY;
     head.classList.toggle('solid', y > 40);
+    if (window.innerWidth <= 860) head.classList.toggle('hide', y > 240 && y > lastY + 6);
+    else head.classList.remove('hide');
+    lastY = y;
     const hero = $('[data-hero]');
     const overHero = hero && y < hero.offsetHeight - 120;
     head.classList.toggle('on-dark', !!overHero);
@@ -177,6 +190,7 @@ function bindProduct() {
   const addBtn = $('[data-add]');
   if (addBtn) addBtn.addEventListener('click', () => {
     cart.add({ productId: p.id, name: p.name, image: p.images[0], price: p.price, finish, room: brand.rooms.find(r => r.id === p.room)?.title, qty });
+    flyToCart(addBtn);
     addBtn.textContent = brand.ui.added; addBtn.classList.add('btn-gold'); addBtn.classList.remove('btn-dark');
     toast(`${brand.ui.added} — ${p.name}`);
     setTimeout(() => { addBtn.textContent = brand.ui.addToCart; addBtn.classList.remove('btn-gold'); addBtn.classList.add('btn-dark'); }, 1800);
@@ -243,7 +257,9 @@ function route() {
     case 'about': html = viewAbout(); nav = 'about'; break;
     default: html = viewHome();
   }
-  $('#view').innerHTML = html;
+  const view = $('#view');
+  view.innerHTML = html;
+  view.classList.remove('view-in'); void view.offsetWidth; view.classList.add('view-in');
   $$('[data-nav]').forEach(a => a.classList.toggle('active', a.dataset.nav === nav && (a.closest('.nav-desk') || a.closest('.bottom-nav'))));
   window.scrollTo({ top: 0, behavior: 'instant' in document.documentElement.style ? 'instant' : 'auto' });
   bindMeasure(document);
@@ -261,7 +277,11 @@ document.addEventListener('click', e => {
   if (quick) {
     e.preventDefault();
     const p = brand.products.find(x => x.id === quick.dataset.quick);
-    if (p) { cart.add({ productId: p.id, name: p.name, image: p.images[0], price: p.price, finish: p.finishes[0], room: brand.rooms.find(r => r.id === p.room)?.title }); toast(`${brand.ui.added} — ${p.name}`); }
+    if (p) {
+      cart.add({ productId: p.id, name: p.name, image: p.images[0], price: p.price, finish: p.finishes[0], room: brand.rooms.find(r => r.id === p.room)?.title });
+      flyToCart(quick);
+      toast(`${brand.ui.added} — ${p.name}`);
+    }
   }
   const lq = e.target.closest('[data-line-q]');
   if (lq) {
@@ -304,6 +324,55 @@ async function inlineLogos() {
 /* ---------- still mode (screenshots) ---------- */
 if (new URLSearchParams(location.search).has('still')) document.documentElement.classList.add('still');
 
+/* ---------- intro / loading screen ---------- */
+function runIntro() {
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduced) { document.body.classList.add('ready'); return; }
+  const seen = sessionStorage.getItem('intro-seen');
+  const words = brand.name.ar.split(' ').filter(Boolean);
+  const el = document.createElement('div');
+  el.id = 'intro';
+  el.innerHTML = `<div class="intro-veil"></div>
+    <div class="intro-in">
+      <div class="intro-mark">
+        <svg class="ring" viewBox="0 0 120 120"><circle cx="60" cy="60" r="52"/></svg>
+        <img data-logo src="${brand.logo.mark}" alt="">
+      </div>
+      <div class="intro-name">${words.map((w, i) => `<span style="animation-delay:${(0.3 + i * 0.09).toFixed(2)}s">${esc(w)}</span>`).join(' ')}</div>
+      <div class="intro-sub">${esc(brand.name.en)}</div>
+      <div class="intro-bar"><i></i></div>
+    </div>`;
+  document.body.append(el);
+  inlineLogos();
+  document.body.classList.add('locked');
+  const dur = seen ? 520 : 1750;
+  const finish = () => {
+    el.classList.add('done');
+    document.body.classList.remove('locked');
+    document.body.classList.add('ready');
+    setTimeout(() => el.remove(), 1300);
+  };
+  setTimeout(finish, dur);
+  sessionStorage.setItem('intro-seen', '1');
+}
+
+/* ---------- fly to cart ---------- */
+function flyToCart(fromEl) {
+  const target = document.querySelector('.icon-btn[href="#/cart"]') || $('#cart-count');
+  if (!fromEl || !target) return;
+  const a = fromEl.getBoundingClientRect(), b = target.getBoundingClientRect();
+  const dot = document.createElement('div');
+  dot.className = 'fly';
+  dot.style.left = (a.left + a.width / 2 - 7) + 'px';
+  dot.style.top = (a.top + a.height / 2 - 7) + 'px';
+  document.body.append(dot);
+  requestAnimationFrame(() => {
+    dot.style.transform = `translate(${b.left + b.width / 2 - a.left - a.width / 2}px, ${b.top + b.height / 2 - a.top - a.height / 2}px) scale(.4)`;
+    dot.style.opacity = '0';
+  });
+  setTimeout(() => dot.remove(), 800);
+}
+
 /* ---------- demo seed (for previewing the cart) ---------- */
 if (new URLSearchParams(location.search).get('seed') === '1' && !cart.getItems().length) {
   const p1 = brand.products[0], p2 = brand.products[4];
@@ -316,6 +385,7 @@ if (new URLSearchParams(location.search).get('seed') === '1' && !cart.getItems()
 applyTheme();
 document.body.insertAdjacentHTML('afterbegin', chrome());
 inlineLogos();
+runIntro();
 const noticeEl = $('.notice');
 if (noticeEl) document.documentElement.style.setProperty('--notice-h', noticeEl.offsetHeight + 'px');
 route();

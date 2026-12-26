@@ -139,7 +139,7 @@ export default {
     {
       id: 'k-room-canada', slug: 'room-canada', room: 'bedrooms', name: 'غرفة «كندا»',
       summary: 'غرفة نوم بخطوط بسيطة وظهور مبطّن، بتشطيب مطفي.',
-      price: null, specs: { width: 180, depth: 200, height: 120 },
+      price: 41000, specs: { width: 180, depth: 200, height: 120 },
       materials: ['خشب زان', 'قماش كتان'], finishes: ['رمادي حجري', 'بيج'],
       images: ['img/bed-canada-d1.webp', 'img/bed-canada.webp', 'img/bed-canada-d2.webp'],
       includes: ['سرير', 'شيش']
@@ -147,7 +147,7 @@ export default {
     {
       id: 'k-wardrobe', slug: 'wardrobe', room: 'bedrooms', name: 'دولاب «شفيرون»',
       summary: 'دولاب بقشرة طبيعية وأبواب مزدوجة.',
-      price: null, specs: { width: 220, depth: 62, height: 240 },
+      price: 27000, specs: { width: 220, depth: 62, height: 240 },
       materials: ['قشرة جوز'], finishes: ['جوزي'],
       images: ['img/wardrobe-chevron-d1.webp', 'img/wardrobe-chevron.webp', 'img/wardrobe-chevron-d2.webp'],
       includes: ['دولاب']
@@ -155,7 +155,7 @@ export default {
     {
       id: 'k-living', slug: 'living', room: 'living', name: 'طقم صالون',
       summary: 'طقم صالون بقاعدة خشب وقماش كتان.',
-      price: null, specs: { width: 300, depth: 190, height: 88 },
+      price: 36000, specs: { width: 300, depth: 190, height: 88 },
       materials: ['خشب زان', 'كتان'], finishes: ['بيج', 'زيتي'],
       images: ['img/living-set-d1.webp', 'img/living-set.webp', 'img/living-set-d2.webp'],
       includes: ['كنبة ٣', '٢ فردي']
@@ -163,7 +163,7 @@ export default {
     {
       id: 'k-corner', slug: 'corner', room: 'living', name: 'ركنة «ظل»',
       summary: 'ركنة هادئة بخطوط ناعمة.',
-      price: null, specs: { width: 260, depth: 170, height: 82 },
+      price: 19800, specs: { width: 260, depth: 170, height: 82 },
       materials: ['خشب', 'قماش'], finishes: ['رمادي'],
       images: ['img/corner-sofa-d1.webp', 'img/corner-sofa.webp', 'img/corner-sofa-d2.webp'],
       includes: ['ركنة']
@@ -171,7 +171,7 @@ export default {
     {
       id: 'k-cabinet', slug: 'cabinet', room: 'living', name: 'فاترينة',
       summary: 'فاترينة زجاج بإضاءة دافئة.',
-      price: null, specs: { width: 120, depth: 45, height: 200 },
+      price: 8200, specs: { width: 120, depth: 45, height: 200 },
       materials: ['خشب', 'زجاج'], finishes: ['جوزي'],
       images: ['img/cabinet-crystal-d1.webp', 'img/cabinet-crystal.webp', 'img/cabinet-crystal-d2.webp'],
       includes: ['فاترينة']
@@ -179,7 +179,7 @@ export default {
     {
       id: 'k-dining', slug: 'dining', room: 'dining', name: 'طاولة سفرة',
       summary: 'طاولة خشب طبيعي تتفتح.',
-      price: null, specs: { width: 180, depth: 100, height: 76 },
+      price: 23000, specs: { width: 180, depth: 100, height: 76 },
       materials: ['خشب طبيعي'], finishes: ['طبيعي'],
       images: ['img/dining-console-d1.webp', 'img/dining-console.webp', 'img/dining-console-d2.webp'],
       includes: ['طاولة', '٦ كراسي']
@@ -187,7 +187,7 @@ export default {
     {
       id: 'k-console', slug: 'console', room: 'dining', name: 'كونسول بمرآة',
       summary: 'كونسول مدخل بمرآة كبيرة.',
-      price: null, specs: { width: 150, depth: 40, height: 90 },
+      price: 9400, specs: { width: 150, depth: 40, height: 90 },
       materials: ['خشب', 'مرآة'], finishes: ['بيج'],
       images: ['img/console-aura-d1.webp', 'img/console-aura.webp', 'img/console-aura-d2.webp'],
       includes: ['كونسول']
@@ -195,7 +195,7 @@ export default {
     {
       id: 'k-vanity', slug: 'vanity', room: 'dressing', name: 'تسريحة بيضاوية',
       summary: 'تسريحة بمرآة بيضاوية ودرج واحد.',
-      price: null, specs: { width: 100, depth: 42, height: 160 },
+      price: 7200, specs: { width: 100, depth: 42, height: 160 },
       materials: ['خشب', 'مرآة'], finishes: ['أوف وايت'],
       images: ['img/vanity-pearl-d1.webp', 'img/vanity-pearl.webp', 'img/vanity-pearl-d2.webp'],
       includes: ['تسريحة']
@@ -206,12 +206,12 @@ export default {
     clearance: 70,
     customImage: 'img/workshop.webp',
     types: [
-      { id: 'bed', name: 'سرير', w: [100, 180, 200], d: [190, 200, 220] },
-      { id: 'wardrobe', name: 'دولاب', w: [80, 200, 320], d: [55, 60, 70] },
-      { id: 'dining', name: 'طاولة', w: [90, 160, 260], d: [80, 100, 120] },
-      { id: 'corner', name: 'ركنة', w: [160, 280, 360], d: [90, 180, 220] },
-      { id: 'vanity', name: 'تسريحة', w: [70, 110, 160], d: [35, 45, 60] },
-      { id: 'kitchen', name: 'مطبخ', w: [120, 240, 400], d: [55, 60, 70] }
+      { id: 'bed', name: 'سرير', w: [100, 180, 200], d: [190, 200, 220], price: 13000 },
+      { id: 'wardrobe', name: 'دولاب', w: [80, 200, 320], d: [55, 60, 70], price: 22000 },
+      { id: 'dining', name: 'طاولة', w: [90, 160, 260], d: [80, 100, 120], price: 20000 },
+      { id: 'corner', name: 'ركنة', w: [160, 280, 360], d: [90, 180, 220], price: 18500 },
+      { id: 'vanity', name: 'تسريحة', w: [70, 110, 160], d: [35, 45, 60], price: 7000 },
+      { id: 'kitchen', name: 'مطبخ', w: [120, 240, 400], d: [55, 60, 70], price: 30000 }
     ]
   },
 
