@@ -337,24 +337,30 @@ export function viewAbout() {
   return `<section class="section" style="padding-top:clamp(6.5rem,9vw,8rem)">
     <div class="shell">
       <span class="eyebrow">${esc(a.kicker)}</span>
-      <h1 class="h-xl" style="font-size:clamp(2.4rem,5.4vw,4.6rem);margin:.8rem 0 1.2rem">${esc(a.title)}</h1>
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:clamp(1.4rem,4vw,3.4rem);align-items:start">
-        <div class="stack">${a.body.map(p => `<p class="lead">${esc(p)}</p>`).join('')}
-          <div class="spec-table" style="margin-top:.6rem">
+      <h1 class="h-xl" style="margin:.8rem 0 1.4rem">${esc(a.title)}</h1>
+      <div style="display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(1.4rem,4vw,3.4rem);align-items:start">
+        <div class="stack" style="gap:1rem">
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:.6rem">
+            <img src="${a.gallery[0]}" alt="" loading="lazy" style="border-radius:var(--radiusSm);object-fit:cover;aspect-ratio:1;width:100%;grid-column:span 2">
+            <img src="${a.gallery[1]}" alt="" loading="lazy" style="border-radius:var(--radiusSm);object-fit:cover;aspect-ratio:1;width:100%">
+            <img src="${a.gallery[2]}" alt="" loading="lazy" style="border-radius:var(--radiusSm);object-fit:cover;aspect-ratio:1;width:100%">
+          </div>
+          <div class="trust" style="grid-template-columns:1fr 1fr;padding:1.2rem">
+            ${a.points.map(p => `<div><b>${esc(p.t)}</b><small>${esc(p.d)}</small></div>`).join('')}
+          </div>
+        </div>
+        <div class="stack" style="gap:1rem">
+          ${a.body.map(p => `<p class="lead">${esc(p)}</p>`).join('')}
+          <div class="spec-table">
             <div><span>العنوان</span><span style="text-align:left">${esc(brand.contact.address)}</span></div>
             <div><span>المواعيد</span><span style="text-align:left">${esc(brand.contact.hours)}</span></div>
             <div><span>تليفون</span><span dir="ltr">${esc(brand.contact.phone)}</span></div>
             <div><span>واتساب</span><span dir="ltr">${esc(brand.contact.phone2)}</span></div>
+            <div><span>إنستجرام</span><span dir="ltr">@dema_furniture1</span></div>
           </div>
           <div class="row"><a class="btn btn-dark" href="${waLink('مرحبًا، عايز أزور المعرض — إيه المواعيد المتاحة؟')}" target="_blank" rel="noopener">${esc(U.whatsappOrder)}</a>
           <a class="btn btn-ghost" href="${brand.contact.mapUrl}" target="_blank" rel="noopener">الموقع على الخريطة</a></div>
         </div>
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:.7rem">
-          ${a.gallery.map((g, i) => `<img src="${g}" alt="" loading="lazy" style="border-radius:var(--radiusSm);object-fit:cover;aspect-ratio:${i % 3 === 0 ? '3/4' : '1'};grid-column:span ${i === 0 ? 2 : 1}">`).join('')}
-        </div>
-      </div>
-      <div class="trust" style="margin-top:clamp(2rem,4vw,3rem)">
-        ${a.points.map(p => `<div><b>${esc(p.t)}</b><small>${esc(p.d)}</small></div>`).join('')}
       </div>
     </div>
   </section>`;

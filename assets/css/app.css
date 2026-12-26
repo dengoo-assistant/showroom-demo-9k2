@@ -299,13 +299,19 @@ input[type=range]::-moz-range-thumb{width:20px;height:20px;border:0;border-radiu
   .room-card:nth-child(6){grid-column:span 2}
   .trust{grid-template-columns:1fr 1fr}
   .bottom-nav{display:block}
-  body{padding-bottom:0}
+  body{padding-bottom:calc(64px + env(safe-area-inset-bottom))}
   .site-foot{padding-bottom:calc(5rem + env(safe-area-inset-bottom))}
   .toast{bottom:calc(92px + env(safe-area-inset-bottom))}
   .form-grid{grid-template-columns:1fr}
-  .hero-in{grid-template-columns:1fr;min-height:0;padding-block:1.4rem 1rem}
-  .hero-title{font-size:clamp(2.3rem,10vw,3.4rem)}
-  .hero-stage{aspect-ratio:4/3;order:-1}
+  .hero{padding-top:calc(var(--notice-h,0px) + 3.4rem)}
+  .hero-in{grid-template-columns:1fr;min-height:0;padding-block:.6rem 1.4rem;gap:1.2rem}
+  .hero-title{font-size:clamp(2.2rem,9.4vw,3.2rem)}
+  .hero-stage{aspect-ratio:5/4;max-height:none;order:0}
+  .hero-stats{gap:1.6rem;padding-top:.9rem}
+  .hero-stats b{font-size:1.15rem}
+  .hero-rail{padding-bottom:1.1rem}
+  .notice{font-size:.66rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .hero::before{display:none}
   .hero-stats{gap:1.2rem}
   .scroll-hint{display:none}
   .head-actions .icon-btn.search{display:none}
