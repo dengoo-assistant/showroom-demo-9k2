@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 220" role="img" aria-label="Dema Furniture">
+  <g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="110" cy="110" r="104" stroke-width="3.2" opacity=".9"/>
+    <g stroke-width="3.4">
+      <path d="M110 52c11 12 16 24 16 34 0 9-7 15-16 15s-16-6-16-15c0-10 5-22 16-34z"/>
+      <path d="M110 60v34"/>
+      <path d="M88 66c-9 9-14 19-15 27-1 8 4 14 12 15 8 1 14-4 15-12"/>
+      <path d="M132 66c9 9 14 19 15 27 1 8-4 14-12 15-8 1-14-4-15-12"/>
+      <path d="M64 101c-6 0-10 4-10 9s4 9 10 9"/>
+      <path d="M156 101c6 0 10 4 10 9s-4 9-10 9"/>
+      <path d="M62 119h96"/>
+      <path d="M70 119v14M150 119v14"/>
+      <path d="M74 133h72"/>
+      <path d="M86 133l-5 12M134 133l5 12"/>
+    </g>
+  </g>
+  <text x="110" y="172" text-anchor="middle" fill="currentColor" font-family="Cormorant Garamond, serif" font-size="27" letter-spacing="7">DEMA</text>
+  <text x="110" y="192" text-anchor="middle" fill="currentColor" font-family="Noto Kufi Arabic, sans-serif" font-size="10.5" letter-spacing="1">ديما فرنتشر</text>
+</svg>
