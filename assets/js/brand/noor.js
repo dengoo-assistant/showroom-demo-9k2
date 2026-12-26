@@ -67,6 +67,8 @@ export default {
     previewPriv: 'الصورة بتفضل على جهازك.',
     previewSave: 'نزّل الصورة',
     piecesForms: { one: 'قطعة', two: 'قطعتين', few: 'قطع', many: 'قطعة' },
+    removed: 'اتشال من السلة',
+    undo: 'رجّعه',
     previewAdd: 'ضيف قطعة',
     previewRotate: 'لفّ القطعة',
     previewRemove: 'شيل القطعة',

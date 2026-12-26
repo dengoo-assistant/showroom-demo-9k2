@@ -1,7 +1,7 @@
-import { brand } from './brand/index.v12261738.js';
-import { esc, money, icons, waLink, pieceCount } from './ui.v12261738.js';
-import * as cart from './store.v12261738.js';
-import { measureHTML } from './measure.v12261738.js';
+import { brand } from './brand/index.v12261741.js';
+import { esc, money, icons, waLink, pieceCount } from './ui.v12261741.js';
+import * as cart from './store.v12261741.js';
+import { measureHTML } from './measure.v12261741.js';
 
 const U = brand.ui;
 const byRoom = id => brand.products.filter(p => p.room === id);
@@ -524,7 +524,7 @@ export function viewCart() {
         </div>
         <div class="lr">
           <div class="qty"><button data-line-q="${i.key}" data-d="-1">−</button><span>${i.qty}</span><button data-line-q="${i.key}" data-d="1">+</button></div>
-          <button style="font-size:.78rem;color:var(--accent)" data-line-del="${i.key}">${esc(U.remove)}</button>
+          <button class="line-del" data-line-del="${i.key}" aria-label="${esc(U.remove)}" title="${esc(U.remove)}">${icons.trash}</button>
         </div>
       </div>`).join('')}
       ${(() => {

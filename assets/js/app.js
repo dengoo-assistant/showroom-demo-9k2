@@ -1,9 +1,9 @@
-import { brand } from './brand/index.v12261738.js';
-import {  $, $$, esc, icons, toast, sheet, closeSheet, money, waLink, pieceCount } from './ui.v12261738.js';
-import * as cart from './store.v12261738.js';
-import { bindMeasure } from './measure.v12261738.js';
-import { bindPreview, openPreview } from './preview.v12261738.js';
-import { viewHome, viewRooms, viewRoom, viewProduct, viewCart, viewCheckout, viewAbout, viewMeasure, viewVisit } from './views.v12261738.js';
+import { brand } from './brand/index.v12261741.js';
+import {   $, $$, esc, icons, toast, sheet, closeSheet, money, waLink, pieceCount, toastAction } from './ui.v12261741.js';
+import * as cart from './store.v12261741.js';
+import { bindMeasure } from './measure.v12261741.js';
+import { bindPreview, openPreview } from './preview.v12261741.js';
+import { viewHome, viewRooms, viewRoom, viewProduct, viewCart, viewCheckout, viewAbout, viewMeasure, viewVisit } from './views.v12261741.js';
 
 /* ---------- theme ---------- */
 function applyTheme() {
@@ -447,7 +447,12 @@ document.addEventListener('click', e => {
     route();
   }
   const ld = e.target.closest('[data-line-del]');
-  if (ld) { cart.remove(ld.dataset.lineDel); route(); }
+  if (ld) {
+    const key = ld.dataset.lineDel;
+    const gone = cart.getItems().find(i => i.key === key);
+    cart.remove(key); route();
+    if (gone) toastAction(`${brand.ui.removed} — ${gone.name}`, brand.ui.undo, () => { cart.add({ ...gone, qty: gone.qty }); route(); });
+  }
   const badd = e.target.closest('[data-badd]');
   if (badd) {
     const box = badd.closest('[data-builder]');

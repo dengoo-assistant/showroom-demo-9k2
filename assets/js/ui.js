@@ -1,4 +1,4 @@
-import { brand } from './brand/index.v12261738.js';
+import { brand } from './brand/index.v12261741.js';
 
 export const $ = (s, r = document) => r.querySelector(s);
 export const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -21,6 +21,17 @@ export function pieceCount(n, U = brand.ui) {
 
 export function waLink(text = '') {
   return `https://wa.me/${brand.contact.whatsapp}?text=${encodeURIComponent(text)}`;
+}
+
+/* a toast that carries one action, e.g. undo after a delete */
+export function toastAction(msg, label, fn) {
+  let t = $('#toast');
+  if (!t) { t = document.createElement('div'); t.id = 'toast'; t.className = 'toast'; document.body.append(t); }
+  t.innerHTML = `<i></i><span>${esc(msg)}</span><button class="toast-act" type="button">${esc(label)}</button>`;
+  t.classList.add('on');
+  t.querySelector('.toast-act').onclick = () => { clearTimeout(toastTimer); t.classList.remove('on'); fn(); };
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove('on'), 5200);
 }
 
 let toastTimer;
@@ -69,5 +80,6 @@ export const icons = {
   ruler: `<svg viewBox="0 0 24 24" ${S}><path d="M8.2 15.8 15.8 8.2"/><path d="M10.6 8.2h5.2v5.2"/><path d="M13.4 15.8H8.2V10.6"/></svg>`,
   plus: `<svg viewBox="0 0 24 24" ${S} stroke-width="1.8"><path d="M12 5v14M5 12h14"/></svg>`,
   arrow: `<svg viewBox="0 0 24 24" ${S} style="width:18px;height:18px"><path d="M14 6l-6 6 6 6"/></svg>`,
-  check: `<svg viewBox="0 0 24 24" ${S} stroke-width="2"><path d="m5 13 4 4L19 7"/></svg>`
+  check: `<svg viewBox="0 0 24 24" ${S} stroke-width="2"><path d="m5 13 4 4L19 7"/></svg>`,
+  trash: `<svg viewBox="0 0 24 24" ${S}><path d="M4 7h16"/><path d="M9.5 7V4.8h5V7"/><path d="M6.6 7l.8 12.2h9.2L17.4 7"/><path d="M10.3 10.8v5.4M13.7 10.8v5.4"/></svg>`
 };
