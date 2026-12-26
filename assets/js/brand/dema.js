@@ -189,7 +189,7 @@ export default {
       specs: { width: 220, depth: 62, height: 240 },
       materials: ['قشرة خشب طبيعي', 'زجاج سيكوريت', 'إضاءة LED داخلية'],
       finishes: ['جوزي طبيعي', 'أبنوس', 'عسلي'],
-      images: ['img/wardrobe-chevron.webp', 'img/wardrobe-chevron-d1.webp', 'img/wardrobe-chevron-d2.webp'],
+      images: ['img/wardrobe-chevron.webp', 'img/wardrobe-inside.webp', 'img/wardrobe-chevron-d1.webp'],
       includes: ['دولاب ٤ درف', '٢ درج داخلي', 'إضاءة']
     },
     {
@@ -244,7 +244,7 @@ export default {
       specs: { width: 180, depth: 100, height: 76 },
       materials: ['خشب موسكي', 'قشرة طبيعي', 'قماش مبطّن'],
       finishes: ['بيج دهبي', 'جوزي'],
-      images: ['img/dining-console.webp', 'img/dining-console-d1.webp', 'img/dining-console-d2.webp'],
+      images: ['img/dining-console.webp', 'img/showroom-wall.webp', 'img/dining-console-d1.webp'],
       includes: ['طاولة ١٨٠ (تتفتح ٢٣٠)', '٦ كراسي']
     },
     {

@@ -38,7 +38,7 @@ function hero() {
         </div>
       </div>
       <div class="hero-stage" data-frames>
-        ${brand.rooms.map((r, i) => `<div class="stage-frame ${i === 0 ? 'on' : ''}" data-frame="${r.id}"><img src="${r.image}" alt="${esc(r.title)}"></div>`).join('')}
+        ${brand.rooms.map((r, i) => `<div class="stage-frame ${i === 0 ? 'on' : ''}" data-frame="${r.id}"><img src="${r.image}" alt="${esc(r.title)}" ${i === 0 ? 'fetchpriority="high" loading="eager"' : 'loading="lazy"'}></div>`).join('')}
         <div class="stage-tag">
           <div><b data-stage-title>${esc(brand.rooms[0].title)}</b><br><small data-stage-sub>${esc(brand.rooms[0].sub)}</small></div>
           <span style="font-size:.7rem;letter-spacing:.16em;opacity:.6">${esc(brand.name.en)}</span>
@@ -170,6 +170,10 @@ export function viewRooms() {
           <span class="room-go">${icons.arrow}</span>
           <div class="room-body"><span class="k">${esc(r.sub)}</span><h3>${esc(r.title)}</h3><p>${esc(r.line)}</p></div>
         </a>`).join('')}
+      </div>
+      <div style="margin-top:clamp(1.4rem,3vw,2.4rem);background:var(--paper2);border-radius:var(--radius);padding:clamp(1.2rem,2.6vw,2rem);display:flex;gap:1rem;justify-content:space-between;align-items:center;flex-wrap:wrap">
+        <div><b style="font-family:var(--font-d)">${esc(U.measureIntro)}</b></div>
+        <a class="btn btn-dark" href="#/measure">${icons.ruler} ${esc(U.customCta)}</a>
       </div>
     </div>
   </section>`;

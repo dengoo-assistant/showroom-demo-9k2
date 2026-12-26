@@ -27,6 +27,7 @@ function applyTheme() {
 function chrome() {
   const U = brand.ui;
   return `<div class="notice">${esc(U.disclaimer)}</div>
+  <a class="skip" href="#view">تخطَّ إلى المحتوى</a>
   <header class="site-head" id="head">
     <div class="head-in shell">
       <a class="brand-lock" href="#/" aria-label="${esc(brand.name.ar)}">
