@@ -857,3 +857,19 @@ body.has-pick{padding-top:0}
 .pv-priv{font-size:.72rem;color:rgba(12,11,10,.5);max-width:34ch}
 body.pv-open{overflow:hidden}
 @media(max-width:520px){.pv-in{max-height:96svh}.pv-room{margin-inline-start:0}.pv-foot .btn{flex:1;justify-content:center}}
+
+/* ---------- intro → site: one continuous reveal, no cut ---------- */
+#intro.reveal{pointer-events:none}
+#intro.reveal .intro-in,#intro.reveal .light-copy,#intro.reveal .plank-mark,#intro.reveal .measure-mark{
+  opacity:0;transform:translateY(-16px);transition:opacity .42s ease,transform .58s cubic-bezier(.22,1,.36,1)}
+#intro.reveal .light-vig,#intro.reveal .intro-veil{opacity:0;transition:opacity .72s ease}
+#intro.reveal .light-photo{transform:scale(1.04);transition:transform 1.15s cubic-bezier(.22,1,.36,1)}
+#intro.reveal .light-spot{opacity:0;transition:opacity .6s ease}
+#intro.reveal .planks{opacity:0;transition:opacity .5s ease}
+#intro.gone{opacity:0;transition:opacity .55s ease}
+#intro.intro-static *,#intro.intro-static{animation:none!important}
+#intro.intro-static .intro-name span,#intro.intro-static .intro-sub,#intro.intro-static .intro-mark img,
+#intro.intro-static .intro-mark .logo-svg,#intro.intro-static .light-mark,#intro.intro-static .light-copy,
+#intro.intro-static .intro-in{opacity:1!important;transform:none!important}
+#intro.intro-static .light-photo{filter:brightness(.62) saturate(.95)!important;transform:none!important}
+.in-light .light-photo{background-position:center 42%}

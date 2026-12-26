@@ -528,7 +528,7 @@ function introHTML(kind) {
   }
   if (kind === 'b') {
     return `<div class="in-light">
-      <div class="light-photo" style="background-image:url('${brand.about.gallery[0]}')"></div>
+      <div class="light-photo" style="background-image:url('${brand.rooms[0].image || brand.about.gallery[0]}')"></div>
       <div class="light-spot"></div>
       <div class="light-vig"></div>
       <div class="light-copy">
@@ -560,20 +560,19 @@ function introHTML(kind) {
 }
 
 function playIntro(kind, opts = {}) {
-  const { seen = false, hold = false, freeze = 0 } = opts;
+  const { hold = false, freeze = 0 } = opts;
   const prev = document.getElementById('intro');
   if (prev) prev.remove();
   document.documentElement.classList.remove('intro-frozen');
   document.body.classList.remove('ready');
 
+  // reduced motion keeps the intro, but as a still frame with a plain fade
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (reduced && !freeze) {
-    document.body.classList.add('ready'); document.body.classList.remove('locked'); return;
-  }
 
   const el = document.createElement('div');
   el.id = 'intro';
   el.dataset.kind = kind;
+  if (reduced) el.classList.add('intro-static');
   el.innerHTML = introHTML(kind);
   document.body.append(el);
   inlineLogos();
@@ -594,27 +593,20 @@ function playIntro(kind, opts = {}) {
     requestAnimationFrame(tick);
   }
 
-  const dur = seen ? 480 : (kind === 'b' ? 1750 : kind === 'ring' ? 1750 : 1900);
+  // the intro always runs to its last frame — no tap, scroll or key skips it
+  const dur = kind === 'b' ? 1750 : 1900;
   let finished = false;
-  const ac = new AbortController();
   const finish = () => {
     if (finished) return;
     finished = true;
-    ac.abort();
     document.body.classList.remove('locked');
     document.body.classList.add('ready');
     if (hold) return;
-    setTimeout(() => {
-      el.classList.add('done');
-      setTimeout(() => el.remove(), 1300);
-    }, 260);
+    // hand the last intro frame over to the site instead of cutting to it
+    el.classList.add('reveal');
+    setTimeout(() => el.classList.add('gone'), 640);
+    setTimeout(() => el.remove(), 1250);
   };
-
-  el.addEventListener('click', finish);
-  el.addEventListener('touchstart', finish, { passive: true });
-  document.addEventListener('keydown', e => {
-    if (['Escape', 'Enter', ' '].includes(e.key)) finish();
-  }, { signal: ac.signal });
 
   if (freeze) {
     document.documentElement.classList.add('intro-frozen');
@@ -624,7 +616,7 @@ function playIntro(kind, opts = {}) {
     return;
   }
   setTimeout(finish, dur);
-  if (!seen) sessionStorage.setItem('intro-seen', '1');
+  sessionStorage.setItem('intro-seen', '1');
 }
 
 function mountPick(initial) {
@@ -640,9 +632,9 @@ function mountPick(initial) {
     const b = e.target.closest('[data-ipick]');
     if (!b) return;
     bar.querySelectorAll('[data-ipick]').forEach(x => x.classList.toggle('on', x === b));
-    playIntro(b.dataset.ipick, { seen: false });
+    playIntro(b.dataset.ipick, {});
   });
-  playIntro(initial, { seen: false, freeze: Number(new URLSearchParams(location.search).get('introfreeze') || 0) });
+  playIntro(initial, { freeze: Number(new URLSearchParams(location.search).get('introfreeze') || 0) });
 }
 
 function runIntro() {
@@ -659,7 +651,6 @@ function runIntro() {
   }
 
   playIntro(kind, {
-    seen: !!sessionStorage.getItem('intro-seen'),
     hold: params.has('introhold'),
     freeze: Number(params.get('introfreeze') || 0)
   });
