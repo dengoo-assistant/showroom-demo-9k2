@@ -41,7 +41,8 @@ export default {
     address: 'المنصورة — شارع الجمهورية (بيانات تجريبية)',
     mapUrl: 'https://maps.google.com',
     hours: 'يوميًا من ١١ صباحًا حتى ٩ مساءً',
-    instagram: 'https://www.instagram.com/'
+    instagram: 'https://www.instagram.com/',
+    instagramHandle: '@dar_elnakheel_demo'
   },
 
   currency: { code: 'EGP', label: 'ج.م' },
@@ -126,10 +127,10 @@ export default {
   },
 
   rooms: [
-    { id: 'bedrooms', title: 'غرف النوم', sub: 'سرير · دولاب · تسريحة', image: 'img/bed-canada.jpg', line: 'هدوء وخشب.' },
-    { id: 'living', title: 'الصالون', sub: 'كنب · فاترينة', image: 'img/corner-sofa.jpg', line: 'مكان الضيوف.' },
-    { id: 'dining', title: 'السفرة', sub: 'طاولة · كونسول', image: 'img/console-aura.jpg', line: 'طاولة العيلة.' },
-    { id: 'dressing', title: 'الزوايا', sub: 'تسريحات · مرايا', image: 'img/vanity-pearl.jpg', line: 'تفاصيل صغيرة.' },
+    { id: 'bedrooms', title: 'غرف النوم', sub: 'سرير · دولاب · تسريحة', image: 'img/bed-canada.webp', line: 'هدوء وخشب.' },
+    { id: 'living', title: 'الصالون', sub: 'كنب · فاترينة', image: 'img/corner-sofa.webp', line: 'مكان الضيوف.' },
+    { id: 'dining', title: 'السفرة', sub: 'طاولة · كونسول', image: 'img/console-aura.webp', line: 'طاولة العيلة.' },
+    { id: 'dressing', title: 'الزوايا', sub: 'تسريحات · مرايا', image: 'img/vanity-pearl.webp', line: 'تفاصيل صغيرة.' },
     { id: 'kids', title: 'غرف صغيرة', sub: 'بالمقاس فقط', image: 'assets/img/plan-kids.svg', line: 'بالمقاس.', customOnly: true },
     { id: 'kitchens', title: 'مطابخ', sub: 'بالمقاس فقط', image: 'assets/img/plan-kitchen.svg', line: 'على مساحة المكان.', customOnly: true }
   ],
@@ -140,7 +141,7 @@ export default {
       summary: 'غرفة نوم بخطوط بسيطة وظهور مبطّن، بتشطيب مطفي.',
       price: null, specs: { width: 180, depth: 200, height: 120 },
       materials: ['خشب زان', 'قماش كتان'], finishes: ['رمادي حجري', 'بيج'],
-      images: ['img/bed-canada-d1.jpg', 'img/bed-canada.jpg', 'img/bed-canada-d2.jpg'],
+      images: ['img/bed-canada-d1.webp', 'img/bed-canada.webp', 'img/bed-canada-d2.webp'],
       includes: ['سرير', 'شيش']
     },
     {
@@ -148,7 +149,7 @@ export default {
       summary: 'دولاب بقشرة طبيعية وأبواب مزدوجة.',
       price: null, specs: { width: 220, depth: 62, height: 240 },
       materials: ['قشرة جوز'], finishes: ['جوزي'],
-      images: ['img/wardrobe-chevron-d1.jpg', 'img/wardrobe-chevron.jpg', 'img/wardrobe-chevron-d2.jpg'],
+      images: ['img/wardrobe-chevron-d1.webp', 'img/wardrobe-chevron.webp', 'img/wardrobe-chevron-d2.webp'],
       includes: ['دولاب']
     },
     {
@@ -156,7 +157,7 @@ export default {
       summary: 'طقم صالون بقاعدة خشب وقماش كتان.',
       price: null, specs: { width: 300, depth: 190, height: 88 },
       materials: ['خشب زان', 'كتان'], finishes: ['بيج', 'زيتي'],
-      images: ['img/living-set-d1.jpg', 'img/living-set.jpg', 'img/living-set-d2.jpg'],
+      images: ['img/living-set-d1.webp', 'img/living-set.webp', 'img/living-set-d2.webp'],
       includes: ['كنبة ٣', '٢ فردي']
     },
     {
@@ -164,7 +165,7 @@ export default {
       summary: 'ركنة هادئة بخطوط ناعمة.',
       price: null, specs: { width: 260, depth: 170, height: 82 },
       materials: ['خشب', 'قماش'], finishes: ['رمادي'],
-      images: ['img/corner-sofa-d1.jpg', 'img/corner-sofa.jpg', 'img/corner-sofa-d2.jpg'],
+      images: ['img/corner-sofa-d1.webp', 'img/corner-sofa.webp', 'img/corner-sofa-d2.webp'],
       includes: ['ركنة']
     },
     {
@@ -172,7 +173,7 @@ export default {
       summary: 'فاترينة زجاج بإضاءة دافئة.',
       price: null, specs: { width: 120, depth: 45, height: 200 },
       materials: ['خشب', 'زجاج'], finishes: ['جوزي'],
-      images: ['img/cabinet-crystal-d1.jpg', 'img/cabinet-crystal.jpg', 'img/cabinet-crystal-d2.jpg'],
+      images: ['img/cabinet-crystal-d1.webp', 'img/cabinet-crystal.webp', 'img/cabinet-crystal-d2.webp'],
       includes: ['فاترينة']
     },
     {
@@ -180,7 +181,7 @@ export default {
       summary: 'طاولة خشب طبيعي تتفتح.',
       price: null, specs: { width: 180, depth: 100, height: 76 },
       materials: ['خشب طبيعي'], finishes: ['طبيعي'],
-      images: ['img/dining-console-d1.jpg', 'img/dining-console.jpg', 'img/dining-console-d2.jpg'],
+      images: ['img/dining-console-d1.webp', 'img/dining-console.webp', 'img/dining-console-d2.webp'],
       includes: ['طاولة', '٦ كراسي']
     },
     {
@@ -188,7 +189,7 @@ export default {
       summary: 'كونسول مدخل بمرآة كبيرة.',
       price: null, specs: { width: 150, depth: 40, height: 90 },
       materials: ['خشب', 'مرآة'], finishes: ['بيج'],
-      images: ['img/console-aura-d1.jpg', 'img/console-aura.jpg', 'img/console-aura-d2.jpg'],
+      images: ['img/console-aura-d1.webp', 'img/console-aura.webp', 'img/console-aura-d2.webp'],
       includes: ['كونسول']
     },
     {
@@ -196,13 +197,14 @@ export default {
       summary: 'تسريحة بمرآة بيضاوية ودرج واحد.',
       price: null, specs: { width: 100, depth: 42, height: 160 },
       materials: ['خشب', 'مرآة'], finishes: ['أوف وايت'],
-      images: ['img/vanity-pearl-d1.jpg', 'img/vanity-pearl.jpg', 'img/vanity-pearl-d2.jpg'],
+      images: ['img/vanity-pearl-d1.webp', 'img/vanity-pearl.webp', 'img/vanity-pearl-d2.webp'],
       includes: ['تسريحة']
     }
   ],
 
   measure: {
     clearance: 70,
+    customImage: 'img/workshop.webp',
     types: [
       { id: 'bed', name: 'سرير', w: [100, 180, 200], d: [190, 200, 220] },
       { id: 'wardrobe', name: 'دولاب', w: [80, 200, 320], d: [55, 60, 70] },
@@ -226,7 +228,7 @@ export default {
       { t: 'قياس', d: 'قبل التصنيع.' },
       { t: 'تشطيب', d: 'زيوت طبيعية.' }
     ],
-    gallery: ['img/workshop.jpg', 'img/wardrobe-inside.jpg', 'img/showroom-dressing.jpg', 'img/bed-install.jpg']
+    gallery: ['img/workshop.webp', 'img/wardrobe-inside.webp', 'img/showroom-dressing.webp', 'img/bed-install.webp']
   },
 
   footer: {

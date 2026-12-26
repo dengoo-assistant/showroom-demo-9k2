@@ -138,7 +138,7 @@ export function bindMeasure(root = document) {
       cart.add({
         productId: 'custom-' + state.type,
         name: `${brand.ui.customPiece} — ${t.name}`,
-        image: 'img/workshop.jpg',
+        image: brand.measure.customImage || brand.rooms[0].image,
         price: null,
         size: `${state.pw}×${state.pd} ${brand.ui.cm}`,
         room: `${state.rw}×${state.rd} ${brand.ui.cm}`

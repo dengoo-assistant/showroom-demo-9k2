@@ -356,7 +356,7 @@ export function viewAbout() {
             <div><span>المواعيد</span><span style="text-align:left">${esc(brand.contact.hours)}</span></div>
             <div><span>تليفون</span><span dir="ltr">${esc(brand.contact.phone)}</span></div>
             <div><span>واتساب</span><span dir="ltr">${esc(brand.contact.phone2)}</span></div>
-            <div><span>إنستجرام</span><span dir="ltr">@dema_furniture1</span></div>
+            <div><span>إنستجرام</span><span dir="ltr">${esc(brand.contact.instagramHandle || "")}</span></div>
           </div>
           <div class="row"><a class="btn btn-dark" href="${waLink('مرحبًا، عايز أزور المعرض — إيه المواعيد المتاحة؟')}" target="_blank" rel="noopener">${esc(U.whatsappOrder)}</a>
           <a class="btn btn-ghost" href="${brand.contact.mapUrl}" target="_blank" rel="noopener">الموقع على الخريطة</a></div>

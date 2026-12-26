@@ -45,7 +45,8 @@ export default {
     address: 'دمياط — طريق بورسعيد — أرض أبو هندية',
     mapUrl: 'https://maps.app.goo.gl/GnXoqj1jZpgjM2868',
     hours: 'يوميًا من ١٠ صباحًا حتى ١٠ مساءً — بدون إجازات',
-    instagram: 'https://www.instagram.com/dema_furniture1'
+    instagram: 'https://www.instagram.com/dema_furniture1',
+    instagramHandle: '@dema_furniture1'
   },
 
   currency: { code: 'EGP', label: 'ج.م' },
@@ -148,10 +149,10 @@ export default {
 
   // الأوض
   rooms: [
-    { id: 'bedrooms', title: 'غرف نوم', sub: 'سرير · دولاب · تسريحة · كومودينو', image: 'img/master-bedroom.jpg', line: 'من أول السرير لحد آخر درفة في الدولاب.' },
-    { id: 'living', title: 'أنتريه', sub: 'ركنة · كنب · فاترينة', image: 'img/corner-sofa.jpg', line: 'الأوضة اللي البيت كله بيقعد فيها.' },
-    { id: 'dining', title: 'سفرة', sub: 'سفرة · كونسول · بوفيه', image: 'img/dining-console.jpg', line: 'طاولة بتكبر مع العيلة.' },
-    { id: 'dressing', title: 'دريسنج', sub: 'تسريحة · مرآة · وحدة تخزين', image: 'img/vanity-lumi.jpg', line: 'أول حاجة بتشوفها الصبح.' },
+    { id: 'bedrooms', title: 'غرف نوم', sub: 'سرير · دولاب · تسريحة · كومودينو', image: 'img/master-bedroom.webp', line: 'من أول السرير لحد آخر درفة في الدولاب.' },
+    { id: 'living', title: 'أنتريه', sub: 'ركنة · كنب · فاترينة', image: 'img/corner-sofa.webp', line: 'الأوضة اللي البيت كله بيقعد فيها.' },
+    { id: 'dining', title: 'سفرة', sub: 'سفرة · كونسول · بوفيه', image: 'img/dining-console.webp', line: 'طاولة بتكبر مع العيلة.' },
+    { id: 'dressing', title: 'دريسنج', sub: 'تسريحة · مرآة · وحدة تخزين', image: 'img/vanity-lumi.webp', line: 'أول حاجة بتشوفها الصبح.' },
     { id: 'kids', title: 'أطفال', sub: 'بالمقاس فقط', image: 'assets/img/plan-kids.svg', line: 'بتكبر مع الطفل، وبالمقاس.', customOnly: true },
     { id: 'kitchens', title: 'مطابخ', sub: 'بالمقاس فقط', image: 'assets/img/plan-kitchen.svg', line: 'المطبخ بيتصمم على مساحة المطبخ.', customOnly: true }
   ],
@@ -165,7 +166,7 @@ export default {
       specs: { width: 320, depth: 260, height: 220 },
       materials: ['خشب موسكي', 'لامينو مقاوم للرطوبة', 'مفصلات هيدروليك'],
       finishes: ['بيج دهبي', 'أبيض مطفي', 'جوزي'],
-      images: ['img/master-bedroom.jpg', 'img/master-bedroom-d1.jpg', 'img/master-bedroom-d2.jpg'],
+      images: ['img/master-bedroom.webp', 'img/master-bedroom-d1.webp', 'img/master-bedroom-d2.webp'],
       includes: ['سرير ١٨٠×٢٠٠', 'دولاب ٣ درف', 'تسريحة + مرآة', '٢ كومودينو']
     },
     {
@@ -176,7 +177,7 @@ export default {
       specs: { width: 180, depth: 200, height: 120 },
       materials: ['خشب موسكي', 'قماش مبطّن للظهر', 'دهان بولي يوريثان'],
       finishes: ['بيج فاتح', 'رمادي دخاني', 'أوف وايت'],
-      images: ['img/bed-canada.jpg', 'img/bed-canada-d1.jpg', 'img/bed-canada-d2.jpg'],
+      images: ['img/bed-canada.webp', 'img/bed-canada-d1.webp', 'img/bed-canada-d2.webp'],
       includes: ['سرير ١٨٠×٢٠٠', 'شيش + ٢ كومودينو']
     },
     {
@@ -188,7 +189,7 @@ export default {
       specs: { width: 220, depth: 62, height: 240 },
       materials: ['قشرة خشب طبيعي', 'زجاج سيكوريت', 'إضاءة LED داخلية'],
       finishes: ['جوزي طبيعي', 'أبنوس', 'عسلي'],
-      images: ['img/wardrobe-chevron.jpg', 'img/wardrobe-chevron-d1.jpg', 'img/wardrobe-chevron-d2.jpg'],
+      images: ['img/wardrobe-chevron.webp', 'img/wardrobe-chevron-d1.webp', 'img/wardrobe-chevron-d2.webp'],
       includes: ['دولاب ٤ درف', '٢ درج داخلي', 'إضاءة']
     },
     {
@@ -199,7 +200,7 @@ export default {
       specs: { width: 180, depth: 200, height: 110 },
       materials: ['خشب موسكي', 'قشرة بلوط'],
       finishes: ['بلوط فاتح', 'بني محروق'],
-      images: ['img/bed-frame.jpg', 'img/bed-frame-d1.jpg', 'img/bed-frame-d2.jpg'],
+      images: ['img/bed-frame.webp', 'img/bed-frame-d1.webp', 'img/bed-frame-d2.webp'],
       includes: ['قاعدة سرير ١٨٠×٢٠٠']
     },
     {
@@ -210,7 +211,7 @@ export default {
       specs: { width: 320, depth: 200, height: 90 },
       materials: ['خشب موسكي', 'قماش مقاوم للبقع', 'إسفنج عالي الكثافة'],
       finishes: ['بيج', 'رمادي فاتح', 'أخضر زيتي'],
-      images: ['img/living-set.jpg', 'img/living-set-d1.jpg', 'img/living-set-d2.jpg'],
+      images: ['img/living-set.webp', 'img/living-set-d1.webp', 'img/living-set-d2.webp'],
       includes: ['كنبة ٣', '٢ كنبة فردي', 'ترابيزة وسط']
     },
     {
@@ -221,7 +222,7 @@ export default {
       specs: { width: 280, depth: 180, height: 85 },
       materials: ['خشب موسكي', 'قماش قابل للفك والغسيل'],
       finishes: ['رمادي دخاني', 'بيج رملي', 'أزرق ليلي'],
-      images: ['img/corner-sofa.jpg', 'img/corner-sofa-d1.jpg', 'img/corner-sofa-d2.jpg'],
+      images: ['img/corner-sofa.webp', 'img/corner-sofa-d1.webp', 'img/corner-sofa-d2.webp'],
       includes: ['ركنة L', '٢ مسند', 'تخزين داخلي']
     },
     {
@@ -232,7 +233,7 @@ export default {
       specs: { width: 120, depth: 45, height: 200 },
       materials: ['خشب موسكي', 'زجاج سيكوريت', 'إضاءة LED'],
       finishes: ['جوزي', 'بيج'],
-      images: ['img/cabinet-crystal.jpg', 'img/cabinet-crystal-d1.jpg', 'img/cabinet-crystal-d2.jpg'],
+      images: ['img/cabinet-crystal.webp', 'img/cabinet-crystal-d1.webp', 'img/cabinet-crystal-d2.webp'],
       includes: ['فاترينة باب ضغطة', '٣ رفوف زجاج']
     },
     {
@@ -243,7 +244,7 @@ export default {
       specs: { width: 180, depth: 100, height: 76 },
       materials: ['خشب موسكي', 'قشرة طبيعي', 'قماش مبطّن'],
       finishes: ['بيج دهبي', 'جوزي'],
-      images: ['img/dining-console.jpg', 'img/dining-console-d1.jpg', 'img/dining-console-d2.jpg'],
+      images: ['img/dining-console.webp', 'img/dining-console-d1.webp', 'img/dining-console-d2.webp'],
       includes: ['طاولة ١٨٠ (تتفتح ٢٣٠)', '٦ كراسي']
     },
     {
@@ -254,7 +255,7 @@ export default {
       specs: { width: 160, depth: 40, height: 90 },
       materials: ['خشب موسكي', 'مرآة', 'قشرة طبيعي'],
       finishes: ['بيج/جوزي'],
-      images: ['img/console-aura.jpg', 'img/console-aura-d1.jpg', 'img/console-aura-d2.jpg'],
+      images: ['img/console-aura.webp', 'img/console-aura-d1.webp', 'img/console-aura-d2.webp'],
       includes: ['كونسول + مرآة']
     },
     {
@@ -265,7 +266,7 @@ export default {
       specs: { width: 110, depth: 45, height: 160 },
       materials: ['خشب موسكي', 'دهان مطفي', 'مرآة'],
       finishes: ['أوف وايت دهبي', 'أبيض'],
-      images: ['img/vanity-lumi.jpg', 'img/vanity-lumi-d1.jpg', 'img/vanity-lumi-d2.jpg'],
+      images: ['img/vanity-lumi.webp', 'img/vanity-lumi-d1.webp', 'img/vanity-lumi-d2.webp'],
       includes: ['تسريحة + مرآة', 'كرسي']
     },
     {
@@ -276,7 +277,7 @@ export default {
       specs: { width: 120, depth: 45, height: 170 },
       materials: ['خشب موسكي', 'دهان بولي يوريثان'],
       finishes: ['أوف وايت', 'بيج وردي'],
-      images: ['img/vanity-rose.jpg', 'img/vanity-rose-d1.jpg', 'img/vanity-rose-d2.jpg'],
+      images: ['img/vanity-rose.webp', 'img/vanity-rose-d1.webp', 'img/vanity-rose-d2.webp'],
       includes: ['تسريحة + مرآة', '٢ درج']
     },
     {
@@ -287,14 +288,15 @@ export default {
       specs: { width: 90, depth: 40, height: 165 },
       materials: ['خشب موسكي', 'مرآة', 'دهان مطفي'],
       finishes: ['أوف وايت', 'رمادي فاتح'],
-      images: ['img/vanity-pearl.jpg', 'img/vanity-pearl-d1.jpg', 'img/vanity-pearl-d2.jpg'],
+      images: ['img/vanity-pearl.webp', 'img/vanity-pearl-d1.webp', 'img/vanity-pearl-d2.webp'],
       includes: ['تسريحة + مرآة']
     }
   ],
 
   // حاسبة المقاس: حدود المقاسات المنطقية لكل نوع قطعة
   measure: {
-    clearance: 60, // سم مساحة حركة مطلوبة قدام القطعة
+    clearance: 60,
+    customImage: 'img/workshop.webp', // سم مساحة حركة مطلوبة قدام القطعة
     types: [
       { id: 'bed', name: 'سرير', w: [100, 180, 200], d: [190, 200, 220] },
       { id: 'wardrobe', name: 'دولاب', w: [80, 200, 320], d: [55, 60, 70] },
@@ -318,7 +320,7 @@ export default {
       { t: 'قياس قبل التنفيذ', d: 'منعملش قطعة قبل ما نقيس مكانها.' },
       { t: 'تشطيب في المعرض', d: 'بتشوف العيّنة وتلمس الخامة قبل ما تدفع.' }
     ],
-    gallery: ['img/master-bedroom.jpg', 'img/workshop.jpg', 'img/cabinet-crystal.jpg', 'img/dining-console.jpg', 'img/clients.jpg', 'img/showroom-wall.jpg']
+    gallery: ['img/master-bedroom.webp', 'img/workshop.webp', 'img/cabinet-crystal.webp', 'img/dining-console.webp', 'img/clients.webp', 'img/showroom-wall.webp']
   },
 
   footer: {
