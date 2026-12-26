@@ -6,6 +6,7 @@ import { measureHTML } from './measure.js';
 const U = brand.ui;
 const byRoom = id => brand.products.filter(p => p.room === id);
 const roomOf = id => brand.rooms.find(r => r.id === id) || { title: id };
+const ar = n => String(n).replace(/[0-9]/g, d => '٠١٢٣٤٥٦٧٨٩'[d]);
 
 export function card(p) {
   return `<a class="card" href="#/p/${p.slug}" data-card="${p.id}">
@@ -157,6 +158,56 @@ export function viewHome() {
     ${showroomCta()}`;
 }
 
+const AR_DAYS = ['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
+const AR_MONTHS = ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+
+export function visitDays(n) {
+  const out = [];
+  const today = new Date();
+  for (let i = 1; i <= n; i++) {
+    const d = new Date(today.getFullYear(), today.getMonth(), today.getDate() + i);
+    out.push({ iso: `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`,
+               label: AR_DAYS[d.getDay()], sub: `${d.getDate()} ${AR_MONTHS[d.getMonth()]}` });
+  }
+  return out;
+}
+
+export function viewVisit() {
+  const days = visitDays(brand.visit.days);
+  return `<section class="section" style="padding-top:clamp(6rem,9vw,8rem)">
+    <div class="shell visit-wrap">
+      <div class="stack" style="gap:.9rem">
+        <span class="eyebrow">${esc(brand.contact.address)}</span>
+        <h1 class="h-xl" style="font-size:clamp(2.2rem,4.6vw,3.8rem)">${esc(U.visitTitle)}</h1>
+        <p class="lead">${esc(brand.visit.lead)}</p>
+        <p class="dim" style="font-size:.86rem">${esc(brand.visit.note)}</p>
+        <div class="visit-facts">
+          <div><span>المواعيد</span><b>${esc(brand.contact.hours || '١٠ص — ١٠م')}</b></div>
+          <div><span>التواصل</span><b dir="ltr">${esc(brand.contact.phone)}</b></div>
+          <div><span>المعرض</span><b>${esc(brand.contact.address)}</b></div>
+        </div>
+      </div>
+      <form class="visit-form" data-visit novalidate>
+        <div class="vf-row">
+          <label>الاسم<input name="name" autocomplete="name" placeholder="اسمك"></label>
+          <label>الموبايل<input name="phone" inputmode="tel" autocomplete="tel" placeholder="01xxxxxxxxx"></label>
+        </div>
+        <div class="field">
+          <label>اليوم</label>
+          <div class="day-chips" data-days>${days.map((d, i) => `<button type="button" class="day-chip ${i === 0 ? 'on' : ''}" data-day="${d.iso}"><b>${esc(d.label)}</b><span>${esc(d.sub)}</span></button>`).join('')}</div>
+        </div>
+        <div class="field">
+          <label>الميعاد</label>
+          <div class="seg" data-slots>${brand.visit.slots.map((s, i) => `<button type="button" class="${i === 1 ? 'on' : ''}" data-slot="${esc(s)}">${esc(s)}</button>`).join('')}</div>
+        </div>
+        <label class="vf-note">حاجة تحب تجهّزها قبل الزيارة؟ (اختياري)<textarea name="note" rows="2" placeholder="مثال: عايز أشوف غرف نوم بمقاس ٤×٤"></textarea></label>
+        <button class="btn btn-gold btn-block" type="submit">${esc(U.visitSubmit)}</button>
+        <div class="vf-out" data-visit-out></div>
+      </form>
+    </div>
+  </section>`;
+}
+
 export function viewRooms() {
   return `<section class="section" style="padding-top:clamp(7rem,10vw,9rem)">
     <div class="shell">
@@ -201,8 +252,9 @@ export function viewRoom(id) {
           <a class="btn btn-dark" style="justify-self:start" href="#/measure">${icons.ruler} ${esc(U.customCta)}</a>
         </div>` : `
         <div class="row" style="justify-content:space-between;margin-bottom:1.2rem">
-          <h2 class="h-md">${items.length} ${esc(U.pieces)}</h2>
+          <h2 class="h-md">${ar(items.length)} ${esc(U.pieces)}</h2>
         </div>
+        ${bundleBar(room, items)}
         <div class="cards">${items.map(card).join('')}</div>`}
     </div>
   </section>`;
@@ -225,6 +277,33 @@ function dimSvg(p) {
   </svg>`;
 }
 
+function bundleBar(room, items) {
+  const priced = items.filter(i => i.price);
+  if (priced.length < 2) return '';
+  const total = priced.reduce((a, i) => a + i.price, 0);
+  const save = Math.round((total * 0.07) / 500) * 500;
+  const net = total - save;
+  return `<div class="bundle">
+    <div class="bundle-txt">
+      <span class="eyebrow">${esc(U.bundleTitle)}</span>
+      <b>${money(net)}</b> <s>${money(total)}</s>
+      <span class="dim">${esc(U.bundleSave)} ${money(save)} — ${ar(priced.length)} ${esc(U.pieces)} مع بعض</span>
+    </div>
+    <button class="btn btn-gold" data-bundle="${room.id}">${esc(U.bundleCta)}</button>
+  </div>`;
+}
+
+function instLine(price) {
+  const c = brand.installments;
+  if (!c || !price) return '';
+  const per = Math.ceil(price / c.months / 50) * 50;
+  return `<div class="inst"><span>${esc(c.label)} ${c.months} ${esc(c.unit)} — <b>${money(per)}</b> ${esc(c.per)}</span><span class="dim">${esc(c.note)}</span></div>`;
+}
+function shareLink(p) {
+  const t = `${p.name} — ${p.price ? money(p.price) : ''}\n${brand.name.ar}\n${location.origin}${location.pathname}#/p/${p.slug}`;
+  return 'https://wa.me/?text=' + encodeURIComponent(t);
+}
+
 export function viewProduct(slug) {
   const p = brand.products.find(x => x.slug === slug);
   if (!p) return viewRooms();
@@ -244,12 +323,21 @@ export function viewProduct(slug) {
       </div>
       <div class="pdp-price">${p.price ? money(p.price) : `<span style="font-size:1rem;color:rgba(12,11,10,.55)">${esc(U.priceOnRequest)}</span>`}</div>
       ${p.priceNote ? `<span class="dim" style="font-size:.78rem;margin-top:-.9rem">${esc(p.priceNote)}</span>` : ''}
+      ${instLine(p.price)}
       <div class="spec-table">
         <div><span>${esc(U.width)}</span><span>${p.specs.width} ${esc(U.cm)}</span></div>
         <div><span>${esc(U.depth)}</span><span>${p.specs.depth} ${esc(U.cm)}</span></div>
         <div><span>${esc(U.height)}</span><span>${p.specs.height} ${esc(U.cm)}</span></div>
         <div><span>${esc(U.materials)}</span><span style="text-align:left">${p.materials.map(esc).join(' · ')}</span></div>
         ${p.includes ? `<div><span>بيتشمل</span><span style="text-align:left">${p.includes.map(esc).join(' · ')}</span></div>` : ''}
+      </div>
+      <div class="fitbox" data-fit data-w="${p.specs.width}" data-d="${p.specs.depth}" data-name="${esc(p.name)}">
+        <div class="fit-head"><b>هل تناسب أوضتك؟</b><span class="dim">اكتب مقاس أوضتك بالسنتيمتر</span></div>
+        <div class="fit-row">
+          <label>عرض الأوضة<input type="number" inputmode="numeric" data-fw placeholder="340" min="100" max="900"></label>
+          <label>عمق الأوضة<input type="number" inputmode="numeric" data-fd placeholder="320" min="100" max="900"></label>
+        </div>
+        <div class="fit-out" data-fitout>لسه مفيش مقاس — اكتب العرض والعمق.</div>
       </div>
       <div class="stack">
         <span style="font-size:.8rem;color:rgba(12,11,10,.55)">${esc(U.finishes)}</span>
@@ -259,8 +347,9 @@ export function viewProduct(slug) {
       <div class="buy-bar">
         <div class="qty"><button data-q="-1">−</button><span data-qty>1</span><button data-q="1">+</button></div>
         <button class="btn btn-dark" data-add="${p.id}" style="flex:1">${esc(U.addToCart)}</button>
-        <a class="btn btn-ghost" href="#/measure">${icons.ruler}</a>
+        <a class="btn btn-ghost" href="#/measure" aria-label="${esc(U.measureNav || 'بالمقاس')}">${icons.ruler}</a>
       </div>
+      <a class="share-wa" href="${shareLink(p)}" target="_blank" rel="noopener">${esc(U.shareWa || 'شارك القطعة على واتساب')}</a>
       <p style="font-size:.78rem;color:rgba(12,11,10,.5)">${esc(U.fromShowroom)} · ${esc(U.deliveryNote)} · ${esc(U.warranty)}</p>
       ${rel.length ? `<div class="stack" style="margin-top:1rem"><span class="eyebrow">${esc(U.seeAll)}</span>
         <div class="cards" style="grid-template-columns:repeat(3,1fr)">${rel.map(card).join('')}</div></div>` : ''}
@@ -291,6 +380,7 @@ export function viewCart() {
     <aside class="summary">
       <h3 class="h-md">${esc(U.orderSummary)}</h3>
       <div class="row" style="justify-content:space-between"><span>${esc(U.total)}</span><b>${cart.hasPriced() ? money(cart.total()) : esc(U.priceOnRequest)}</b></div>
+      ${cart.hasPriced() ? instLine(cart.total()) : ''}
       <p style="font-size:.78rem;opacity:.6">${esc(U.deliveryNote)} · ${esc(U.warranty)}</p>
       <a class="btn btn-dark btn-block" href="#/checkout">${esc(U.checkout)}</a>
       <a class="btn btn-ghost btn-block" href="#/rooms">${esc(U.continueShopping)}</a>

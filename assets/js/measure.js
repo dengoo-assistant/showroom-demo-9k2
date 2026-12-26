@@ -1,5 +1,5 @@
 import { brand } from './brand/index.js';
-import { esc } from './ui.js';
+import { esc, money } from './ui.js';
 import * as cart from './store.js';
 
 const state = { type: brand.measure.types[0].id, rw: 340, rd: 320, pw: 180, pd: 200 };
@@ -48,6 +48,7 @@ export function measureHTML(compact = false) {
         </div>
         <div class="reco" data-reco></div>
         <div class="verdict" data-verdict><i></i><span></span></div>
+        <div class="est" data-est></div>
         <button class="btn btn-gold btn-block" data-add-custom>${esc(brand.ui.addCustom)}</button>
       </div>
       <div class="plan-wrap">
@@ -86,6 +87,15 @@ function draw() {
     <text x="${px + pw / 2}" y="${py + pd / 2 + 4}" text-anchor="middle" fill="${color}" style="font-size:13px;font-weight:600">${state.pw}×${state.pd}</text>
     ${fits ? `<text x="${px + pw / 2}" y="${py + pd + clear / 2 + 4}" text-anchor="middle" style="font-size:10px;fill:rgba(247,242,233,.6)">حركة ${gap} سم</text>` : ''}
     <text x="${W / 2}" y="24" text-anchor="middle" style="font-size:12px;fill:rgba(247,242,233,.5)">${esc(t.name)} — مخطط بمقياس رسم</text>`;
+
+  const estEl = document.querySelector('[data-est]');
+  if (estEl) {
+    const e = estimate(t);
+    estEl.innerHTML = e
+      ? `<span>${esc(brand.ui.estLabel || 'تقدير مبدئي على المقاس')}</span><b>${money(e)}</b><span class="dim">${esc(brand.ui.estNote || 'يتأكد بعد القياس — السعر النهائي حسب التشطيب')}</span>`
+      : '';
+    estEl.classList.toggle('empty', !e);
+  }
 
   const v = document.querySelector('[data-verdict]');
   if (v) {

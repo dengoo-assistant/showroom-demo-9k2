@@ -411,3 +411,66 @@ body:not(.ready) .hero-title{animation:none}
   .view-in,.hero-badge,.hero-lead,.hero-cta,.hero-stats,.hero-stage,.hero-rail,.hero-title{animation:none !important}
   .mask-h>span{transform:none !important}
 }
+
+/* ===== سطر التقسيط ===== */
+.inst{display:flex;flex-direction:column;gap:.15rem;padding:.7rem .9rem;border:1px solid rgba(201,164,76,.45);
+  border-radius:14px;background:linear-gradient(180deg,rgba(201,164,76,.10),rgba(201,164,76,.03));font-size:.86rem}
+.inst b{color:var(--accent);font-weight:700}
+.inst .dim{font-size:.72rem;opacity:.6}
+/* ===== هل تناسب أوضتك ===== */
+.fitbox{display:grid;gap:.7rem;padding:1rem;border:1px solid rgba(12,11,10,.12);border-radius:18px;background:rgba(255,255,255,.5)}
+.fit-head{display:flex;flex-wrap:wrap;gap:.4rem;align-items:baseline;justify-content:space-between}
+.fit-head b{font-family:var(--font-d);font-size:1rem}
+.fit-head .dim{font-size:.74rem;opacity:.55}
+.fit-row{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}
+.fit-row label{display:grid;gap:.3rem;font-size:.76rem;color:rgba(12,11,10,.6)}
+.fit-row input{width:100%;padding:.7rem .8rem;border:1px solid rgba(12,11,10,.18);border-radius:12px;
+  background:#fff;font:inherit;font-size:1rem;color:var(--ink);text-align:center}
+.fit-row input:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(201,164,76,.2)}
+.fit-out{font-size:.84rem;line-height:1.6;padding:.6rem .8rem;border-radius:12px;background:rgba(12,11,10,.05)}
+.fit-out.ok{background:rgba(127,214,170,.18);color:#1c5c3e}
+.fit-out.warn{background:rgba(228,206,151,.35);color:#6b4d00}
+.fit-out.bad{background:rgba(230,0,126,.12);color:#9b0055}
+.fit-out a{color:inherit;text-decoration:underline;text-underline-offset:2px}
+/* ===== مشاركة واتساب ===== */
+.share-wa{display:inline-flex;align-items:center;gap:.4rem;justify-self:start;font-size:.82rem;
+  color:rgba(12,11,10,.6);text-decoration:underline;text-underline-offset:3px;padding:.3rem 0}
+.share-wa:hover{color:var(--accent)}
+/* ===== تقدير المقاس ===== */
+.est{display:flex;flex-wrap:wrap;align-items:baseline;gap:.5rem;padding:.8rem 1rem;border-radius:14px;
+  background:rgba(201,164,76,.12);border:1px solid rgba(201,164,76,.35);font-size:.86rem;color:var(--onDark)}
+.est b{font-family:var(--font-d);font-size:1.15rem;color:var(--goldSoft)}
+.est .dim{font-size:.72rem;opacity:.6;width:100%}
+.est.empty{display:none}
+/* ===== صفحة الزيارة ===== */
+.visit-wrap{display:grid;grid-template-columns:1fr 1fr;gap:clamp(1.5rem,4vw,3.5rem);align-items:start}
+.visit-facts{display:grid;gap:.5rem;margin-top:.6rem}
+.visit-facts>div{display:grid;grid-template-columns:auto 1fr;gap:.6rem;align-items:baseline;border-top:1px solid var(--line);padding-top:.55rem}
+.visit-facts b{font-family:var(--font-d);font-size:.95rem}
+.visit-facts span{font-size:.75rem;opacity:.55}
+.visit-form{display:grid;gap:1rem;background:var(--paper2);border-radius:var(--radius);padding:clamp(1.1rem,2.6vw,1.8rem)}
+.vf-row{display:grid;grid-template-columns:1fr 1fr;gap:.8rem}
+.vf-row label,.vf-note{display:grid;gap:.35rem;font-size:.78rem;color:rgba(12,11,10,.6)}
+.visit-form input,.visit-form textarea{width:100%;padding:.8rem .9rem;border:1px solid rgba(12,11,10,.16);border-radius:12px;background:#fff;font:inherit;font-size:1rem;color:var(--ink);resize:vertical}
+.visit-form input:focus,.visit-form textarea:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(201,164,76,.18)}
+.day-chips{display:flex;gap:.5rem;overflow-x:auto;padding:.15rem 0 .4rem;scrollbar-width:none}
+.day-chips::-webkit-scrollbar{display:none}
+.day-chip{flex:0 0 auto;display:grid;gap:.1rem;justify-items:center;padding:.55rem .85rem;border-radius:14px;border:1px solid rgba(12,11,10,.14);background:#fff;font:inherit;cursor:pointer;transition:background .3s,color .3s,transform .3s}
+.day-chip:active{transform:scale(.95)}
+.day-chip b{font-size:.85rem}
+.day-chip span{font-size:.7rem;opacity:.55}
+.day-chip.on{background:var(--ink);color:var(--onDark);border-color:var(--ink)}
+.day-chip.on span{opacity:.7}
+.vf-out{display:grid;gap:.55rem;font-size:.86rem}
+.vf-out:empty{display:none}
+.vf-out.ok{padding:.9rem 1rem;border-radius:14px;background:rgba(127,214,170,.18);color:#1c5c3e}
+.vf-out.bad{padding:.8rem 1rem;border-radius:12px;background:rgba(230,0,126,.1);color:#9b0055}
+.vf-out .btn{justify-self:start;margin-top:.2rem}
+/* ===== بار الأوضة كاملة ===== */
+.bundle{display:flex;gap:1rem;align-items:center;justify-content:space-between;flex-wrap:wrap;background:var(--paper2);border:1px solid rgba(201,164,76,.4);border-radius:var(--radius);padding:1rem 1.2rem;margin-bottom:1.4rem}
+.bundle-txt{display:grid;gap:.1rem}
+.bundle-txt b{font-family:var(--font-d);font-size:1.3rem;color:var(--accent)}
+.bundle-txt s{font-size:.85rem;opacity:.45}
+.bundle-txt .dim{font-size:.75rem;opacity:.6}
+@media (max-width:860px){.visit-wrap{grid-template-columns:1fr}}
+@media (max-width:520px){.vf-row{grid-template-columns:1fr}}

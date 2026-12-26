@@ -2,7 +2,7 @@ import { brand } from './brand/index.js';
 import { $, $$, esc, icons, toast, sheet, closeSheet, money, waLink } from './ui.js';
 import * as cart from './store.js';
 import { bindMeasure } from './measure.js';
-import { viewHome, viewRooms, viewRoom, viewProduct, viewCart, viewCheckout, viewAbout, viewMeasure } from './views.js';
+import { viewHome, viewRooms, viewRoom, viewProduct, viewCart, viewCheckout, viewAbout, viewMeasure, viewVisit } from './views.js';
 
 /* ---------- theme ---------- */
 function applyTheme() {
@@ -38,6 +38,7 @@ function chrome() {
         <a href="#/" data-nav="home">${esc(U.nav.home)}</a>
         <a href="#/rooms" data-nav="rooms">${esc(U.nav.rooms)}</a>
         <a href="#/measure" data-nav="measure">${esc(U.nav.measure)}</a>
+        <a href="#/visit" data-nav="visit">${esc(U.nav.visit)}</a>
         <a href="#/about" data-nav="about">${esc(U.nav.about)}</a>
       </nav>
       <div class="head-actions">
@@ -167,6 +168,64 @@ function bindHead() {
 
 /* ---------- product interactions ---------- */
 let qty = 1, finish = null;
+function bindBundle() {
+  const b = document.querySelector('[data-bundle]');
+  if (!b) return;
+  b.addEventListener('click', () => {
+    const items = brand.products.filter(p => p.room === b.dataset.bundle && p.price);
+    items.forEach(p => {
+      const net = Math.round((p.price * 0.93) / 500) * 500;
+      cart.add({ productId: p.id, name: p.name, image: p.images[0], price: net,
+        priceNote: 'سعر الأوضة كاملة (توفير ٧٪)', room: brand.rooms.find(r => r.id === p.room)?.title, qty: 1 });
+    });
+    b.textContent = brand.ui.added + ' — ' + items.length;
+    b.classList.add('btn-dark'); b.classList.remove('btn-gold');
+    toast(`${brand.ui.added} — ${items.length} ${brand.ui.pieces}`);
+    paintCart();
+  });
+}
+
+function bindVisit() {
+  const form = document.querySelector('[data-visit]');
+  if (!form) return;
+  let day = form.querySelector('[data-day].on')?.dataset.day || '';
+  let slot = form.querySelector('[data-slot].on')?.dataset.slot || '';
+  form.addEventListener('click', e => {
+    const d = e.target.closest('[data-day]');
+    if (d) {
+      form.querySelectorAll('[data-day]').forEach(x => x.classList.remove('on'));
+      d.classList.add('on'); day = d.dataset.day;
+    }
+    const sl = e.target.closest('[data-slot]');
+    if (sl) {
+      form.querySelectorAll('[data-slot]').forEach(x => x.classList.remove('on'));
+      sl.classList.add('on'); slot = sl.dataset.slot;
+    }
+  });
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    const out = form.querySelector('[data-visit-out]');
+    const name = form.name.value.trim();
+    const phone = form.name ? form.phone.value.replace(/\s/g, '') : '';
+    const okPhone = /^01[0-9]{9}$/.test(phone);
+    if (name.length < 3 || !okPhone) {
+      out.className = 'vf-out bad';
+      out.textContent = name.length < 3 ? 'اكتب اسمك الأول على الأقل.' : 'رقم الموبايل لازم يكون ١١ رقم ويبدأ بـ 01.';
+      return;
+    }
+    const code = 'V-' + Math.random().toString(36).slice(2, 6).toUpperCase();
+    const dLabel = form.querySelector(`[data-day="${day}"]`);
+    const nice = dLabel ? `${dLabel.querySelector('b').textContent} ${dLabel.querySelector('span').textContent}` : day;
+    const note = form.note.value.trim();
+    const txt = `مرحبًا ${brand.name.ar}،\nعايز أحجز زيارة للمعرض.\nرقم الحجز: ${code}\nالاسم: ${name}\nالموبايل: ${phone}\nاليوم: ${nice}\nالميعاد: ${slot}` + (note ? `\nملاحظة: ${note}` : '');
+    out.className = 'vf-out ok';
+    out.innerHTML = `<b>${esc(brand.ui.visitDone)} — ${code}</b>
+      <span>${esc(nice)} · ${esc(slot)}</span>
+      <a class="btn btn-dark" href="${waLink(txt)}" target="_blank" rel="noopener">ابعت الحجز على واتساب</a>`;
+    out.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  });
+}
+
 function bindProduct() {
   qty = 1; finish = null;
   const info = $('.pdp-info');
@@ -187,6 +246,30 @@ function bindProduct() {
     qty = Math.max(1, Math.min(99, qty + Number(b.dataset.q)));
     $('[data-qty]').textContent = qty;
   }));
+  const fit = $('[data-fit]');
+  if (fit) {
+    const out = fit.querySelector('[data-fitout]');
+    const w = Number(fit.dataset.w), d = Number(fit.dataset.d), need = brand.measure.clearance;
+    const calc = () => {
+      const rw = Number(fit.querySelector('[data-fw]').value) || 0;
+      const rd = Number(fit.querySelector('[data-fd]').value) || 0;
+      if (!rw || !rd) { out.className = 'fit-out'; out.textContent = 'لسه مفيش مقاس — اكتب العرض والعمق.'; return; }
+      const gap = Math.min(rw - w, rd - d);
+      if (rw < w || rd < d) {
+        out.className = 'fit-out bad';
+        out.innerHTML = `مش هتناسب — القطعة ${w}×${d} سم، والأوضة ${rw}×${rd}. محتاجة ${w - rw > 0 ? w - rw : 0} سم عرض زيادة على الأقل.`;
+      } else if (gap >= need) {
+        out.className = 'fit-out ok';
+        out.innerHTML = `مناسبة — هيفضل ${gap} سم مساحة حركة (المريح ${need} سم وأكثر).`;
+      } else {
+        out.className = 'fit-out warn';
+        out.innerHTML = `بتدخل بالعافية — مساحة الحركة ${gap} سم بس. الأفضل مقاس أصغر أو أوضة أوسع.`;
+      }
+      out.insertAdjacentHTML('beforeend', ' <a href="#/measure">جرّبها في حاسبة المقاس ←</a>');
+    };
+    fit.querySelectorAll('input').forEach(i => i.addEventListener('input', calc));
+  }
+
   const addBtn = $('[data-add]');
   if (addBtn) addBtn.addEventListener('click', () => {
     cart.add({ productId: p.id, name: p.name, image: p.images[0], price: p.price, finish, room: brand.rooms.find(r => r.id === p.room)?.title, qty });
@@ -254,6 +337,7 @@ function route() {
     case 'measure': html = viewMeasure(); nav = 'measure'; break;
     case 'cart': html = viewCart(); nav = 'cart'; break;
     case 'checkout': html = viewCheckout(); nav = 'cart'; break;
+    case 'visit': html = viewVisit(); nav = 'visit'; break;
     case 'about': html = viewAbout(); nav = 'about'; break;
     default: html = viewHome();
   }
@@ -264,6 +348,8 @@ function route() {
   window.scrollTo({ top: 0, behavior: 'instant' in document.documentElement.style ? 'instant' : 'auto' });
   bindMeasure(document);
   bindProduct();
+  bindBundle();
+  bindVisit();
   bindCheckout();
   bindHero();
   motion();
@@ -293,7 +379,7 @@ document.addEventListener('click', e => {
   if (ld) { cart.remove(ld.dataset.lineDel); route(); }
   if (e.target.closest('[data-menu]')) {
     sheet(brand.ui.nav.home, `<div class="stack" style="gap:.2rem">
-      ${['home:الرئيسية:/#/', 'rooms:' + brand.ui.nav.rooms + ':/#/rooms', 'measure:' + brand.ui.nav.measure + ':/#/measure', 'about:' + brand.ui.nav.about + ':/#/about'].map(s => {
+      ${['home:الرئيسية:/#/', 'rooms:' + brand.ui.nav.rooms + ':/#/rooms', 'measure:' + brand.ui.nav.measure + ':/#/measure', 'visit:' + brand.ui.nav.visit + ':/#/visit', 'about:' + brand.ui.nav.about + ':/#/about'].map(s => {
         const [, label, href] = s.split(':');
         return `<a href="${href}" data-close style="padding:.9rem 0;border-bottom:1px solid var(--line);font-family:var(--font-d)">${esc(label)}</a>`;
       }).join('')}
