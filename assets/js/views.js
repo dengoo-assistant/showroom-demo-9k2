@@ -311,7 +311,7 @@ function instLine(price) {
   const c = brand.installments;
   if (!c || !price) return '';
   const per = Math.ceil(price / c.months / 50) * 50;
-  return `<div class="inst"><span>${esc(c.label)} ${c.months} ${esc(c.unit)} — <b>${money(per)}</b> ${esc(c.per)}</span><span class="dim">${esc(c.note)}</span></div>`;
+  return `<div class="inst"><span>${esc(c.label)} ${ar(c.months)} ${esc(c.unit)} — <b>${money(per)}</b> ${esc(c.per)}</span><span class="dim">${esc(c.note)}</span></div>`;
 }
 function shareLink(p) {
   const t = `${p.name} — ${p.price ? money(p.price) : ''}\n${brand.name.ar}\n${location.origin}${location.pathname}#/p/${p.slug}`;
