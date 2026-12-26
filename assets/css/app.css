@@ -130,7 +130,7 @@ p{margin:0}
 .room-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 40%;z-index:-2;
   transition:transform 1.4s var(--ease),filter .8s}
 .room-card::after{content:"";position:absolute;inset:0;z-index:-1;
-  background:linear-gradient(180deg,rgba(8,7,6,0) 30%,rgba(8,7,6,.82) 100%);transition:opacity .6s}
+  background:linear-gradient(180deg,rgba(8,7,6,0) 18%,rgba(8,7,6,.55) 55%,rgba(8,7,6,.93) 100%);transition:opacity .6s}
 .room-card:hover img{transform:scale(1.06)}
 .room-card:hover::after{opacity:.92}
 .room-body{padding:clamp(1.1rem,2vw,1.7rem);display:grid;gap:.3rem;width:100%}
@@ -344,3 +344,7 @@ html.still .reveal{opacity:1 !important;transform:none !important}
 .btn svg,.icon-btn svg,.bottom-nav svg,.card-add svg,.room-go svg,.pill svg{width:18px;height:18px;flex:none}
 .bottom-nav a svg{width:21px;height:21px}
 .pill svg{width:14px;height:14px}
+@media (max-width:860px){
+  .pdp,.cart-wrap{padding-top:calc(var(--notice-h,0px) + 5.2rem)}
+  .section[style*="padding-top"]{padding-top:calc(var(--notice-h,0px) + 5rem) !important}
+}

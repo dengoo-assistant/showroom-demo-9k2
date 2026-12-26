@@ -303,6 +303,14 @@ async function inlineLogos() {
 /* ---------- still mode (screenshots) ---------- */
 if (new URLSearchParams(location.search).has('still')) document.documentElement.classList.add('still');
 
+/* ---------- demo seed (for previewing the cart) ---------- */
+if (new URLSearchParams(location.search).get('seed') === '1' && !cart.getItems().length) {
+  const p1 = brand.products[0], p2 = brand.products[4];
+  if (p1) cart.add({ productId: p1.id, name: p1.name, image: p1.images[0], price: p1.price, finish: p1.finishes[0], room: brand.rooms[0]?.title });
+  if (p2) cart.add({ productId: p2.id, name: p2.name, image: p2.images[0], price: p2.price, finish: p2.finishes[0], room: brand.rooms[1]?.title });
+  cart.add({ productId: 'custom-bed', name: brand.ui.customPiece + ' — سرير', image: 'img/workshop.jpg', price: null, size: '180×200 سم', room: '340×320 سم' });
+}
+
 /* ---------- boot ---------- */
 applyTheme();
 document.body.insertAdjacentHTML('afterbegin', chrome());
