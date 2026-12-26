@@ -1,0 +1,238 @@
+// ============================================================
+//  BRAND FILE — دار النخيل (براند تجريبي وهمي)
+//  نفس الشكل بالظبط زي ملف ديما. الهدف: إثبات إن تبديل
+//  البراند بيحصل من ملف إعداد واحد بدون لمس الكود.
+//  الأرقام والعنوان هنا وهمية (نموذج عرض).
+// ============================================================
+export default {
+  id: 'noor',
+
+  name: { ar: 'دار النخيل', en: 'DAR EL NAKHEEL' },
+  shortName: { ar: 'النخيل', en: 'NAKHEEL' },
+  tagline: { ar: 'أثاث بيتبني بالسنين، مش بالموسم', en: 'Built to outlive the season' },
+  descriptor: { ar: 'بيت أثاث — المنصورة', en: 'Furniture house — Mansoura' },
+
+  logo: { mark: 'assets/img/logo-noor.svg', showWordmark: false },
+
+  theme: {
+    paper: '#F3EFE6',
+    paper2: '#E7E0D2',
+    ink: '#13211B',
+    ink2: '#1B2C24',
+    gold: '#B4763F',
+    goldSoft: '#D8B78E',
+    accent: '#2F6B4F',
+    walnut: '#243B31',
+    line: 'rgba(19,33,27,.16)',
+    onDark: '#F3EFE6',
+    radius: '10px',
+    radiusSm: '6px',
+    fontDisplay: "'Amiri', serif",
+    fontBody: "'Cairo', system-ui, sans-serif",
+    fontLatin: "'Amiri', serif",
+    fontsHref: 'https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cairo:wght@300;400;600;700&display=swap'
+  },
+
+  contact: {
+    phone: '01000000000',
+    phone2: '01100000000',
+    whatsapp: '201000000000',
+    whatsapp2: '201100000000',
+    address: 'المنصورة — شارع الجمهورية (بيانات تجريبية)',
+    mapUrl: 'https://maps.google.com',
+    hours: 'يوميًا من ١١ صباحًا حتى ٩ مساءً',
+    instagram: 'https://www.instagram.com/'
+  },
+
+  currency: { code: 'EGP', label: 'ج.م' },
+
+  ui: {
+    nav: { home: 'البداية', rooms: 'الأوض', measure: 'بالمقاس', about: 'الدار', cart: 'السلة' },
+    browseRooms: 'تصفح بالأوضة',
+    viewRoom: 'افتح الأوضة',
+    priceOnRequest: 'السعر عند الطلب',
+    askPrice: 'اطلب السعر',
+    addToCart: 'أضف للسلة',
+    added: 'أضيف',
+    addRoomBundle: 'اطلب الأوضة كاملة',
+    customCta: 'اطلب على مقاسك',
+    dimensions: 'المقاسات',
+    materials: 'الخامات',
+    finishes: 'التشطيبات',
+    width: 'العرض', depth: 'العمق', height: 'الارتفاع', cm: 'سم',
+    fromShowroom: 'من تنفيذ الدار',
+    checkout: 'إتمام الطلب',
+    cartEmpty: 'السلة فاضية',
+    cartEmptyHint: 'ابدأ من الأوض أو من حاسبة المقاس.',
+    orderSummary: 'ملخص الطلب',
+    total: 'الإجمالي',
+    delivery: 'التوصيل',
+    payment: 'الدفع',
+    cod: 'الدفع عند الاستلام',
+    whatsappOrder: 'أرسل الطلب على واتساب',
+    orderSent: 'تم إرسال طلبك',
+    orderNote: 'سنتواصل معك لتأكيد التفاصيل.',
+    continueShopping: 'متابعة التصفح',
+    filters: 'ترتيب',
+    sortDefault: 'افتراضي', sortName: 'بالاسم',
+    sheetClose: 'إغلاق',
+    qty: 'الكمية', remove: 'حذف',
+    customPiece: 'قطعة على المقاس',
+    measureIntro: 'أدخل مقاس الغرفة لترى القطعة في مكانها قبل الطلب.',
+    roomWidth: 'عرض الغرفة', roomDepth: 'عمق الغرفة',
+    pieceType: 'نوع القطعة', pieceSize: 'مقاس القطعة',
+    verdictFits: 'مناسب مع مساحة حركة مريحة',
+    verdictTight: 'مناسب بمساحة ضيقة',
+    verdictNo: 'لا يناسب — صغّر المقاس أو غيّر الاتجاه',
+    clearance: 'مساحة الحركة',
+    addCustom: 'أضف القطعة للمقاس',
+    recommended: 'مقاسات مقترحة لغرفتك',
+    customRoomsTitle: 'غرف تُصنع من الصفر',
+    customRoomsBody: 'كل قطعة هنا تُرسم على مقاس المكان، فابدأ بمقاس غرفتك.',
+    seeAll: 'عرض الكل', backToRooms: 'كل الأوض', pieces: 'قطعة',
+    disclaimer: 'نموذج عرض تصميمي — ليس الموقع الرسمي للبراند، ولا تُنفَّذ طلبات حقيقية من هنا.',
+    madeIn: 'صناعة المنصورة',
+    warranty: 'ضمان ٥ سنوات',
+    deliveryNote: 'توصيل داخل الدلتا',
+    trust1: 'قياس في المنزل', trust2: 'ضمان ٥ سنوات', trust3: 'تشطيب يدوي', trust4: 'متابعة بعد التسليم'
+  },
+
+  hero: {
+    eyebrow: 'المنصورة — الدلتا',
+    title: ['أثاث', 'هادئ', 'بيمسك'],
+    lead: 'دار النخيل بتشتغل على الأوضة كوحدة واحدة: الخشب، التشطيب، والإضاءة. اختار الأوضة وابدأ منها.',
+    stats: [{ k: '٨', v: 'سنين شغل' }, { k: '٥', v: 'سنين ضمان' }, { k: '٩', v: 'محافظات' }]
+  },
+
+  sections: {
+    roomsKicker: 'ابدأ من الأوضة',
+    roomsTitle: 'أوض بأسلوب واحد',
+    roomsLead: 'كل أوضة بتتفق مع اللي جنبها في الخشب والتشطيب.',
+    measureKicker: 'المقاس',
+    measureTitle: 'المقاس قبل التصميم',
+    measureLead: 'حاسبة بسيطة ترسم غرفتك وتضع القطعة بمقياسها الحقيقي.',
+    bestKicker: 'من الورشة',
+    bestTitle: 'قطع مختارة',
+    bestLead: 'صور من تنفيذنا.',
+    storyKicker: 'الدار',
+    storyTitle: 'من الخشب للبيت',
+    storyLead: 'ورشة صغيرة، شغل يدوي، ومواعيد بنلتزم بها.',
+    storyPoints: [
+      { t: 'خشب طبيعي', d: 'قشرة وخشب صلب.' },
+      { t: 'قياس', d: 'قبل التصنيع.' },
+      { t: 'تشطيب', d: 'زيوت طبيعية ودهانات مطفي.' },
+      { t: 'تسليم', d: 'بموعد مكتوب.' }
+    ]
+  },
+
+  rooms: [
+    { id: 'bedrooms', title: 'غرف النوم', sub: 'سرير · دولاب · تسريحة', image: 'img/bed-canada.jpg', line: 'هدوء وخشب.' },
+    { id: 'living', title: 'الصالون', sub: 'كنب · فاترينة', image: 'img/corner-sofa.jpg', line: 'مكان الضيوف.' },
+    { id: 'dining', title: 'السفرة', sub: 'طاولة · كونسول', image: 'img/console-aura.jpg', line: 'طاولة العيلة.' },
+    { id: 'dressing', title: 'الزوايا', sub: 'تسريحات · مرايا', image: 'img/vanity-pearl.jpg', line: 'تفاصيل صغيرة.' },
+    { id: 'kids', title: 'غرف صغيرة', sub: 'بالمقاس فقط', image: 'assets/img/plan-kids.svg', line: 'بالمقاس.', customOnly: true },
+    { id: 'kitchens', title: 'مطابخ', sub: 'بالمقاس فقط', image: 'assets/img/plan-kitchen.svg', line: 'على مساحة المكان.', customOnly: true }
+  ],
+
+  products: [
+    {
+      id: 'k-room-canada', slug: 'room-canada', room: 'bedrooms', name: 'غرفة «كندا»',
+      summary: 'غرفة نوم بخطوط بسيطة وظهور مبطّن، بتشطيب مطفي.',
+      price: null, specs: { width: 180, depth: 200, height: 120 },
+      materials: ['خشب زان', 'قماش كتان'], finishes: ['رمادي حجري', 'بيج'],
+      images: ['img/bed-canada-d1.jpg', 'img/bed-canada.jpg', 'img/bed-canada-d2.jpg'],
+      includes: ['سرير', 'شيش']
+    },
+    {
+      id: 'k-wardrobe', slug: 'wardrobe', room: 'bedrooms', name: 'دولاب «شفيرون»',
+      summary: 'دولاب بقشرة طبيعية وأبواب مزدوجة.',
+      price: null, specs: { width: 220, depth: 62, height: 240 },
+      materials: ['قشرة جوز'], finishes: ['جوزي'],
+      images: ['img/wardrobe-chevron-d1.jpg', 'img/wardrobe-chevron.jpg', 'img/wardrobe-chevron-d2.jpg'],
+      includes: ['دولاب']
+    },
+    {
+      id: 'k-living', slug: 'living', room: 'living', name: 'طقم صالون',
+      summary: 'طقم صالون بقاعدة خشب وقماش كتان.',
+      price: null, specs: { width: 300, depth: 190, height: 88 },
+      materials: ['خشب زان', 'كتان'], finishes: ['بيج', 'زيتي'],
+      images: ['img/living-set-d1.jpg', 'img/living-set.jpg', 'img/living-set-d2.jpg'],
+      includes: ['كنبة ٣', '٢ فردي']
+    },
+    {
+      id: 'k-corner', slug: 'corner', room: 'living', name: 'ركنة «ظل»',
+      summary: 'ركنة هادئة بخطوط ناعمة.',
+      price: null, specs: { width: 260, depth: 170, height: 82 },
+      materials: ['خشب', 'قماش'], finishes: ['رمادي'],
+      images: ['img/corner-sofa-d1.jpg', 'img/corner-sofa.jpg', 'img/corner-sofa-d2.jpg'],
+      includes: ['ركنة']
+    },
+    {
+      id: 'k-cabinet', slug: 'cabinet', room: 'living', name: 'فاترينة',
+      summary: 'فاترينة زجاج بإضاءة دافئة.',
+      price: null, specs: { width: 120, depth: 45, height: 200 },
+      materials: ['خشب', 'زجاج'], finishes: ['جوزي'],
+      images: ['img/cabinet-crystal-d1.jpg', 'img/cabinet-crystal.jpg', 'img/cabinet-crystal-d2.jpg'],
+      includes: ['فاترينة']
+    },
+    {
+      id: 'k-dining', slug: 'dining', room: 'dining', name: 'طاولة سفرة',
+      summary: 'طاولة خشب طبيعي تتفتح.',
+      price: null, specs: { width: 180, depth: 100, height: 76 },
+      materials: ['خشب طبيعي'], finishes: ['طبيعي'],
+      images: ['img/dining-console-d1.jpg', 'img/dining-console.jpg', 'img/dining-console-d2.jpg'],
+      includes: ['طاولة', '٦ كراسي']
+    },
+    {
+      id: 'k-console', slug: 'console', room: 'dining', name: 'كونسول بمرآة',
+      summary: 'كونسول مدخل بمرآة كبيرة.',
+      price: null, specs: { width: 150, depth: 40, height: 90 },
+      materials: ['خشب', 'مرآة'], finishes: ['بيج'],
+      images: ['img/console-aura-d1.jpg', 'img/console-aura.jpg', 'img/console-aura-d2.jpg'],
+      includes: ['كونسول']
+    },
+    {
+      id: 'k-vanity', slug: 'vanity', room: 'dressing', name: 'تسريحة بيضاوية',
+      summary: 'تسريحة بمرآة بيضاوية ودرج واحد.',
+      price: null, specs: { width: 100, depth: 42, height: 160 },
+      materials: ['خشب', 'مرآة'], finishes: ['أوف وايت'],
+      images: ['img/vanity-pearl-d1.jpg', 'img/vanity-pearl.jpg', 'img/vanity-pearl-d2.jpg'],
+      includes: ['تسريحة']
+    }
+  ],
+
+  measure: {
+    clearance: 70,
+    types: [
+      { id: 'bed', name: 'سرير', w: [100, 180, 200], d: [190, 200, 220] },
+      { id: 'wardrobe', name: 'دولاب', w: [80, 200, 320], d: [55, 60, 70] },
+      { id: 'dining', name: 'طاولة', w: [90, 160, 260], d: [80, 100, 120] },
+      { id: 'corner', name: 'ركنة', w: [160, 280, 360], d: [90, 180, 220] },
+      { id: 'vanity', name: 'تسريحة', w: [70, 110, 160], d: [35, 45, 60] },
+      { id: 'kitchen', name: 'مطبخ', w: [120, 240, 400], d: [55, 60, 70] }
+    ]
+  },
+
+  about: {
+    kicker: 'الدار',
+    title: 'ورشة المنصورة',
+    body: [
+      'دار النخيل ورشة أثاث في المنصورة، بتشتغل على قطع محدودة العدد وبمواعيد مكتوبة.',
+      'نموذج عرض تجريبي — الاسم والعنوان وأرقام التواصل وهمية.'
+    ],
+    points: [
+      { t: 'ضمان ٥ سنوات', d: 'على التجميع.' },
+      { t: 'توصيل', d: 'داخل الدلتا.' },
+      { t: 'قياس', d: 'قبل التصنيع.' },
+      { t: 'تشطيب', d: 'زيوت طبيعية.' }
+    ],
+    gallery: ['img/workshop.jpg', 'img/wardrobe-inside.jpg', 'img/showroom-dressing.jpg', 'img/bed-install.jpg']
+  },
+
+  footer: {
+    columns: [
+      { t: 'الدار', l: [{ t: 'الأوض', h: '#/rooms' }, { t: 'بالمقاس', h: '#/measure' }, { t: 'عن الدار', h: '#/about' }] },
+      { t: 'التواصل', l: [{ t: 'واتساب', h: 'wa' }, { t: 'اتصال', h: 'tel' }, { t: 'الموقع', h: 'map' }] }
+    ]
+  }
+};

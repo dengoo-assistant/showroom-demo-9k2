@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" preserveAspectRatio="xMidYMid slice">
+  <rect width="1200" height="900" fill="#EDE4D6"/>
+  <g stroke="#0C0B0A" stroke-opacity=".09" stroke-width="1">
+    <path d="M0 60H1200M0 140H1200M0 220H1200M0 300H1200M0 380H1200M0 460H1200M0 540H1200M0 620H1200M0 700H1200M0 780H1200M0 860H1200"/>
+    <path d="M60 0V900M140 0V900M220 0V900M300 0V900M380 0V900M460 0V900M540 0V900M620 0V900M700 0V900M780 0V900M860 0V900M940 0V900M1020 0V900M1100 0V900M1180 0V900"/>
+  </g>
+  <g fill="none" stroke="#0C0B0A" stroke-opacity=".55" stroke-width="3">
+    <rect x="180" y="170" width="840" height="560" rx="6"/>
+  </g>
+  <g fill="none" stroke="#C9A44C" stroke-width="7">
+    <path d="M210 200h360v120H210z"/>
+    <path d="M600 200h120v260H600z"/>
+    <path d="M210 440h240v120H210z"/>
+  </g>
+  <g fill="none" stroke="#0C0B0A" stroke-opacity=".35" stroke-width="2" stroke-dasharray="8 8">
+    <path d="M210 600h560"/>
+  </g>
+  <g fill="#0C0B0A" fill-opacity=".45" font-family="system-ui, sans-serif" font-size="22">
+    <text x="560" y="690">مطبخ بالمقاس — مخطط أفقي</text>
+  </g>
+</svg>

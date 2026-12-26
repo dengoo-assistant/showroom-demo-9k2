@@ -1,0 +1,311 @@
+import { brand } from './brand/index.js';
+import { $, $$, esc, icons, toast, sheet, closeSheet, money, waLink } from './ui.js';
+import * as cart from './store.js';
+import { bindMeasure } from './measure.js';
+import { viewHome, viewRooms, viewRoom, viewProduct, viewCart, viewCheckout, viewAbout, viewMeasure } from './views.js';
+
+/* ---------- theme ---------- */
+function applyTheme() {
+  const t = brand.theme;
+  const r = document.documentElement.style;
+  Object.entries(t).forEach(([k, v]) => {
+    if (k === 'fontsHref' || k === 'fontDisplay' || k === 'fontBody' || k === 'fontLatin') return;
+    r.setProperty(`--${k}`, v);
+  });
+  r.setProperty('--font-d', t.fontDisplay);
+  r.setProperty('--font-b', t.fontBody);
+  r.setProperty('--font-l', t.fontLatin);
+  const l = document.createElement('link');
+  l.rel = 'stylesheet'; l.href = t.fontsHref; document.head.append(l);
+  document.title = `${brand.name.ar} — ${brand.tagline.ar}`;
+  document.documentElement.lang = 'ar';
+  document.documentElement.dir = 'rtl';
+}
+
+/* ---------- chrome ---------- */
+function chrome() {
+  const U = brand.ui;
+  return `<div class="notice">${esc(U.disclaimer)}</div>
+  <header class="site-head" id="head">
+    <div class="head-in shell">
+      <a class="brand-lock" href="#/" aria-label="${esc(brand.name.ar)}">
+        <img data-logo src="${brand.logo.mark}" alt="${esc(brand.name.ar)}">
+        <span class="brand-name"><b>${esc(brand.name.ar)}</b><span>${esc(brand.name.en)}</span></span>
+      </a>
+      <nav class="nav-desk">
+        <a href="#/" data-nav="home">${esc(U.nav.home)}</a>
+        <a href="#/rooms" data-nav="rooms">${esc(U.nav.rooms)}</a>
+        <a href="#/measure" data-nav="measure">${esc(U.nav.measure)}</a>
+        <a href="#/about" data-nav="about">${esc(U.nav.about)}</a>
+      </nav>
+      <div class="head-actions">
+        <a class="icon-btn" href="#/cart" aria-label="${esc(U.nav.cart)}">${icons.cart}<span class="cart-count" id="cart-count" hidden>0</span></a>
+        <button class="icon-btn burger" data-menu aria-label="menu">${icons.menu}</button>
+      </div>
+    </div>
+  </header>
+  <main id="view"></main>
+  <footer class="site-foot">
+    <div class="shell">
+      <div class="foot-grid">
+        <div>
+          <div class="brand-lock" style="margin-bottom:.8rem">
+            <img data-logo src="${brand.logo.mark}" alt="">
+            <span class="brand-name"><b>${esc(brand.name.ar)}</b><span>${esc(brand.name.en)}</span></span>
+          </div>
+          <p style="font-size:.85rem;opacity:.6;max-width:34ch">${esc(brand.tagline.ar)} — ${esc(brand.contact.address)}</p>
+        </div>
+        ${brand.footer.columns.map(c => `<div><h4>${esc(c.t)}</h4>
+          ${c.l.map(l => {
+            const href = l.h === 'wa' ? waLink(`مرحبًا ${brand.name.ar}`) : l.h === 'tel' ? `tel:${brand.contact.phone}` : l.h === 'map' ? brand.contact.mapUrl : l.h;
+            const ext = /^https?:/.test(href) ? ' target="_blank" rel="noopener"' : '';
+            return `<a href="${href}"${ext}>${esc(l.t)}</a>`;
+          }).join('')}
+        </div>`).join('')}
+      </div>
+      <div class="foot-note">
+        <span>© ${new Date().getFullYear()} ${esc(brand.name.ar)} — ${esc(brand.descriptor.ar)}</span>
+        <span>${esc(brand.ui.disclaimer)}</span>
+      </div>
+    </div>
+  </footer>
+  <nav class="bottom-nav"><div class="in">
+    <a href="#/" data-nav="home">${icons.home}<span>${esc(U.nav.home)}</span></a>
+    <a href="#/rooms" data-nav="rooms">${icons.rooms}<span>${esc(U.nav.rooms)}</span></a>
+    <a href="#/measure" data-nav="measure">${icons.ruler}<span>${esc(U.nav.measure)}</span></a>
+    <a href="#/cart" data-nav="cart">${icons.cart}<span>${esc(U.nav.cart)}</span></a>
+  </div></nav>`;
+}
+
+/* ---------- cart badge ---------- */
+function paintCart() {
+  const n = cart.count();
+  const b = $('#cart-count');
+  if (b) { b.textContent = n; b.hidden = !n; }
+}
+
+/* ---------- hero rotation ---------- */
+let heroTimer;
+function bindHero() {
+  clearInterval(heroTimer);
+  const hero = $('[data-hero]');
+  if (!hero) return;
+  if (new URLSearchParams(location.search).has('still')) return;
+  const frames = $$('[data-frame]', hero);
+  const items = $$('[data-rail-item]', hero);
+  let i = 0;
+  const tEl = $('[data-stage-title]'), sEl = $('[data-stage-sub]');
+  const go = (id) => {
+    const idx = Math.max(0, frames.findIndex(f => f.dataset.frame === id));
+    i = idx;
+    frames.forEach((f, k) => f.classList.toggle('on', k === idx));
+    items.forEach((a, k) => a.classList.toggle('on', k === idx));
+    const r = brand.rooms[idx];
+    if (r && tEl) { tEl.textContent = r.title; sEl.textContent = r.sub; }
+  };
+  items.forEach(a => a.addEventListener('mouseenter', () => go(a.dataset.railItem)));
+  heroTimer = setInterval(() => {
+    if (document.hidden) return;
+    go(frames[(i + 1) % frames.length].dataset.frame);
+  }, 5200);
+}
+
+/* ---------- motion ---------- */
+function motion() {
+  const els = $$('.reveal');
+  if (!('IntersectionObserver' in window)) { els.forEach(e => e.classList.add('in')); return; }
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e, k) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('in'), k * 70);
+        io.unobserve(e.target);
+      }
+    });
+  }, { threshold: .14, rootMargin: '0px 0px -8% 0px' });
+  els.forEach(e => io.observe(e));
+
+  if (window.gsap && window.ScrollTrigger) {
+    const gsap = window.gsap;
+    gsap.registerPlugin(window.ScrollTrigger);
+    $$('.room-card img').forEach(img => {
+      gsap.fromTo(img, { yPercent: -4 }, {
+        yPercent: 4, ease: 'none',
+        scrollTrigger: { trigger: img.closest('.room-card'), start: 'top bottom', end: 'bottom top', scrub: true }
+      });
+    });
+  }
+}
+
+/* ---------- header state ---------- */
+function bindHead() {
+  const head = $('#head');
+  const onScroll = () => {
+    const y = window.scrollY;
+    head.classList.toggle('solid', y > 40);
+    const hero = $('[data-hero]');
+    const overHero = hero && y < hero.offsetHeight - 120;
+    head.classList.toggle('on-dark', !!overHero);
+  };
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+}
+
+/* ---------- product interactions ---------- */
+let qty = 1, finish = null;
+function bindProduct() {
+  qty = 1; finish = null;
+  const info = $('.pdp-info');
+  if (!info) return;
+  const p = brand.products.find(x => x.slug === location.hash.split('/p/')[1]);
+  if (!p) return;
+  finish = p.finishes[0];
+  $$('[data-thumb]').forEach(b => b.addEventListener('click', () => {
+    $$('[data-thumb]').forEach(x => x.classList.remove('on'));
+    b.classList.add('on');
+    $('[data-main]').src = b.dataset.thumb;
+  }));
+  $$('[data-swatch]').forEach(b => b.addEventListener('click', () => {
+    $$('[data-swatch]').forEach(x => x.classList.remove('on'));
+    b.classList.add('on'); finish = b.dataset.finish;
+  }));
+  $$('[data-q]').forEach(b => b.addEventListener('click', () => {
+    qty = Math.max(1, Math.min(99, qty + Number(b.dataset.q)));
+    $('[data-qty]').textContent = qty;
+  }));
+  const addBtn = $('[data-add]');
+  if (addBtn) addBtn.addEventListener('click', () => {
+    cart.add({ productId: p.id, name: p.name, image: p.images[0], price: p.price, finish, room: brand.rooms.find(r => r.id === p.room)?.title, qty });
+    addBtn.textContent = brand.ui.added; addBtn.classList.add('btn-gold'); addBtn.classList.remove('btn-dark');
+    toast(`${brand.ui.added} — ${p.name}`);
+    setTimeout(() => { addBtn.textContent = brand.ui.addToCart; addBtn.classList.remove('btn-gold'); addBtn.classList.add('btn-dark'); }, 1800);
+    qty = 1;
+  });
+}
+
+/* ---------- checkout ---------- */
+function bindCheckout() {
+  const form = $('#order-form');
+  if (!form) return;
+  const pick = (sel) => $$(`${sel} .pay-opt`).forEach(o => o.addEventListener('click', () => {
+    $$(`${sel} .pay-opt`).forEach(x => x.classList.remove('on'));
+    o.classList.add('on');
+  }));
+  pick('[data-delivery]'); pick('[data-payment]');
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    const fd = new FormData(form);
+    const val = (k) => (fd.get(k) || '').toString().trim();
+    let bad = false;
+    const check = (name, ok) => {
+      const f = form.querySelector(`[name="${name}"]`)?.closest('.field-line');
+      if (f) f.classList.toggle('invalid', !ok);
+      if (!ok) bad = true;
+    };
+    check('name', val('name').length > 2);
+    check('phone', /^01[0-9]{9}$/.test(val('phone').replace(/\s/g, '')));
+    check('city', val('city').length > 1);
+    check('address', val('address').length > 3);
+    if (bad) { toast('راجع البيانات الناقصة'); return; }
+    const order = {
+      name: val('name'), phone: val('phone'), city: val('city'), address: val('address'),
+      notes: val('notes'),
+      delivery: $('[data-delivery] .pay-opt.on')?.dataset.v,
+      payment: $('[data-payment] .pay-opt.on')?.dataset.v
+    };
+    const num = 'DM-' + Math.random().toString(36).slice(2, 6).toUpperCase();
+    const text = cart.orderText(order) + `\nرقم الطلب: ${num}`;
+    sheet(brand.ui.orderSent, `<div class="stack" style="gap:1rem">
+      <p>${esc(brand.ui.orderNote)}</p>
+      <div class="pill">${esc(num)}</div>
+      <a class="btn btn-dark btn-block" target="_blank" rel="noopener" href="${waLink(text)}">${esc(brand.ui.whatsappOrder)}</a>
+      <a class="btn btn-ghost btn-block" href="#/" data-close>${esc(brand.ui.continueShopping)}</a>
+    </div>`);
+    cart.clear();
+  });
+}
+
+/* ---------- router ---------- */
+function route() {
+  const h = location.hash.replace(/^#\/?/, '');
+  const [seg, arg] = h.split('/');
+  let html = '';
+  let nav = 'home';
+  switch (seg) {
+    case '': html = viewHome(); nav = 'home'; break;
+    case 'rooms': html = viewRooms(); nav = 'rooms'; break;
+    case 'room': html = viewRoom(arg); nav = 'rooms'; break;
+    case 'p': html = viewProduct(arg); nav = 'rooms'; break;
+    case 'measure': html = viewMeasure(); nav = 'measure'; break;
+    case 'cart': html = viewCart(); nav = 'cart'; break;
+    case 'checkout': html = viewCheckout(); nav = 'cart'; break;
+    case 'about': html = viewAbout(); nav = 'about'; break;
+    default: html = viewHome();
+  }
+  $('#view').innerHTML = html;
+  $$('[data-nav]').forEach(a => a.classList.toggle('active', a.dataset.nav === nav && (a.closest('.nav-desk') || a.closest('.bottom-nav'))));
+  window.scrollTo({ top: 0, behavior: 'instant' in document.documentElement.style ? 'instant' : 'auto' });
+  bindMeasure(document);
+  bindProduct();
+  bindCheckout();
+  bindHero();
+  motion();
+  bindHead();
+  paintCart();
+}
+
+/* ---------- global events ---------- */
+document.addEventListener('click', e => {
+  const quick = e.target.closest('[data-quick]');
+  if (quick) {
+    e.preventDefault();
+    const p = brand.products.find(x => x.id === quick.dataset.quick);
+    if (p) { cart.add({ productId: p.id, name: p.name, image: p.images[0], price: p.price, finish: p.finishes[0], room: brand.rooms.find(r => r.id === p.room)?.title }); toast(`${brand.ui.added} — ${p.name}`); }
+  }
+  const lq = e.target.closest('[data-line-q]');
+  if (lq) {
+    const it = cart.getItems().find(i => i.key === lq.dataset.lineQ);
+    cart.setQty(lq.dataset.lineQ, (it?.qty || 1) + Number(lq.dataset.d));
+    route();
+  }
+  const ld = e.target.closest('[data-line-del]');
+  if (ld) { cart.remove(ld.dataset.lineDel); route(); }
+  if (e.target.closest('[data-menu]')) {
+    sheet(brand.ui.nav.home, `<div class="stack" style="gap:.2rem">
+      ${['home:الرئيسية:/#/', 'rooms:' + brand.ui.nav.rooms + ':/#/rooms', 'measure:' + brand.ui.nav.measure + ':/#/measure', 'about:' + brand.ui.nav.about + ':/#/about'].map(s => {
+        const [, label, href] = s.split(':');
+        return `<a href="${href}" data-close style="padding:.9rem 0;border-bottom:1px solid var(--line);font-family:var(--font-d)">${esc(label)}</a>`;
+      }).join('')}
+      <a href="#/cart" data-close style="padding:.9rem 0;font-family:var(--font-d)">${esc(brand.ui.nav.cart)}</a>
+    </div>`);
+  }
+  if (e.target.closest('[data-close]')) closeSheet();
+});
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeSheet(); });
+cart.onChange(paintCart);
+window.addEventListener('hashchange', route);
+
+/* ---------- inline logo (so currentColor works) ---------- */
+async function inlineLogos() {
+  const els = $$('img[data-logo]');
+  if (!els.length) return;
+  try {
+    const txt = await (await fetch(brand.logo.mark)).text();
+    els.forEach(el => {
+      const wrap = document.createElement('span');
+      wrap.className = 'logo-svg';
+      wrap.innerHTML = txt.replace('<svg', '<svg style="width:100%;height:100%"');
+      el.replaceWith(wrap);
+    });
+  } catch (e) { /* keep img fallback */ }
+}
+
+/* ---------- still mode (screenshots) ---------- */
+if (new URLSearchParams(location.search).has('still')) document.documentElement.classList.add('still');
+
+/* ---------- boot ---------- */
+applyTheme();
+document.body.insertAdjacentHTML('afterbegin', chrome());
+inlineLogos();
+const noticeEl = $('.notice');
+if (noticeEl) document.documentElement.style.setProperty('--notice-h', noticeEl.offsetHeight + 'px');
+route();

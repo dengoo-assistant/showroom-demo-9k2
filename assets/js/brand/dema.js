@@ -1,0 +1,330 @@
+// ============================================================
+//  BRAND FILE — ديما فرنتشر (Dema Furniture)
+//  كل حاجة عن البراند هنا: الاسم، اللوجو، الألوان، الخطوط،
+//  الصور، النصوص، الأرقام، العملة، الأوض، المنتجات.
+//  لتغيير البراند: عدّل ملف brand/index.js (سطر واحد).
+// ============================================================
+export default {
+  id: 'dema',
+
+  name: { ar: 'ديما فرنتشر', en: 'DEMA FURNITURE' },
+  shortName: { ar: 'ديما', en: 'DEMA' },
+  tagline: { ar: 'أثاث يُقاس على بيتك، لا على الرف', en: 'Furniture measured to your home' },
+  descriptor: { ar: 'معرض ومصنع أثاث — دمياط', en: 'Furniture showroom & workshop — Damietta' },
+
+  logo: {
+    mark: 'assets/img/logo-dema.svg',
+    // اللوجو بياخد لونه من currentColor، فالتبديل بين الفاتح والغامق تلقائي
+    showWordmark: false
+  },
+
+  theme: {
+    paper: '#F7F2E9',
+    paper2: '#EFE7DA',
+    ink: '#0C0B0A',
+    ink2: '#1A1815',
+    gold: '#C9A44C',
+    goldSoft: '#E4CE97',
+    accent: '#E6007E',
+    walnut: '#3E2A1E',
+    line: 'rgba(12,11,10,.14)',
+    onDark: '#F7F2E9',
+    radius: '26px',
+    radiusSm: '16px',
+    fontDisplay: "'Noto Kufi Arabic', system-ui, sans-serif",
+    fontBody: "'IBM Plex Sans Arabic', system-ui, sans-serif",
+    fontLatin: "'Cormorant Garamond', serif",
+    fontsHref: 'https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Noto+Kufi+Arabic:wght@400;500;600;700;800&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&display=swap'
+  },
+
+  contact: {
+    phone: '01097787680',
+    phone2: '01155461161',
+    whatsapp: '201097787680',
+    whatsapp2: '201155461161',
+    address: 'دمياط — طريق بورسعيد — أرض أبو هندية',
+    mapUrl: 'https://maps.app.goo.gl/GnXoqj1jZpgjM2868',
+    hours: 'يوميًا من ١٠ صباحًا حتى ١٠ مساءً — بدون إجازات',
+    instagram: 'https://www.instagram.com/dema_furniture1'
+  },
+
+  currency: { code: 'EGP', label: 'ج.م' },
+
+  // نصوص الواجهة — كلها من هنا
+  ui: {
+    nav: { home: 'الرئيسية', rooms: 'الأوض', measure: 'بالمقاس', about: 'المعرض', cart: 'السلة' },
+    browseRooms: 'تصفح بالأوضة',
+    viewRoom: 'شوف الأوضة',
+    priceOnRequest: 'السعر عند الطلب',
+    askPrice: 'اطلب السعر',
+    addToCart: 'أضف للسلة',
+    added: 'اتضاف للسلة',
+    addRoomBundle: 'اطلب الأوضة كاملة',
+    customCta: 'اطلب على مقاسك',
+    dimensions: 'المقاسات',
+    materials: 'الخامات',
+    finishes: 'التشطيبات',
+    width: 'العرض',
+    depth: 'العمق',
+    height: 'الارتفاع',
+    cm: 'سم',
+    fromShowroom: 'من تنفيذنا في المعرض',
+    checkout: 'إتمام الطلب',
+    cartEmpty: 'السلة فاضية',
+    cartEmptyHint: 'ابدأ من الأوض أو جرّب حاسبة المقاس.',
+    orderSummary: 'ملخص الطلب',
+    total: 'الإجمالي',
+    delivery: 'التوصيل والتركيب',
+    payment: 'طريقة الدفع',
+    cod: 'الدفع عند الاستلام',
+    whatsappOrder: 'إرسال الطلب على واتساب',
+    orderSent: 'وصل طلبك',
+    orderNote: 'هنتواصل معاك لتأكيد المقاسات والموعد.',
+    continueShopping: 'كمل تصفح',
+    filters: 'الترتيب والفلترة',
+    sortDefault: 'الافتراضي',
+    sortName: 'بالاسم',
+    sheetClose: 'إغلاق',
+    qty: 'الكمية',
+    remove: 'حذف',
+    customPiece: 'قطعة على المقاس',
+    measureIntro: 'اكتب مقاس أوضتك، وشوف القطعة بتناسب مكانها ولا لأ — قبل ما تطلب.',
+    roomWidth: 'عرض الأوضة',
+    roomDepth: 'عمق الأوضة',
+    pieceType: 'نوع القطعة',
+    pieceSize: 'مقاس القطعة',
+    verdictFits: 'مناسب — فيه مساحة حركة مريحة',
+    verdictTight: 'مناسب بالعافية — محتاج تقلل المقاس شوية',
+    verdictNo: 'مش هيناسب — قلل المقاس أو غيّر اتجاه القطعة',
+    clearance: 'مساحة الحركة',
+    addCustom: 'أضف القطعة على المقاس للسلة',
+    recommended: 'مقاسات مقترحة لأوضتك',
+    customRoomsTitle: 'أوض بتتعمل من الصفر',
+    customRoomsBody: 'كل قطعة في الأوض دي بتترسم على مقاس المكان، فمفيش مقاسات جاهزة نعرضها. ابدأ بمقاس أوضتك.',
+    seeAll: 'شوف الكل',
+    backToRooms: 'كل الأوض',
+    pieces: 'قطعة',
+    disclaimer: 'نموذج عرض تصميمي — ليس الموقع الرسمي للبراند، ولا يتم تنفيذ طلبات حقيقية من هنا.',
+    madeIn: 'صناعة دمياط',
+    warranty: 'ضمان ١٠ سنوات',
+    deliveryNote: 'شحن وتركيب لجميع المحافظات',
+    trust1: 'قياس وتركيب داخل بيتك',
+    trust2: 'ضمان ١٠ سنوات على الخشب',
+    trust3: 'تشطيب على ذوقك',
+    trust4: 'متابعة بعد التسليم'
+  },
+
+  hero: {
+    eyebrow: 'دمياط — أرض أبو هندية',
+    title: ['أثاث', 'يتقاس', 'على بيتك'],
+    lead: 'بنبدأ من مقاس الأوضة، مش من كتالوج. اختار الأوضة، شوف القطع اللي بتدخل فيها، واطلب القطعة على مقاسك بالظبط.',
+    stats: [
+      { k: '١٣٧', v: 'تصميم منفَّذ' },
+      { k: '١٠', v: 'سنوات ضمان' },
+      { k: '٢٧', v: 'محافظة بنوصّلها' }
+    ]
+  },
+
+  sections: {
+    roomsKicker: 'ابدأ من الأوضة',
+    roomsTitle: 'كل أوضة بتتحكّى لوحدها',
+    roomsLead: 'غرفة النوم غير الأنتريه غير السفرة. اختار الأوضة الأول، وبعدها القطعة.',
+    measureKicker: 'الفرق الحقيقي',
+    measureTitle: 'القطعة بتتقاس على أوضتك، مش على الرف',
+    measureLead: 'حاسبة المقاس بترسم أوضتك بمقياس رسم، وتقولك القطعة بتناسب مكانها ولا محتاجة تعديل — قبل ما تطلب.',
+    bestKicker: 'من تنفيذنا',
+    bestTitle: 'قطع من المعرض',
+    bestLead: 'صور حقيقية من شغلنا في المعرض وفي بيوت العملاء.',
+    storyKicker: 'عن الورشة',
+    storyTitle: 'من الخشب لحد بيتك',
+    storyLead: 'بنشتغل من المصنع في دمياط على طول: النجار، التشطيب، القياس في البيت، والتركيب. من غير وسيط بينك وبين الورشة.',
+    storyPoints: [
+      { t: 'خشب موسكي وزنك', d: 'خامات مختارة، ومفيش بدائل أرخص بتتخبى ورا التشطيب.' },
+      { t: 'قياس في البيت', d: 'منجي بنقيس الأوضة قبل الرسم، عشان القطعة تدخل من الباب وتقف صح.' },
+      { t: 'تشطيب على ذوقك', d: 'قشرة خشب طبيعي، دهانات، أو لامينو — تختارها في المعرض.' },
+      { t: 'تركيب وتسليم', d: 'فريق التركيب بيجمّع ويظبط، وبنرجع بعد التسليم لو محتاج.' }
+    ]
+  },
+
+  // الأوض
+  rooms: [
+    { id: 'bedrooms', title: 'غرف نوم', sub: 'سرير · دولاب · تسريحة · كومودينو', image: 'img/master-bedroom.jpg', line: 'من أول السرير لحد آخر درفة في الدولاب.' },
+    { id: 'living', title: 'أنتريه', sub: 'ركنة · كنب · فاترينة', image: 'img/corner-sofa.jpg', line: 'الأوضة اللي البيت كله بيقعد فيها.' },
+    { id: 'dining', title: 'سفرة', sub: 'سفرة · كونسول · بوفيه', image: 'img/dining-console.jpg', line: 'طاولة بتكبر مع العيلة.' },
+    { id: 'dressing', title: 'دريسنج', sub: 'تسريحة · مرآة · وحدة تخزين', image: 'img/vanity-lumi.jpg', line: 'أول حاجة بتشوفها الصبح.' },
+    { id: 'kids', title: 'أطفال', sub: 'بالمقاس فقط', image: 'assets/img/plan-kids.svg', line: 'بتكبر مع الطفل، وبالمقاس.', customOnly: true },
+    { id: 'kitchens', title: 'مطابخ', sub: 'بالمقاس فقط', image: 'assets/img/plan-kitchen.svg', line: 'المطبخ بيتصمم على مساحة المطبخ.', customOnly: true }
+  ],
+
+  products: [
+    {
+      id: 'n-room-elegant', slug: 'bedroom-elegant', room: 'bedrooms',
+      name: 'غرفة نوم «إليجنت»', badge: 'الأكثر طلبًا',
+      summary: 'غرفة كاملة بلمسة مودرن على كلاسيك: سرير ١٨٠، دولاب ٣ درف، تسريحة بمرآة، وكومودينو. التشطيب في الصور لامينو بيج مع حواف دهبي.',
+      price: null,
+      specs: { width: 320, depth: 260, height: 220 },
+      materials: ['خشب موسكي', 'لامينو مقاوم للرطوبة', 'مفصلات هيدروليك'],
+      finishes: ['بيج دهبي', 'أبيض مطفي', 'جوزي'],
+      images: ['img/master-bedroom.jpg', 'img/master-bedroom-d1.jpg', 'img/master-bedroom-d2.jpg'],
+      includes: ['سرير ١٨٠×٢٠٠', 'دولاب ٣ درف', 'تسريحة + مرآة', '٢ كومودينو']
+    },
+    {
+      id: 'n-room-canada', slug: 'bedroom-canada', room: 'bedrooms',
+      name: 'غرفة نوم «كندا»',
+      summary: 'سرير بظهر مبطّن وقاعدة عالية، مع دولاب وشيش. الخشب ظاهر في الحواف، والتشطيب خفيف عشان الأوضة تبان أوسع.',
+      price: null,
+      specs: { width: 180, depth: 200, height: 120 },
+      materials: ['خشب موسكي', 'قماش مبطّن للظهر', 'دهان بولي يوريثان'],
+      finishes: ['بيج فاتح', 'رمادي دخاني', 'أوف وايت'],
+      images: ['img/bed-canada.jpg', 'img/bed-canada-d1.jpg', 'img/bed-canada-d2.jpg'],
+      includes: ['سرير ١٨٠×٢٠٠', 'شيش + ٢ كومودينو']
+    },
+    {
+      id: 'n-wardrobe-chevron', slug: 'wardrobe-chevron', room: 'bedrooms',
+      name: 'دولاب «شفيرون»',
+      badge: 'شغل يد',
+      summary: 'دولاب ٤ درف بقشرة خشب طبيعي بنقشة شيفيرون، وجوانب زجاج بإضاءة داخلية. أعمق من المعتاد عشان الشماعات تتشال وتتحط براحتها.',
+      price: null,
+      specs: { width: 220, depth: 62, height: 240 },
+      materials: ['قشرة خشب طبيعي', 'زجاج سيكوريت', 'إضاءة LED داخلية'],
+      finishes: ['جوزي طبيعي', 'أبنوس', 'عسلي'],
+      images: ['img/wardrobe-chevron.jpg', 'img/wardrobe-chevron-d1.jpg', 'img/wardrobe-chevron-d2.jpg'],
+      includes: ['دولاب ٤ درف', '٢ درج داخلي', 'إضاءة']
+    },
+    {
+      id: 'n-bed-solid', slug: 'bed-solid', room: 'bedrooms',
+      name: 'سرير «سوليد»',
+      summary: 'قاعدة سرير بظهر مستقيم، تصميم هادي بيقبل أي طراز حواليه. متاح بمقاسات ١٦٠ و١٨٠ و٢٠٠.',
+      price: null,
+      specs: { width: 180, depth: 200, height: 110 },
+      materials: ['خشب موسكي', 'قشرة بلوط'],
+      finishes: ['بلوط فاتح', 'بني محروق'],
+      images: ['img/bed-frame.jpg', 'img/bed-frame-d1.jpg', 'img/bed-frame-d2.jpg'],
+      includes: ['قاعدة سرير ١٨٠×٢٠٠']
+    },
+    {
+      id: 'n-living-royal', slug: 'living-royal', room: 'living',
+      name: 'أنتريه «ملك روحي»', badge: 'من المعرض',
+      summary: 'طقم أنتريه كامل: كنبة ٣، كنبتين فردي، وترابيزة. القماش بيختار العميل عيّنته من المعرض، والقاعدة خشب موسكي مش MDF.',
+      price: null,
+      specs: { width: 320, depth: 200, height: 90 },
+      materials: ['خشب موسكي', 'قماش مقاوم للبقع', 'إسفنج عالي الكثافة'],
+      finishes: ['بيج', 'رمادي فاتح', 'أخضر زيتي'],
+      images: ['img/living-set.jpg', 'img/living-set-d1.jpg', 'img/living-set-d2.jpg'],
+      includes: ['كنبة ٣', '٢ كنبة فردي', 'ترابيزة وسط']
+    },
+    {
+      id: 'n-corner-almas', slug: 'corner-almas', room: 'living',
+      name: 'ركنة «ألماز»',
+      summary: 'ركنة L بتخزين تحت المقعد. بتتفك وتتركب حسب اتجاه الأوضة، فاليمين والشمال بيتبدلوا من غير ما تغيّر القطعة.',
+      price: null,
+      specs: { width: 280, depth: 180, height: 85 },
+      materials: ['خشب موسكي', 'قماش قابل للفك والغسيل'],
+      finishes: ['رمادي دخاني', 'بيج رملي', 'أزرق ليلي'],
+      images: ['img/corner-sofa.jpg', 'img/corner-sofa-d1.jpg', 'img/corner-sofa-d2.jpg'],
+      includes: ['ركنة L', '٢ مسند', 'تخزين داخلي']
+    },
+    {
+      id: 'n-cabinet-crystal', slug: 'cabinet-crystal', room: 'living',
+      name: 'فاترينة «كريستال»',
+      summary: 'فاترينة بإضاءة داخلية ورفوف زجاج، للأنتريه أو للسفرة. الباب بيتفتح بضغطة.',
+      price: null,
+      specs: { width: 120, depth: 45, height: 200 },
+      materials: ['خشب موسكي', 'زجاج سيكوريت', 'إضاءة LED'],
+      finishes: ['جوزي', 'بيج'],
+      images: ['img/cabinet-crystal.jpg', 'img/cabinet-crystal-d1.jpg', 'img/cabinet-crystal-d2.jpg'],
+      includes: ['فاترينة باب ضغطة', '٣ رفوف زجاج']
+    },
+    {
+      id: 'n-dining-riviera', slug: 'dining-riviera', room: 'dining',
+      name: 'سفرة «ريفييرا»',
+      summary: 'طاولة سفرة مع ٦ كراسي، الطاولة بتتفتح لـ٨. الكراسي مبطّنة بقماش قابل للتنظيف.',
+      price: null,
+      specs: { width: 180, depth: 100, height: 76 },
+      materials: ['خشب موسكي', 'قشرة طبيعي', 'قماش مبطّن'],
+      finishes: ['بيج دهبي', 'جوزي'],
+      images: ['img/dining-console.jpg', 'img/dining-console-d1.jpg', 'img/dining-console-d2.jpg'],
+      includes: ['طاولة ١٨٠ (تتفتح ٢٣٠)', '٦ كراسي']
+    },
+    {
+      id: 'n-console-aura', slug: 'console-aura', room: 'dining',
+      name: 'كونسول «أورا»', badge: 'عرض الشهر',
+      summary: 'كونسول بمرآة كبيرة ورفّين، بيتحط في مدخل الشقة أو ورا السفرة. العرض المنشور في صفحتنا: ١١٬٠٠٠ ج.م للقطعة الواحدة.',
+      price: 11000, priceNote: 'عرض الشهر — قطعة واحدة (من منشور البراند)',
+      specs: { width: 160, depth: 40, height: 90 },
+      materials: ['خشب موسكي', 'مرآة', 'قشرة طبيعي'],
+      finishes: ['بيج/جوزي'],
+      images: ['img/console-aura.jpg', 'img/console-aura-d1.jpg', 'img/console-aura-d2.jpg'],
+      includes: ['كونسول + مرآة']
+    },
+    {
+      id: 'n-vanity-lumi', slug: 'vanity-lumi', room: 'dressing',
+      name: 'تسريحة «لومي»',
+      summary: 'تسريحة بمرآة بيضاوية وإضاءة، مع درجين وأرفف جانبية. بتتقفل وتفتح على رفوف تخزين.',
+      price: null,
+      specs: { width: 110, depth: 45, height: 160 },
+      materials: ['خشب موسكي', 'دهان مطفي', 'مرآة'],
+      finishes: ['أوف وايت دهبي', 'أبيض'],
+      images: ['img/vanity-lumi.jpg', 'img/vanity-lumi-d1.jpg', 'img/vanity-lumi-d2.jpg'],
+      includes: ['تسريحة + مرآة', 'كرسي']
+    },
+    {
+      id: 'n-vanity-rose', slug: 'vanity-rose', room: 'dressing',
+      name: 'تسريحة «روز»',
+      summary: 'تسريحة بمرآة مقوّسة و٣ أدراج، بتفاصيل دهبي. بتتعمل بنفس المقاس بأي عرض من ٩٠ لـ١٦٠ سم.',
+      price: null,
+      specs: { width: 120, depth: 45, height: 170 },
+      materials: ['خشب موسكي', 'دهان بولي يوريثان'],
+      finishes: ['أوف وايت', 'بيج وردي'],
+      images: ['img/vanity-rose.jpg', 'img/vanity-rose-d1.jpg', 'img/vanity-rose-d2.jpg'],
+      includes: ['تسريحة + مرآة', '٢ درج']
+    },
+    {
+      id: 'n-vanity-pearl', slug: 'vanity-pearl', room: 'dressing',
+      name: 'تسريحة «بيرل»',
+      summary: 'تسريحة صغيرة للمساحات الضيقة: مرآة بيضاوية، رفّ، ودرج. مناسبة لغرف النوم الصغيرة أو غرف البنات.',
+      price: null,
+      specs: { width: 90, depth: 40, height: 165 },
+      materials: ['خشب موسكي', 'مرآة', 'دهان مطفي'],
+      finishes: ['أوف وايت', 'رمادي فاتح'],
+      images: ['img/vanity-pearl.jpg', 'img/vanity-pearl-d1.jpg', 'img/vanity-pearl-d2.jpg'],
+      includes: ['تسريحة + مرآة']
+    }
+  ],
+
+  // حاسبة المقاس: حدود المقاسات المنطقية لكل نوع قطعة
+  measure: {
+    clearance: 60, // سم مساحة حركة مطلوبة قدام القطعة
+    types: [
+      { id: 'bed', name: 'سرير', w: [100, 180, 200], d: [190, 200, 220] },
+      { id: 'wardrobe', name: 'دولاب', w: [80, 200, 320], d: [55, 60, 70] },
+      { id: 'dining', name: 'سفرة', w: [90, 160, 260], d: [80, 100, 120] },
+      { id: 'corner', name: 'ركنة', w: [160, 280, 360], d: [90, 180, 220] },
+      { id: 'vanity', name: 'تسريحة', w: [70, 110, 160], d: [35, 45, 60] },
+      { id: 'kitchen', name: 'مطبخ', w: [120, 240, 400], d: [55, 60, 70] }
+    ]
+  },
+
+  about: {
+    kicker: 'عن المعرض',
+    title: 'معرض ومصنع في مكان واحد',
+    body: [
+      'ديما فرنتشر معرض ومصنع أثاث في دمياط، في أرض أبو هندية على طريق بورسعيد. بنصمم وننفّذ غرف نوم وأنتريهات وسفرات وتسريحات، وبنشتغل على المقاس.',
+      'الشغل كله بيتنفّذ في ورشتنا، وبنقيس الأوضة في البيت قبل التنفيذ، وبنوصّل ونركّب في كل المحافظات.'
+    ],
+    points: [
+      { t: '١٠ سنوات ضمان', d: 'على الخشب والتجميع، مع خدمة بعد البيع.' },
+      { t: 'شحن وتركيب', d: 'لجميع المحافظات، بفريق تركيب من عندنا.' },
+      { t: 'قياس قبل التنفيذ', d: 'منعملش قطعة قبل ما نقيس مكانها.' },
+      { t: 'تشطيب في المعرض', d: 'بتشوف العيّنة وتلمس الخامة قبل ما تدفع.' }
+    ],
+    gallery: ['img/master-bedroom.jpg', 'img/workshop.jpg', 'img/cabinet-crystal.jpg', 'img/dining-console.jpg', 'img/clients.jpg', 'img/showroom-wall.jpg']
+  },
+
+  footer: {
+    columns: [
+      { t: 'المعرض', l: [{ t: 'الأوض', h: '#/rooms' }, { t: 'بالمقاس', h: '#/measure' }, { t: 'عن المعرض', h: '#/about' }] },
+      { t: 'التواصل', l: [{ t: 'واتساب', h: 'wa' }, { t: 'اتصال', h: 'tel' }, { t: 'الموقع', h: 'map' }] }
+    ]
+  }
+};
