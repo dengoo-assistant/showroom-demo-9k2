@@ -12,6 +12,7 @@ function applyTheme() {
     if (k === 'fontsHref' || k === 'fontDisplay' || k === 'fontBody' || k === 'fontLatin') return;
     r.setProperty(`--${k}`, v);
   });
+  r.setProperty('--ghost', `"${brand.shortName.en}"`);
   r.setProperty('--font-d', t.fontDisplay);
   r.setProperty('--font-b', t.fontBody);
   r.setProperty('--font-l', t.fontLatin);
