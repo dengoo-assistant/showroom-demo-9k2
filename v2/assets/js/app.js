@@ -1,11 +1,11 @@
-import { brand } from './brand/index.v12261959.js';
-import {   $, $$, esc, icons, toast, sheet, closeSheet, money, waLink, pieceCount, toastAction } from './ui.v12261959.js';
-import * as cart from './store.v12261959.js';
-import { bindMeasure } from './measure.v12261959.js';
-import { bindPreview, openPreview } from './preview.v12261959.js';
-import { bindBuildRoom } from './buildroom.v12261959.js';
-import { bindInstallment } from './v2bits.v12261959.js';
-import { viewHome, viewRooms, viewRoom, viewProduct, viewCart, viewCheckout, viewAbout, viewMeasure, viewVisit } from './views.v12261959.js';
+import { brand } from './brand/index.v12262008.js';
+import {   $, $$, esc, icons, toast, sheet, closeSheet, money, waLink, pieceCount, toastAction } from './ui.v12262008.js';
+import * as cart from './store.v12262008.js';
+import { bindMeasure } from './measure.v12262008.js';
+import { bindPreview, openPreview } from './preview.v12262008.js';
+import { bindBuildRoom } from './buildroom.v12262008.js';
+import { bindInstallment, bindSizeSlider, bindCompare } from './v2bits.v12262008.js';
+import { viewHome, viewRooms, viewRoom, viewProduct, viewCart, viewCheckout, viewAbout, viewMeasure, viewVisit } from './views.v12262008.js';
 
 /* ---------- theme ---------- */
 function applyTheme() {
@@ -419,7 +419,7 @@ function route() {
   window.scrollTo({ top: 0, behavior: 'instant' in document.documentElement.style ? 'instant' : 'auto' });
   bindMeasure(document);
   bindBuildRoom(document);
-  bindInstallment(document);
+  bindInstallment(document); bindSizeSlider(document); bindCompare(document);
   bindProduct();
   bindBuilder();
   bindVisit();

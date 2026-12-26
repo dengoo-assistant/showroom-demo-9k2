@@ -2,7 +2,7 @@
 //  BRAND FILE — ديما فرنتشر (Dema Furniture)
 //  كل حاجة عن البراند هنا: الاسم، اللوجو، الألوان، الخطوط،
 //  الصور، النصوص، الأرقام، العملة، الأوض، المنتجات.
-//  لتغيير البراند: عدّل ملف brand/index.v12261959.js (سطر واحد).
+//  لتغيير البراند: عدّل ملف brand/index.v12262008.js (سطر واحد).
 // ============================================================
 export default {
   id: 'dema',
@@ -83,6 +83,29 @@ export default {
     rrKicker: 'من أوض ناس حقيقية',
     rrTitle: 'القطعة دي في أوض ناس حقيقية',
     rrLead: 'صور من تنفيذنا في بيوت العملاء وفي المعرض — من غير رتوش.',
+    szKicker: 'بالمقاس — مش بالمتر المربع',
+    szTitle: 'اسحب العرض، وشوف السعر بيتحرك',
+    szLead: 'الركنة بتتقص على حيطة أوضتك. اسحب وشوف الشكل والسعر مع كل ١٠ سم.',
+    szPrice: 'السعر التقديري',
+    szWidth: 'العرض',
+    szCm: 'سم',
+    szScale: 'العرض على الحيطة',
+    szCta: 'اطلب المقاس ده على واتساب',
+    cmpKicker: 'قبل ما تقرر',
+    cmpTitle: 'قارن قطعتين في شاشة واحدة',
+    cmpIntro: 'اختار قطعتين وشوف الفرق في السعر والمقاس والخامة على طول.',
+    cmpChange: 'تغيير',
+    cmpPick: 'اختار القطعة',
+    cmpVs: 'ضد',
+    cmpVerdict: '{cheaper} أوفر بـ {diff} — و{wider} بياخد مساحة أكبر بـ {gap} سم في العرض.',
+    cmpPrice: 'السعر',
+    cmpSize: 'المقاس (عرض×عمق×ارتفاع)',
+    cmpMaterials: 'الخامات',
+    cmpFinishes: 'عدد التشطيبات',
+    cmpLeadTime: 'مدة التنفيذ',
+    cmpDays: 'يوم',
+    cmpWarranty: 'الضمان',
+    cmpYears: 'سنين',
     betaTag: 'v2',
     buildKicker: 'قطعة قطعة',
     buildTitle: 'شوف الأوضة وهي بتتبنى',
@@ -210,6 +233,14 @@ export default {
     room: 'living',
     spots: [{x:30,y:60},{x:74,y:33},{x:52,y:80}]
   },
+  sizeSlider: {
+    productId: 'n-corner-almas',
+    wallCm: 340,
+    sizes: [{ w: 200, price: 19500 }, { w: 240, price: 22000 }, { w: 280, price: 24500 }, { w: 320, price: 27500 }],
+    note: 'السعر تقديري وبيفرق حسب القماش والتشطيب — المقاس النهائي بيتأكد على الأرض.'
+  },
+  compare: { picks: ['n-room-elegant', 'n-room-canada'] },
+
   products: [
     {
       id: 'n-room-elegant', slug: 'bedroom-elegant', room: 'bedrooms',
