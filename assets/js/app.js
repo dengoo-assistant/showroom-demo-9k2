@@ -413,39 +413,118 @@ async function inlineLogos() {
 if (new URLSearchParams(location.search).has('still')) document.documentElement.classList.add('still');
 
 /* ---------- intro / loading screen ---------- */
-function runIntro() {
-  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (reduced) { document.body.classList.add('ready'); return; }
-  const seen = sessionStorage.getItem('intro-seen');
+function introHTML(kind) {
   const words = brand.name.ar.split(' ').filter(Boolean);
-  const el = document.createElement('div');
-  el.id = 'intro';
-  el.innerHTML = `<div class="intro-veil"></div>
+  const name = `<div class="intro-name">${words.map((w, i) => `<span style="animation-delay:${(0.42 + i * 0.08).toFixed(2)}s">${esc(w)}</span>`).join(' ')}</div>`;
+  const sub = `<div class="intro-sub">${esc(brand.name.en)}</div>`;
+  const logo = `<img data-logo src="${brand.logo.mark}" alt="">`;
+
+  if (kind === 'a') {
+    const rows = Array.from({ length: 6 }, (_, i) => {
+      const dir = i < 3 ? 'up' : 'dn';
+      const from = i % 2 ? '-118%' : '118%';
+      const open = dir === 'up' ? '-104%' : '104%';
+      return `<div class="plank ${dir}" style="--from:${from};--open:${open};--id:${(i * 0.06).toFixed(3)}s;--od:${(0.72 + Math.abs(i - 2.5) * 0.04).toFixed(3)}s"><i></i></div>`;
+    }).join('');
+    return `<div class="intro-in in-plank">
+      <div class="planks" aria-hidden="true">${rows}</div>
+      <div class="plank-glow"></div>
+      <div class="plank-mark">${logo}</div>
+      ${name}${sub}
+    </div>`;
+  }
+  if (kind === 'b') {
+    return `<div class="in-light">
+      <div class="light-photo" style="background-image:url('${brand.about.gallery[0]}')"></div>
+      <div class="light-spot"></div>
+      <div class="light-vig"></div>
+      <div class="light-copy">
+        <div class="light-mark">${logo}</div>
+        ${name}${sub}
+      </div>
+    </div>`;
+  }
+  if (kind === 'c') {
+    const ticks = Array.from({ length: 21 }, (_, i) => `<i style="animation-delay:${(0.06 * i).toFixed(2)}s" class="${i % 5 === 0 ? 'big' : ''}"></i>`).join('');
+    return `<div class="intro-in in-measure">
+      <div class="tape">
+        <div class="tape-line"><span class="tape-ticks">${ticks}</span><b class="tape-num" data-tape>٠</b></div>
+        <span class="tape-unit">سم</span>
+      </div>
+      <div class="measure-mark">${logo}</div>
+      ${name}${sub}
+    </div>`;
+  }
+  return `<div class="intro-veil"></div>
     <div class="intro-in">
       <div class="intro-mark">
         <svg class="ring" viewBox="0 0 120 120"><circle cx="60" cy="60" r="52"/></svg>
-        <img data-logo src="${brand.logo.mark}" alt="">
+        ${logo}
       </div>
-      <div class="intro-name">${words.map((w, i) => `<span style="animation-delay:${(0.3 + i * 0.09).toFixed(2)}s">${esc(w)}</span>`).join(' ')}</div>
-      <div class="intro-sub">${esc(brand.name.en)}</div>
+      ${name}${sub}
       <div class="intro-bar"><i></i></div>
     </div>`;
+}
+
+function runIntro() {
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduced) { document.body.classList.add('ready'); return; }
+  const params = new URLSearchParams(location.search);
+  const kind = (params.get('intro') || 'ring').toLowerCase();
+  const seen = sessionStorage.getItem('intro-seen');
+  const el = document.createElement('div');
+  el.id = 'intro';
+  el.dataset.kind = kind;
+  el.innerHTML = introHTML(kind);
   document.body.append(el);
   inlineLogos();
   document.body.classList.add('locked');
-  const dur = seen ? 520 : 1750;
-  // ?introhold=1 — بيسيب شاشة الإنترو مفتوحة (للفحص بالسكرين بس)
-  const hold = new URLSearchParams(location.search).has('introhold');
+
+  // عدّاد شريط القياس (نسخة c)
+  if (kind === 'c') {
+    const num = el.querySelector('[data-tape]');
+    const t0 = performance.now();
+    const AR = ['٠','١','٢','٣','٤','٥','٦','٧','٨','٩'];
+    const toAr = n => String(n).replace(/[0-9]/g, d => AR[d]);
+    const tick = now => {
+      const p = Math.min(1, (now - t0) / 1100);
+      const v = Math.round(180 * (1 - Math.pow(1 - p, 3)));
+      if (num) num.textContent = toAr(v);
+      if (p < 1) requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  }
+
+  const dur = seen ? 520 : (kind === 'ring' ? 1750 : 1900);
+  const hold = params.has('introhold');
+  let finished = false;
   const finish = () => {
+    if (finished) return;
+    finished = true;
     document.body.classList.remove('locked');
     document.body.classList.add('ready');
     if (hold) return;
-    // الهيرو يبدأ يطلع تحت الإنترو، وبعد ٢٦٠ مللي الشاشة تتشال — عشان مايتكشفش صفحة فاضية
     setTimeout(() => {
       el.classList.add('done');
       setTimeout(() => el.remove(), 1300);
     }, 260);
   };
+
+  // سكيپ: أي دوسة أو مفتاح
+  const skip = e => { if (e.type === 'keydown' && !['Escape', 'Enter', ' '].includes(e.key)) return; finish(); };
+  el.addEventListener('click', skip);
+  el.addEventListener('touchstart', skip, { passive: true });
+  document.addEventListener('keydown', skip, { once: false });
+
+  // ?introfreeze=900 — يوقف الحركة عند لحظة معينة (للفحص بالسكرين)
+  const freeze = Number(params.get('introfreeze') || 0);
+  if (freeze) {
+    document.documentElement.classList.add('intro-frozen');
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      el.getAnimations({ subtree: true }).forEach(a => { try { a.currentTime = freeze; a.pause(); } catch (e) {} });
+    }));
+    return;
+  }
   setTimeout(finish, dur);
   sessionStorage.setItem('intro-seen', '1');
 }

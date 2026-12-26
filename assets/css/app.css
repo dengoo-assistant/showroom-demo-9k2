@@ -482,3 +482,61 @@ body:not(.ready) .hero-title{animation:none}
 .vb-txt{display:grid;gap:.35rem;max-width:46ch}
 .vb-txt b{font-family:var(--font-d);font-size:clamp(1.15rem,2.4vw,1.6rem)}
 .vb-txt p{font-size:.85rem;color:rgba(12,11,10,.6)}
+/* ================= إنترو أ: الخشب بيتجمّع ================= */
+.in-wood{position:relative;width:min(400px,84vw);height:min(400px,84vw);display:grid;place-items:center}
+.in-wood .wood{position:absolute;inset:0;width:100%;height:100%;color:rgba(228,206,151,.95);filter:drop-shadow(0 0 10px rgba(201,164,76,.35))}
+.in-wood .wg{stroke-dasharray:140;stroke-dashoffset:140;animation:woodDraw .75s cubic-bezier(.4,0,.2,1) forwards,woodGather .7s cubic-bezier(.45,0,.25,1) .78s forwards}
+@keyframes woodDraw{to{stroke-dashoffset:0}}
+@keyframes woodGather{to{opacity:0;transform:translateX(var(--tx,0))}}
+.wood-mark{width:108px;height:108px;display:grid;place-items:center;opacity:0;transform:scale(.7);animation:introMark .85s cubic-bezier(.22,1,.36,1) .95s forwards;filter:drop-shadow(0 10px 34px rgba(201,164,76,.25))}
+.wood-mark img,.wood-mark .logo-svg{width:100%;height:100%;display:block}
+
+/* ================= إنترو ب: الضوء بيكشف الأوضة ================= */
+.in-light{position:absolute;inset:0;overflow:hidden;display:grid;place-items:center}
+.light-photo{position:absolute;inset:0;background-size:cover;background-position:center;filter:brightness(.5) saturate(.9);transform:scale(1.12);animation:lightZoom 2s cubic-bezier(.3,0,.2,1) forwards}
+@keyframes lightZoom{to{transform:scale(1.02)}}
+.light-spot{position:absolute;top:-20%;bottom:-20%;width:62vw;background:radial-gradient(closest-side,rgba(255,240,205,.85),rgba(201,164,76,.28) 45%,transparent 72%);mix-blend-mode:screen;filter:blur(10px);animation:lightSweep 1.35s cubic-bezier(.45,0,.25,1) .05s forwards}
+@keyframes lightSweep{from{transform:translateX(-70vw) rotate(6deg)}to{transform:translateX(70vw) rotate(6deg)}}
+.light-vig{position:absolute;inset:0;background:radial-gradient(circle at 50% 48%,rgba(12,11,10,.15) 0 22%,rgba(12,11,10,.72) 62%,#0c0b0a 100%);animation:vigOut .9s ease .75s forwards}
+@keyframes vigOut{to{background:radial-gradient(circle at 50% 48%,rgba(12,11,10,.35) 0 26%,rgba(12,11,10,.85) 66%,#0c0b0a 100%)}}
+.light-copy{position:relative;z-index:2;display:grid;justify-items:center;gap:.9rem;text-align:center}
+.light-mark{width:96px;height:96px;opacity:0;transform:translateY(10px) scale(.9);animation:introMark .9s cubic-bezier(.22,1,.36,1) .85s forwards;filter:drop-shadow(0 8px 30px rgba(0,0,0,.55))}
+.light-mark img,.light-mark .logo-svg{width:100%;height:100%;display:block}
+.in-light .intro-name{text-shadow:0 2px 24px rgba(0,0,0,.6)}
+.in-light .intro-sub{color:rgba(247,242,233,.7);text-shadow:0 2px 18px rgba(0,0,0,.7)}
+
+/* ================= إنترو ج: مسطرة ومقاس ================= */
+.in-measure{display:grid;justify-items:center;gap:1.1rem;width:min(560px,88vw)}
+.tape{position:relative;width:100%;display:grid;justify-items:center;gap:.5rem}
+.tape-line{position:relative;height:38px;width:0;border-top:2px solid rgba(228,206,151,.9);box-shadow:0 -1px 12px rgba(201,164,76,.35);
+  animation:tapeOpen 1s cubic-bezier(.3,0,.2,1) forwards}
+@keyframes tapeOpen{to{width:100%}}
+.tape-ticks{position:absolute;inset:0;display:flex;justify-content:space-between}
+.tape-ticks i{width:1px;height:8px;background:rgba(201,164,76,.7);opacity:0;animation:introLetter .3s ease forwards}
+.tape-ticks i.big{height:16px;background:rgba(228,206,151,.95)}
+.tape-num{position:absolute;left:50%;transform:translateX(-50%);bottom:-2.6rem;font-family:var(--font-d);font-size:2.1rem;color:var(--goldSoft);letter-spacing:.02em;text-shadow:0 6px 24px rgba(201,164,76,.35)}
+.tape-unit{font-size:.72rem;letter-spacing:.3em;color:rgba(247,242,233,.45)}
+.measure-mark{width:96px;height:96px;opacity:0;transform:scale(.85);animation:introMark .8s cubic-bezier(.22,1,.36,1) .92s forwards}
+.measure-mark img,.measure-mark .logo-svg{width:100%;height:100%;display:block}
+
+.intro-frozen #intro *,.intro-frozen #intro{animation-play-state:paused!important}
+
+/* intro A: planks of wood assemble, then the wall opens */
+.in-plank{position:relative;width:100vw;height:100vh;display:grid;place-items:center;justify-items:center;align-content:center;gap:.5rem}
+.in-plank .planks{position:absolute;inset:0;display:grid;grid-template-rows:repeat(6,1fr);gap:3px}
+.in-plank .plank{overflow:hidden;animation:plankOpen .62s cubic-bezier(.5,0,.22,1) var(--od) forwards}
+.in-plank .plank i{display:block;height:100%;transform:translateX(var(--from));animation:plankIn .62s cubic-bezier(.22,1,.36,1) var(--id) forwards;
+  background:
+    repeating-linear-gradient(180deg,rgba(255,235,200,.045) 0 1px,rgba(0,0,0,.05) 1px 3px),
+    linear-gradient(90deg,#1d150c 0%,#3d2c19 22%,#6a4f2c 46%,#a07c42 50%,#6a4f2c 54%,#3d2c19 78%,#1d150c 100%);
+  box-shadow:inset 0 1px 0 rgba(255,238,200,.16),inset 0 -1px 0 rgba(0,0,0,.6)}
+
+@keyframes plankIn{to{transform:translateX(0)}}
+@keyframes plankOpen{to{transform:translateY(var(--open));opacity:.9}}
+.in-plank .plank-glow{position:absolute;width:70vw;height:70vw;max-width:340px;max-height:340px;border-radius:50%;
+  background:radial-gradient(circle,rgba(201,164,76,.30),rgba(201,164,76,0) 62%);opacity:0;animation:plankGlow .9s ease-out .72s forwards}
+@keyframes plankGlow{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:scale(1)}}
+.in-plank .plank-mark{position:relative;z-index:2;width:108px;height:108px;display:grid;place-items:center;opacity:0;transform:scale(.66);
+  animation:introMark .8s cubic-bezier(.22,1,.36,1) .98s forwards;filter:drop-shadow(0 12px 36px rgba(0,0,0,.6))}
+.in-plank .plank-mark img,.in-plank .plank-mark .logo-svg{width:100%;height:100%;display:block}
+.in-plank .intro-name,.in-plank .intro-sub{position:relative;z-index:2}
