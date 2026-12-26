@@ -168,21 +168,40 @@ function bindHead() {
 
 /* ---------- product interactions ---------- */
 let qty = 1, finish = null;
-function bindBundle() {
-  const b = document.querySelector('[data-bundle]');
-  if (!b) return;
-  b.addEventListener('click', () => {
-    const items = brand.products.filter(p => p.room === b.dataset.bundle && p.price);
-    items.forEach(p => {
-      const net = Math.round((p.price * 0.93) / 500) * 500;
-      cart.add({ productId: p.id, name: p.name, image: p.images[0], price: net,
-        priceNote: 'سعر الأوضة كاملة (توفير ٧٪)', room: brand.rooms.find(r => r.id === p.room)?.title, qty: 1 });
-    });
-    b.textContent = brand.ui.added + ' — ' + items.length;
-    b.classList.add('btn-dark'); b.classList.remove('btn-gold');
-    toast(`${brand.ui.added} — ${items.length} ${brand.ui.pieces}`);
-    paintCart();
-  });
+const AR_DAYS = ['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
+const AR_MONTHS = ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+const arNum = n => String(n).replace(/[0-9]/g, d => '٠١٢٣٤٥٦٧٨٩'[d]);
+
+function builderCalc(box) {
+  const items = brand.products.filter(p => p.room === box.dataset.room);
+  const picked = items.filter(p => p.price && box.querySelector(`[data-bpick="${p.id}"]`)?.checked);
+  const total = picked.reduce((a, p) => a + p.price, 0);
+  const save = picked.length >= 3 ? Math.round((total * 0.07) / 500) * 500 : 0;
+  const bt = box.querySelector('[data-btotal]'); if (bt) bt.textContent = money(total - save);
+  const was = box.querySelector('[data-bwas]');
+  if (was) { was.textContent = save ? money(total) : ''; was.style.display = save ? '' : 'none'; }
+  const bs = box.querySelector('[data-bsave]');
+  if (bs) bs.textContent = save ? `${brand.builder.save} ${money(save)}` : '';
+  const btn = box.querySelector('[data-badd]'); if (btn) btn.disabled = !picked.length;
+  const cnt = box.querySelector('[data-bcount]'); if (cnt) cnt.textContent = arNum(picked.length);
+  return { picked, save };
+}
+
+function paintDeliv(box) {
+  const sel = box.querySelector('[data-gov]');
+  if (!sel || !sel.selectedOptions[0]) return;
+  const opt = sel.selectedOptions[0];
+  const days = Number(box.dataset.prod || 21) + Number(opt.dataset.days || 3);
+  const fee = Number(opt.dataset.fee || 0);
+  const d = new Date(); d.setDate(d.getDate() + days);
+  const out = box.querySelector('[data-dout]');
+  if (out) out.innerHTML = `<span class="d-date">تكون جاهزة عندك حوالي <b>${AR_DAYS[d.getDay()]} ${arNum(d.getDate())} ${AR_MONTHS[d.getMonth()]}</b></span>
+    <span class="d-fee">${fee ? `الشحن والتركيب ${money(fee)}` : 'الشحن والتركيب مجاني'}</span>`;
+}
+
+function bindBuilder() {
+  $$('[data-builder]').forEach(box => builderCalc(box));
+  $$('[data-deliv]').forEach(box => paintDeliv(box));
 }
 
 function bindVisit() {
@@ -348,7 +367,7 @@ function route() {
   window.scrollTo({ top: 0, behavior: 'instant' in document.documentElement.style ? 'instant' : 'auto' });
   bindMeasure(document);
   bindProduct();
-  bindBundle();
+  bindBuilder();
   bindVisit();
   bindCheckout();
   bindHero();
@@ -377,6 +396,22 @@ document.addEventListener('click', e => {
   }
   const ld = e.target.closest('[data-line-del]');
   if (ld) { cart.remove(ld.dataset.lineDel); route(); }
+  const badd = e.target.closest('[data-badd]');
+  if (badd) {
+    const box = badd.closest('[data-builder]');
+    const { picked, save } = builderCalc(box);
+    picked.forEach(p => {
+      const net = save ? Math.round((p.price * 0.93) / 500) * 500 : p.price;
+      cart.add({ productId: p.id, name: p.name, image: p.images[0], price: net,
+        priceNote: save ? 'سعر الأوضة كاملة (توفير ٧٪)' : undefined,
+        room: brand.rooms.find(r => r.id === p.room)?.title, qty: 1 });
+    });
+    if (picked.length) {
+      toast(`${brand.ui.added} — ${picked.length} ${brand.ui.pieces}`);
+      flyToCart(badd);
+      paintCart();
+    }
+  }
   if (e.target.closest('[data-menu]')) {
     sheet(brand.ui.nav.home, `<div class="stack" style="gap:.2rem">
       ${['home:الرئيسية:/#/', 'rooms:' + brand.ui.nav.rooms + ':/#/rooms', 'measure:' + brand.ui.nav.measure + ':/#/measure', 'visit:' + brand.ui.nav.visit + ':/#/visit', 'about:' + brand.ui.nav.about + ':/#/about'].map(s => {
@@ -387,6 +422,12 @@ document.addEventListener('click', e => {
     </div>`);
   }
   if (e.target.closest('[data-close]')) closeSheet();
+});
+document.addEventListener('change', e => {
+  const pick = e.target.closest('[data-bpick]');
+  if (pick) builderCalc(pick.closest('[data-builder]'));
+  const gov = e.target.closest('[data-gov]');
+  if (gov) paintDeliv(gov.closest('[data-deliv]'));
 });
 document.addEventListener('keydown', e => { if (e.key === 'Escape') closeSheet(); });
 cart.onChange(paintCart);
@@ -466,12 +507,18 @@ function introHTML(kind) {
     </div>`;
 }
 
-function runIntro() {
+function playIntro(kind, opts = {}) {
+  const { seen = false, hold = false, freeze = 0 } = opts;
+  const prev = document.getElementById('intro');
+  if (prev) prev.remove();
+  document.documentElement.classList.remove('intro-frozen');
+  document.body.classList.remove('ready');
+
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (reduced) { document.body.classList.add('ready'); return; }
-  const params = new URLSearchParams(location.search);
-  const kind = (params.get('intro') || 'ring').toLowerCase();
-  const seen = sessionStorage.getItem('intro-seen');
+  if (reduced && !freeze) {
+    document.body.classList.add('ready'); document.body.classList.remove('locked'); return;
+  }
+
   const el = document.createElement('div');
   el.id = 'intro';
   el.dataset.kind = kind;
@@ -487,20 +534,21 @@ function runIntro() {
     const AR = ['٠','١','٢','٣','٤','٥','٦','٧','٨','٩'];
     const toAr = n => String(n).replace(/[0-9]/g, d => AR[d]);
     const tick = now => {
+      if (!num || !num.isConnected) return;
       const p = Math.min(1, (now - t0) / 1100);
-      const v = Math.round(180 * (1 - Math.pow(1 - p, 3)));
-      if (num) num.textContent = toAr(v);
+      num.textContent = toAr(Math.round(180 * (1 - Math.pow(1 - p, 3))));
       if (p < 1) requestAnimationFrame(tick);
     };
     requestAnimationFrame(tick);
   }
 
   const dur = seen ? 520 : (kind === 'ring' ? 1750 : 1900);
-  const hold = params.has('introhold');
   let finished = false;
+  const ac = new AbortController();
   const finish = () => {
     if (finished) return;
     finished = true;
+    ac.abort();
     document.body.classList.remove('locked');
     document.body.classList.add('ready');
     if (hold) return;
@@ -510,14 +558,12 @@ function runIntro() {
     }, 260);
   };
 
-  // سكيپ: أي دوسة أو مفتاح
-  const skip = e => { if (e.type === 'keydown' && !['Escape', 'Enter', ' '].includes(e.key)) return; finish(); };
-  el.addEventListener('click', skip);
-  el.addEventListener('touchstart', skip, { passive: true });
-  document.addEventListener('keydown', skip, { once: false });
+  el.addEventListener('click', finish);
+  el.addEventListener('touchstart', finish, { passive: true });
+  document.addEventListener('keydown', e => {
+    if (['Escape', 'Enter', ' '].includes(e.key)) finish();
+  }, { signal: ac.signal });
 
-  // ?introfreeze=900 — يوقف الحركة عند لحظة معينة (للفحص بالسكرين)
-  const freeze = Number(params.get('introfreeze') || 0);
   if (freeze) {
     document.documentElement.classList.add('intro-frozen');
     requestAnimationFrame(() => requestAnimationFrame(() => {
@@ -526,8 +572,54 @@ function runIntro() {
     return;
   }
   setTimeout(finish, dur);
-  sessionStorage.setItem('intro-seen', '1');
+  if (!seen) sessionStorage.setItem('intro-seen', '1');
 }
+
+function mountPick(initial) {
+  const items = [['ring', 'القديم'], ['a', 'a'], ['b', 'b'], ['c', 'c']];
+  const bar = document.createElement('div');
+  bar.className = 'intro-pick';
+  bar.innerHTML = `<span class="ip-label">معاينة الإنترو</span>
+    ${items.map(([k, l]) => `<button data-ipick="${k}" class="${k === initial ? 'on' : ''}">${l}</button>`).join('')}
+    <a class="ip-x" href="?" title="قفل المعاينة">×</a>`;
+  document.body.append(bar);
+  document.body.classList.add('has-pick');
+  bar.addEventListener('click', e => {
+    const b = e.target.closest('[data-ipick]');
+    if (!b) return;
+    bar.querySelectorAll('[data-ipick]').forEach(x => x.classList.toggle('on', x === b));
+    playIntro(b.dataset.ipick, { seen: false });
+  });
+  playIntro(initial, { seen: false, freeze: Number(new URLSearchParams(location.search).get('introfreeze') || 0) });
+}
+
+function runIntro() {
+  const params = new URLSearchParams(location.search);
+  let kind = (params.get('intro') || 'ring').toLowerCase();
+  if (!['ring', 'a', 'b', 'c'].includes(kind)) kind = 'ring';
+
+  // ?pick=1 — وضع معاينة: شريط أزرار يبدّل الإنترو من غير ريفريش
+  if (params.has('pick')) {
+    document.body.classList.add('ready');
+    document.body.classList.remove('locked');
+    mountPick(kind);
+    return;
+  }
+
+  playIntro(kind, {
+    seen: !!sessionStorage.getItem('intro-seen'),
+    hold: params.has('introhold'),
+    freeze: Number(params.get('introfreeze') || 0)
+  });
+}
+
+
+/* ---------- still mode (screenshots) ---------- */
+if (new URLSearchParams(location.search).has('still')) document.documentElement.classList.add('still');
+
+/* ---------- intro / loading screen ---------- */
+
+
 
 /* ---------- fly to cart ---------- */
 function flyToCart(fromEl) {

@@ -8,6 +8,94 @@ const byRoom = id => brand.products.filter(p => p.room === id);
 const roomOf = id => brand.rooms.find(r => r.id === id) || { title: id };
 const ar = n => String(n).replace(/[0-9]/g, d => '٠١٢٣٤٥٦٧٨٩'[d]);
 
+
+/* ---------- premium blocks: builder, craft, delivery, warranty, sample ---------- */
+function roomBuilder(room, items) {
+  const b = brand.builder;
+  const priced = items.filter(i => i.price);
+  if (!b || priced.length < 2) return '';
+  const total = priced.reduce((a, i) => a + i.price, 0);
+  const save = Math.round((total * 0.07) / 500) * 500;
+  return `<div class="builder" data-builder data-room="${room.id}">
+    <div class="b-copy">
+      <span class="eyebrow">${esc(b.kicker)}</span>
+      <h2 class="h-md">${esc(b.title)}</h2>
+      <p class="dim">${esc(b.lead)}</p>
+    </div>
+    <div class="b-list">
+      ${items.map(i => `<label class="b-item"><input type="checkbox" data-bpick="${i.id}" ${i.price ? 'checked' : ''}>
+        <span class="b-name">${esc(i.name)}</span>
+        <span class="b-price">${i.price ? money(i.price) : esc(U.priceOnRequest)}</span></label>`).join('')}
+    </div>
+    <div class="b-foot">
+      <div class="b-sum">
+        <span class="dim">${esc(b.total)}</span>
+        <b data-btotal>${money(total - save)}</b>
+        <s data-bwas>${money(total)}</s>
+        <span class="b-save" data-bsave>${esc(b.save)} ${money(save)}</span>
+      </div>
+      <button class="btn btn-gold" data-badd>${esc(b.cta)} <span data-bcount>${ar(priced.length)}</span></button>
+    </div>
+  </div>`;
+}
+
+function craftSection() {
+  const c = brand.craft;
+  if (!c) return '';
+  return `<section class="section craft-sec">
+    <div class="shell">
+      <div class="section-head reveal">
+        <div class="txt"><span class="eyebrow">${esc(c.kicker)}</span><h2 class="h-lg">${esc(c.title)}</h2></div>
+        <p class="lead" style="max-width:40ch">${esc(c.lead)}</p>
+      </div>
+      <div class="craft">
+        ${c.rows.map((r, i) => `<div class="craft-row reveal">
+          <span class="c-idx">${ar(i + 1)}</span>
+          <div class="c-name"><b>${esc(r.name)}</b><small>${esc(r.where)}</small></div>
+          <span class="c-life">${esc(r.life)}</span>
+          <p>${esc(r.note)}</p>
+        </div>`).join('')}
+      </div>
+    </div>
+  </section>`;
+}
+
+function deliveryBlock(opts = {}) {
+  const d = brand.delivery;
+  if (!d) return '';
+  const nameAttr = opts.fieldName ? ` name="${opts.fieldName}" required` : '';
+  return `<div class="deliv" data-deliv data-prod="${d.productionDays}">
+    <div class="d-head">
+      <span class="eyebrow">${esc(d.kicker)}</span>
+      <b>${esc(d.title)}</b>
+      <p class="dim">${esc(d.lead)}</p>
+    </div>
+    <div class="d-row">
+      <label class="d-sel"><span>محافظتك</span>
+        <select data-gov${nameAttr}>${d.governorates.map(g => `<option value="${esc(g.name)}" data-days="${g.days}" data-fee="${g.fee}">${esc(g.name)}</option>`).join('')}</select>
+      </label>
+      <div class="d-out" data-dout></div>
+    </div>
+    <p class="dim d-note">${esc(d.note)}</p>
+  </div>`;
+}
+
+function warrantyStrip() {
+  const w = brand.warranty;
+  if (!w) return '';
+  return `<div class="warranty"><b>${esc(w.title)}</b><span>${esc(w.body)}</span></div>`;
+}
+
+function sampleCta(p) {
+  const s = brand.sample;
+  if (!s) return '';
+  const msg = `مرحبًا ${brand.name.ar}، عايز أطلب عيّنة قماش${p ? ` لـ${p.name}` : ''} — إيه الخطوات؟`;
+  return `<div class="sample">
+    <div><b>${esc(s.title)}</b><p class="dim">${esc(s.body)}</p></div>
+    <a class="btn btn-ghost" href="${waLink(msg)}" target="_blank" rel="noopener">${esc(s.cta)}</a>
+  </div>`;
+}
+
 export function card(p) {
   return `<a class="card" href="#/p/${p.slug}" data-card="${p.id}">
     <div class="card-media">
@@ -25,6 +113,14 @@ export function card(p) {
 
 function hero() {
   return `<section class="hero" data-hero>
+    <div class="hero-bg" data-frames>
+      ${brand.rooms.map((r, i) => `<div class="stage-frame ${i === 0 ? 'on' : ''}" data-frame="${r.id}"><img src="${r.image}" alt="${esc(r.title)}" ${i === 0 ? 'fetchpriority="high" loading="eager"' : 'loading="lazy"'}></div>`).join('')}
+      <div class="hero-shade"></div>
+      <div class="stage-tag">
+        <div><b data-stage-title>${esc(brand.rooms[0].title)}</b><br><small data-stage-sub>${esc(brand.rooms[0].sub)}</small></div>
+        <span class="stage-brand">${esc(brand.name.en)}</span>
+      </div>
+    </div>
     <div class="hero-in shell">
       <div class="hero-copy">
         <span class="hero-badge"><i></i>${esc(brand.hero.eyebrow)}</span>
@@ -32,17 +128,10 @@ function hero() {
         <p class="hero-lead">${esc(brand.hero.lead)}</p>
         <div class="hero-cta">
           <a class="btn btn-gold" href="#/measure">${icons.ruler} ${esc(U.customCta)}</a>
-          <a class="btn" style="border-color:rgba(247,242,233,.3);color:var(--onDark)" href="#/rooms">${esc(U.browseRooms)} ${icons.arrow}</a>
+          <a class="btn hero-ghost" href="#/rooms">${esc(U.browseRooms)} ${icons.arrow}</a>
         </div>
         <div class="hero-stats">
           ${brand.hero.stats.map(s => `<div><b>${esc(s.k)}</b><small>${esc(s.v)}</small></div>`).join('')}
-        </div>
-      </div>
-      <div class="hero-stage" data-frames>
-        ${brand.rooms.map((r, i) => `<div class="stage-frame ${i === 0 ? 'on' : ''}" data-frame="${r.id}"><img src="${r.image}" alt="${esc(r.title)}" ${i === 0 ? 'fetchpriority="high" loading="eager"' : 'loading="lazy"'}></div>`).join('')}
-        <div class="stage-tag">
-          <div><b data-stage-title>${esc(brand.rooms[0].title)}</b><br><small data-stage-sub>${esc(brand.rooms[0].sub)}</small></div>
-          <span style="font-size:.7rem;letter-spacing:.16em;opacity:.6">${esc(brand.name.en)}</span>
         </div>
       </div>
     </div>
@@ -166,6 +255,7 @@ export function viewHome() {
       </div>
     </section>
     ${story()}
+    ${craftSection()}
     <section class="section" style="padding-bottom:0"><div class="shell"><div class="trust reveal">
       ${[U.trust1, U.trust2, U.trust3, U.trust4].map((t, i) => `<div><b>${esc(t)}</b><small>${esc([U.deliveryNote, brand.contact.hours, U.madeIn, U.warranty][i])}</small></div>`).join('')}
     </div></div></section>
@@ -251,7 +341,7 @@ export function viewRoom(id) {
   return `<section class="section" style="padding-top:clamp(6rem,9vw,8rem)">
     <div class="shell">
       <a href="#/rooms" class="pill" style="margin-bottom:1.4rem">${icons.arrow} ${esc(U.backToRooms)}</a>
-      <div style="display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(1.2rem,3vw,3rem);align-items:end;margin-bottom:clamp(2rem,4vw,3rem)">
+      <div class="room-hero">
         <div class="stack" style="gap:.8rem">
           <span class="eyebrow">${esc(room.sub)}</span>
           <h1 class="h-xl" style="font-size:clamp(2.4rem,5vw,4.4rem)">${esc(room.title)}</h1>
@@ -268,7 +358,7 @@ export function viewRoom(id) {
         <div class="row" style="justify-content:space-between;margin-bottom:1.2rem">
           <h2 class="h-md">${ar(items.length)} ${esc(U.pieces)}</h2>
         </div>
-        ${bundleBar(room, items)}
+        ${roomBuilder(room, items)}
         <div class="cards">${items.map(card).join('')}</div>`}
     </div>
   </section>`;
@@ -357,6 +447,9 @@ export function viewProduct(slug) {
         <span style="font-size:.8rem;color:rgba(12,11,10,.55)">${esc(U.finishes)}</span>
         <div class="swatches" data-swatches>${p.finishes.map((f, i) => `<button class="swatch ${i === 0 ? 'on' : ''}" data-finish="${esc(f)}">${esc(f)}</button>`).join('')}</div>
       </div>
+      ${warrantyStrip()}
+      ${deliveryBlock()}
+      ${sampleCta(p)}
       <div class="dim-draw">${dimSvg(p)}</div>
       <div class="buy-bar">
         <div class="qty"><button data-q="-1">−</button><span data-qty>1</span><button data-q="1">+</button></div>
@@ -412,7 +505,7 @@ export function viewCheckout() {
         <div class="form-grid">
           <div class="field-line"><label>الاسم</label><input name="name" required autocomplete="name"><span class="err">اكتب الاسم</span></div>
           <div class="field-line"><label>الموبايل</label><input name="phone" inputmode="tel" required placeholder="01xxxxxxxxx" autocomplete="tel"><span class="err">رقم غير صحيح</span></div>
-          <div class="field-line"><label>المحافظة</label><input name="city" required><span class="err">اكتب المحافظة</span></div>
+          <div class="field-line full">${deliveryBlock({ fieldName: 'city' })}<span class="err">اختار المحافظة</span></div>
           <div class="field-line"><label>العنوان بالتفصيل</label><input name="address" required><span class="err">اكتب العنوان</span></div>
           <div class="field-line full"><label>ملاحظات (اختياري)</label><textarea name="notes" rows="2"></textarea></div>
         </div>
