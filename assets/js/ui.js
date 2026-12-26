@@ -50,14 +50,15 @@ export function closeSheet() {
   document.body.classList.remove('locked');
 }
 
+const S = 'fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"';
 export const icons = {
-  cart: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 7h12l-1.2 12.2a2 2 0 0 1-2 1.8H9.2a2 2 0 0 1-2-1.8L6 7Z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>',
-  search: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg>',
-  menu: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 7h16M4 12h16M4 17h10"/></svg>',
-  home: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="m4 11 8-7 8 7v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8Z"/></svg>',
-  rooms: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="4" y="5" width="16" height="14" rx="2"/><path d="M9 19v-5h6v5"/></svg>',
-  ruler: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="m3 15 6-6 12 12H3z"/><path d="M8 12l2 2M11 9l2 2"/></svg>',
-  plus: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 5v14M5 12h14"/></svg>',
-  arrow: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" style="width:18px;height:18px"><path d="M14 6l-6 6 6 6"/></svg>',
-  check: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m5 13 4 4L19 7"/></svg>'
+  cart: `<svg viewBox="0 0 24 24" ${S}><path d="M3 4h2.1l2.2 10.6a2 2 0 0 0 2 1.6h7.6a2 2 0 0 0 2-1.6L20.6 8H6.1"/><circle cx="9.5" cy="19.6" r="1.5"/><circle cx="17.6" cy="19.6" r="1.5"/></svg>`,
+  search: `<svg viewBox="0 0 24 24" ${S}><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg>`,
+  menu: `<svg viewBox="0 0 24 24" ${S}><path d="M4 7h16M4 12h16M4 17h10"/></svg>`,
+  home: `<svg viewBox="0 0 24 24" ${S}><path d="m4 11 8-7 8 7v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8Z"/><path d="M9.5 21v-6h5v6"/></svg>`,
+  rooms: `<svg viewBox="0 0 24 24" ${S}><path d="M4 12V9a2.5 2.5 0 0 1 2.5-2.5h11A2.5 2.5 0 0 1 20 9v3"/><path d="M3 12.5h18v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4Z"/><path d="M6.5 12.5v-2M17.5 12.5v-2"/></svg>`,
+  ruler: `<svg viewBox="0 0 24 24" ${S}><path d="M8.2 15.8 15.8 8.2"/><path d="M10.6 8.2h5.2v5.2"/><path d="M13.4 15.8H8.2V10.6"/></svg>`,
+  plus: `<svg viewBox="0 0 24 24" ${S} stroke-width="1.8"><path d="M12 5v14M5 12h14"/></svg>`,
+  arrow: `<svg viewBox="0 0 24 24" ${S} style="width:18px;height:18px"><path d="M14 6l-6 6 6 6"/></svg>`,
+  check: `<svg viewBox="0 0 24 24" ${S} stroke-width="2"><path d="m5 13 4 4L19 7"/></svg>`
 };
