@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow,noarchive,nosnippet">
+<title>اتجاه ج — عصري جرافيكي</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Noto+Kufi+Arabic:wght@400;500;600;700;800&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&display=swap">
+<style>
+:root{--bg:#F1EDE4;--ink:#14120F;--terra:#C0563A;--olive:#3F4A34;--paper:#FFFDF8;--line:#14120F}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:'IBM Plex Sans Arabic',system-ui,sans-serif;direction:rtl;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+#intro{position:fixed;inset:0;z-index:100;background:var(--terra);color:var(--paper);display:grid;place-items:center;transition:clip-path .85s cubic-bezier(.76,0,.24,1),opacity .5s .5s}
+#intro.done{clip-path:inset(0 0 100% 0);opacity:0;pointer-events:none}
+.i-in{display:grid;justify-items:center;gap:.9rem}
+.i-in b{font-family:'Noto Kufi Arabic',sans-serif;font-weight:800;font-size:clamp(2rem,9vw,3rem);letter-spacing:-.04em;opacity:0;animation:pop .7s .15s cubic-bezier(.2,1.2,.3,1) forwards}
+.i-line{width:0;height:3px;background:var(--paper);animation:line 1.3s .45s cubic-bezier(.65,0,.35,1) forwards}
+.i-en{font-family:'Cormorant Garamond',serif;letter-spacing:.34em;font-size:.7rem;opacity:0;animation:up .8s .8s forwards}
+@keyframes pop{from{opacity:0;transform:translateY(18px) scale(.96)}to{opacity:1;transform:none}}
+@keyframes up{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes line{to{width:160px}}
+.top{position:sticky;top:0;z-index:30;display:flex;align-items:center;justify-content:space-between;gap:1rem;
+ padding:.85rem clamp(1rem,4vw,2.6rem);background:var(--bg);border-bottom:2px solid var(--ink)}
+.wm{font-family:'Noto Kufi Arabic',sans-serif;font-weight:800;font-size:1rem;color:var(--ink);text-decoration:none;letter-spacing:-.03em}
+.top nav{display:none;gap:1.3rem}
+.top nav a{font-size:.82rem;font-weight:500;color:var(--ink);text-decoration:none;opacity:.75}
+.top nav a:hover{opacity:1}
+.dtag{font-size:.66rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;background:var(--olive);color:var(--paper);padding:.34rem .6rem;border-radius:2px;white-space:nowrap}
+.hero{display:grid;gap:0;border-bottom:2px solid var(--ink)}
+.hero-t{background:var(--terra);color:var(--paper);padding:clamp(1.8rem,6vw,3.6rem) clamp(1rem,4vw,2.8rem);position:relative;overflow:hidden}
+.hero-t::after{content:'٠١';position:absolute;inset-inline-start:-.4rem;bottom:-2.4rem;font-family:'Noto Kufi Arabic',sans-serif;font-weight:800;
+ font-size:clamp(7rem,28vw,13rem);line-height:1;color:rgba(255,253,248,.14);pointer-events:none}
+.kick{display:inline-block;font-size:.68rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;background:var(--paper);color:var(--ink);padding:.32rem .55rem;border-radius:2px}
+.hero h1{font-family:'Noto Kufi Arabic',sans-serif;font-weight:800;font-size:clamp(2.5rem,10vw,5.4rem);line-height:.95;letter-spacing:-.045em;margin:.9rem 0 .7rem}
+.hero .tag{font-size:clamp(1rem,2.4vw,1.25rem);font-weight:500;margin:0 0 .8rem;max-width:24ch;line-height:1.5;color:rgba(255,253,248,.94)}
+.hero .desc{font-size:.85rem;line-height:1.7;max-width:30ch;margin:0 0 1.6rem;color:rgba(255,253,248,.72)}
+.acts{display:flex;align-items:center;gap:.7rem;flex-wrap:wrap;position:relative;z-index:2}
+.btn{display:inline-block;background:var(--ink);color:var(--paper);text-decoration:none;padding:.8rem 1.4rem;border-radius:2px;font-size:.88rem;font-weight:600;
+ box-shadow:4px 4px 0 rgba(255,253,248,.5)}
+.lnk{color:var(--paper);text-decoration:none;font-size:.84rem;font-weight:600;border-bottom:2px solid rgba(255,253,248,.6);padding-bottom:2px}
+.hero-f{margin:0;background:var(--olive);line-height:0}
+.hero-f img{display:block;width:100%;height:100%;object-fit:cover;aspect-ratio:5/4}
+.prods{padding:clamp(2rem,5vw,3.4rem) 0 clamp(2.4rem,6vw,4rem)}
+.p-head{display:flex;align-items:end;justify-content:space-between;gap:1rem;padding:0 clamp(1rem,4vw,2.8rem) 1.2rem;flex-wrap:wrap}
+.p-head h2{font-family:'Noto Kufi Arabic',sans-serif;font-weight:800;font-size:clamp(1.35rem,4.4vw,2.2rem);margin:.55rem 0 0;letter-spacing:-.04em;line-height:1.1}
+.rail{display:flex;gap:1rem;overflow-x:auto;scroll-snap-type:x mandatory;padding:.4rem clamp(1rem,4vw,2.8rem) 1.4rem;scrollbar-width:none}
+.rail::-webkit-scrollbar{display:none}
+.card{flex:0 0 78%;scroll-snap-align:center;display:grid;gap:.6rem;text-decoration:none;color:inherit;background:var(--paper);
+ border:2px solid var(--ink);border-radius:4px;padding:.55rem;box-shadow:7px 7px 0 var(--ink);position:relative}
+.card img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:2px}
+.c-n{position:absolute;top:.9rem;inset-inline-start:.9rem;z-index:2;background:var(--terra);color:var(--paper);font-size:.68rem;font-weight:700;padding:.2rem .45rem;border-radius:2px}
+.c-meta{display:flex;align-items:baseline;justify-content:space-between;gap:.6rem;padding:0 .2rem;flex-wrap:wrap}
+.c-meta b{font-weight:700;font-size:.92rem;letter-spacing:-.01em}
+.c-meta em{font-style:normal;font-size:.86rem;font-weight:600;background:var(--olive);color:var(--paper);padding:.16rem .42rem;border-radius:2px}
+.c-room{font-size:.72rem;font-weight:600;color:var(--olive);padding:0 .2rem .2rem}
+.foot{border-top:2px solid var(--ink);padding:1.3rem clamp(1rem,4vw,2.8rem);font-size:.72rem;font-weight:500;display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+.hero-t>*,.hero-f,.p-head,.card{opacity:0}
+body.ready .hero-t>*{animation:pop .7s both}
+body.ready .hero-t>*:nth-child(2){animation-delay:.07s}
+body.ready .hero-t>*:nth-child(3){animation-delay:.14s}
+body.ready .hero-t>*:nth-child(4){animation-delay:.21s}
+body.ready .hero-t>*:nth-child(5){animation-delay:.28s}
+body.ready .hero-f{animation:wipe .9s .1s both}
+body.ready .p-head{animation:pop .7s both}
+body.ready .card{animation:cardIn .65s both}
+body.ready .card:nth-child(1){animation-delay:.04s}
+body.ready .card:nth-child(2){animation-delay:.1s}
+body.ready .card:nth-child(3){animation-delay:.16s}
+body.ready .card:nth-child(4){animation-delay:.22s}
+body.ready .card:nth-child(5){animation-delay:.28s}
+body.ready .card:nth-child(6){animation-delay:.34s}
+@keyframes wipe{from{opacity:0;clip-path:inset(0 0 100% 0)}to{opacity:1;clip-path:inset(0 0 0 0)}}
+@keyframes cardIn{from{opacity:0;transform:translateY(22px) rotate(-1.2deg)}to{opacity:1;transform:none}}
+@media(min-width:900px){
+ .top nav{display:flex}
+ .hero{grid-template-columns:1.05fr 1fr}
+ .hero-f img{aspect-ratio:auto;height:100%;min-height:560px}
+ .rail{gap:1.3rem}
+ .card{flex:0 0 30%}
+}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01ms !important;animation-delay:0s !important;transition-duration:.2s !important}}
+</style>
+</head>
+<body>
+<div id="intro"><div class="i-in"><b data-name>ديما فرنتشر</b><span class="i-line"></span><span class="i-en" data-en>DEMA FURNITURE</span></div></div>
+<header class="top">
+  <a class="wm" href="../" data-name>ديما فرنتشر</a>
+  <nav><a href="../#/rooms">الأوض</a><a href="../#/measure">بالمقاس</a><a href="../#/visit">زيارة المعرض</a><a href="../#/about">المعرض</a></nav>
+  <span class="dtag">Direction C · Graphic</span>
+</header>
+<main>
+  <section class="hero">
+    <div class="hero-t">
+      <span class="kick">Damietta</span>
+      <h1 data-name>ديما فرنتشر</h1>
+      <p class="tag" data-tag></p>
+      <p class="desc" data-desc></p>
+      <div class="acts"><a class="btn" href="../#/rooms">تصفح بالأوضة</a><a class="lnk" data-wa target="_blank" rel="noopener">واتساب</a></div>
+    </div>
+    <figure class="hero-f"><img src="../img/master-bedroom.webp" alt="غرفة نوم من تنفيذ ديما"></figure>
+  </section>
+  <section class="prods">
+    <div class="p-head"><div><span class="kick">06 قطع</span><h2>اسحب وشوف كل حاجة</h2></div></div>
+    <div class="rail" data-grid></div>
+  </section>
+</main>
+<footer class="foot"><span>نموذج عرض تصميمي — ليس الموقع الرسمي للبراند.</span><span data-hours></span></footer>
+<script type="module">
+import brand from '../assets/js/brand/index.v12262014.js';
+const $ = s => document.querySelector(s);
+const money = v => `${Number(v).toLocaleString('ar-EG')} ${brand.currency.label}`;
+const priced = brand.products.filter(p => p.price).slice(0, 6);
+const roomOf = p => brand.rooms.find(r => r.id === p.room)?.title || '';
+const wa = `https://wa.me/${brand.contact.whatsapp}?text=${encodeURIComponent(brand.name.ar + ' — ' + brand.tagline.ar)}`;
+$('[data-name]').textContent = brand.name.ar;
+$('[data-en]').textContent = brand.name.en;
+$('[data-tag]').textContent = brand.tagline.ar;
+$('[data-desc]').textContent = brand.descriptor.ar;
+$('[data-hours]').textContent = brand.contact.hours;
+document.querySelectorAll('[data-wa]').forEach(a => a.href = wa);
+$('[data-grid]').innerHTML = priced.map((p, i) => `
+  <a class="card" href="../#/p/${p.slug}">
+    <span class="c-n">${String(i + 1).padStart(2, '0')}</span>
+    <img src="../${p.images[0]}" alt="${p.name}" loading="${i < 2 ? 'eager' : 'lazy'}">
+    <span class="c-meta"><b>${p.name}</b><em>${money(p.price)}</em><span class="c-room">${roomOf(p)}</span></span>
+  </a>`).join('');
+const intro = document.getElementById('intro');
+const reveal = () => { document.body.classList.add('ready'); intro.classList.add('done'); setTimeout(() => intro.remove(), 1100); };
+const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+if (reduced || sessionStorage.getItem('intro-seen')) { intro.remove(); document.body.classList.add('ready'); }
+else setTimeout(() => { reveal(); sessionStorage.setItem('intro-seen', '1'); }, 2500);
+
+</script>
+</body>
+</html>

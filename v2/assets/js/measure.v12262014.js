@@ -1,6 +1,6 @@
-import { brand } from './brand/index.v12262012.js';
-import { esc, money } from './ui.v12262012.js';
-import * as cart from './store.v12262012.js';
+import { brand } from './brand/index.v12262014.js';
+import { esc, money } from './ui.v12262014.js';
+import * as cart from './store.v12262014.js';
 
 const state = { type: brand.measure.types[0].id, rw: 340, rd: 320, pw: 180, pd: 200 };
 
@@ -159,7 +159,7 @@ export function bindMeasure(root = document) {
         size: `${state.pw}×${state.pd} ${brand.ui.cm}`,
         room: `${state.rw}×${state.rd} ${brand.ui.cm}`
       });
-      import('./ui.v12262012.js').then(m => m.toast(`${brand.ui.added} — ${t.name}`));
+      import('./ui.v12262014.js').then(m => m.toast(`${brand.ui.added} — ${t.name}`));
     }
   });
   draw();
