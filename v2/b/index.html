@@ -29,12 +29,12 @@ body{background:var(--bg);color:var(--ink);font-family:'IBM Plex Sans Arabic',sy
 .top nav a:hover{color:var(--gold2)}
 .dtag{font-family:'Cormorant Garamond',serif;font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);border:1px solid var(--line);border-radius:999px;padding:.3rem .62rem;white-space:nowrap}
 .hero{position:relative;min-height:92svh;display:grid;place-items:center;overflow:hidden;padding:7rem clamp(1rem,5vw,3rem) 4rem}
-.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.5) saturate(.85) contrast(1.05);transform:scale(1.07)}
+.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.74) saturate(.95) contrast(1.02);transform:scale(1.07)}
 body.ready .hero>img{animation:slow 14s cubic-bezier(.2,.6,.2,1) forwards}
 @keyframes slow{to{transform:scale(1)}}
 .hero::before{content:'';position:absolute;inset:0;z-index:1;background:
- radial-gradient(60% 55% at 50% 45%,rgba(11,10,9,.15),rgba(11,10,9,.82) 78%),
- linear-gradient(180deg,rgba(11,10,9,.75),rgba(11,10,9,.25) 40%,rgba(11,10,9,.95))}
+ radial-gradient(65% 60% at 50% 45%,rgba(11,10,9,0),rgba(11,10,9,.62) 82%),
+ linear-gradient(180deg,rgba(11,10,9,.6),rgba(11,10,9,.1) 42%,rgba(11,10,9,.82))}
 .hero::after{content:'';position:absolute;inset:clamp(.8rem,2vw,1.6rem);border:1px solid var(--line);z-index:2;pointer-events:none}
 .hero-in{position:relative;z-index:3;text-align:center;max-width:44rem}
 .kick{font-family:'Cormorant Garamond',serif;font-size:.76rem;letter-spacing:.26em;text-transform:uppercase;color:var(--gold2)}
@@ -54,10 +54,10 @@ body.ready .hero>img{animation:slow 14s cubic-bezier(.2,.6,.2,1) forwards}
 .card:hover::after{opacity:1}
 .card img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:12px;filter:brightness(.92)}
 .c-n{position:absolute;top:1.2rem;inset-inline-start:1.2rem;z-index:2;font-family:'Cormorant Garamond',serif;font-size:.78rem;color:var(--gold2);letter-spacing:.1em}
-.c-meta{display:flex;align-items:baseline;justify-content:space-between;gap:.7rem;padding:0 .3rem;flex-wrap:wrap}
-.c-meta b{font-weight:500;font-size:.95rem}
-.c-meta em{font-style:normal;font-size:.88rem;color:var(--gold2)}
-.c-room{font-size:.72rem;color:var(--mut);padding:0 .3rem}
+.c-meta{display:grid;gap:.15rem;padding:0 .3rem}
+.c-meta b{font-weight:500;font-size:.96rem;line-height:1.35}
+.c-meta em{font-style:normal;font-size:1.02rem;font-weight:600;color:var(--gold2);letter-spacing:0}
+.c-room{font-size:.74rem;color:var(--mut);padding:0 .3rem .1rem}
 .foot{border-top:1px solid var(--line);padding:1.5rem clamp(1rem,4vw,3rem);font-size:.73rem;color:var(--mut);display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
 .hero-in>*,.p-head,.card{opacity:0}
 body.ready .hero-in>*{animation:up .9s both}
@@ -106,9 +106,9 @@ body.ready .card:nth-child(6){animation-delay:.46s}
 </main>
 <footer class="foot"><span>نموذج عرض تصميمي — ليس الموقع الرسمي للبراند.</span><span data-hours></span></footer>
 <script type="module">
-import brand from '../assets/js/brand/index.v12262014.js';
+import brand from '../assets/js/brand/index.v12262020.js';
 const $ = s => document.querySelector(s);
-const money = v => `${Number(v).toLocaleString('ar-EG')} ${brand.currency.label}`;
+const money = v => `${Number(v).toLocaleString('en-US')} ${brand.currency.label}`;
 const priced = brand.products.filter(p => p.price).slice(0, 6);
 const roomOf = p => brand.rooms.find(r => r.id === p.room)?.title || '';
 const wa = `https://wa.me/${brand.contact.whatsapp}?text=${encodeURIComponent(brand.name.ar + ' — ' + brand.tagline.ar)}`;

@@ -1,6 +1,6 @@
-import { brand } from './brand/index.v12262014.js';
-import * as cart from './store.v12262014.js';
-import { esc, money, toast, pieceCount } from './ui.v12262014.js';
+import { brand } from './brand/index.v12262020.js';
+import * as cart from './store.v12262020.js';
+import { esc, money, toast, pieceCount } from './ui.v12262020.js';
 
 const U = () => brand.ui;
 const arNum = n => String(n).replace(/[0-9]/g, d => '٠١٢٣٤٥٦٧٨٩'[d]);

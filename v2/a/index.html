@@ -44,10 +44,10 @@ body{background:var(--bg);color:var(--ink);font-family:'IBM Plex Sans Arabic',sy
 .card{display:grid;grid-template-columns:2.1rem 1fr;gap:.4rem .9rem;padding:1.1rem 0;border-top:1px solid var(--line);text-decoration:none;color:inherit;align-items:start}
 .c-n{font-family:'Cormorant Garamond',serif;font-size:.95rem;color:var(--gold);padding-top:.15rem}
 .card img{grid-column:2;width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:2px}
-.c-meta{grid-column:2;display:flex;align-items:baseline;gap:.7rem;flex-wrap:wrap;margin-top:.2rem}
-.c-meta b{font-weight:500;font-size:.96rem}
-.c-meta em{font-style:normal;font-size:.88rem;color:var(--mut)}
-.c-room{font-size:.73rem;color:var(--gold)}
+.c-meta{grid-column:2;display:grid;gap:.12rem;margin-top:.3rem}
+.c-meta b{font-weight:500;font-size:.98rem;line-height:1.35}
+.c-meta em{font-style:normal;font-size:1.02rem;font-weight:600;color:var(--ink);letter-spacing:0}
+.c-room{font-size:.74rem;color:var(--gold);letter-spacing:.02em}
 .foot{border-top:1px solid var(--line);padding:1.4rem clamp(1rem,4vw,3.4rem);font-size:.74rem;color:var(--mut);display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
 .hero-t>*,.hero-f,.p-head,.card{opacity:0}
 body.ready .hero-t>*{animation:fadeUp .8s both}
@@ -100,9 +100,9 @@ body.ready .card:nth-child(6){animation-delay:.35s}
 </main>
 <footer class="foot"><span>نموذج عرض تصميمي — ليس الموقع الرسمي للبراند.</span><span data-hours></span></footer>
 <script type="module">
-import brand from '../assets/js/brand/index.v12262014.js';
+import brand from '../assets/js/brand/index.v12262020.js';
 const $ = s => document.querySelector(s);
-const money = v => `${Number(v).toLocaleString('ar-EG')} ${brand.currency.label}`;
+const money = v => `${Number(v).toLocaleString('en-US')} ${brand.currency.label}`;
 const priced = brand.products.filter(p => p.price).slice(0, 6);
 const roomOf = p => brand.rooms.find(r => r.id === p.room)?.title || '';
 const wa = `https://wa.me/${brand.contact.whatsapp}?text=${encodeURIComponent(brand.name.ar + ' — ' + brand.tagline.ar)}`;
