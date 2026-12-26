@@ -377,8 +377,10 @@ html.still .reveal{opacity:1 !important;transform:none !important}
 .intro-veil{position:absolute;inset:0;background:radial-gradient(120% 80% at 50% 20%,rgba(201,164,76,.10),transparent 60%)}
 html.reduced #intro{display:none}
 /* ================= motion system ================= */
+/* opacity only: a transform here would make #view the containing block for fixed children
+   (the PDP buy bar) and the bar would scroll away with the page instead of floating */
 .view-in{animation:viewIn .55s cubic-bezier(.22,1,.36,1) both}
-@keyframes viewIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes viewIn{from{opacity:0}to{opacity:1}}
 body.ready .hero-badge,body.ready .hero-lead,body.ready .hero-cta,body.ready .hero-stats,body.ready .hero-rail{animation:rise .8s cubic-bezier(.22,1,.36,1)}
 body.ready .hero-badge{animation-delay:.05s}body.ready .hero-lead{animation-delay:.18s}body.ready .hero-cta{animation-delay:.26s}
 body.ready .hero-stats{animation-delay:.34s}body.ready .hero-stage{animation-delay:.1s}body.ready .hero-rail{animation-delay:.42s}

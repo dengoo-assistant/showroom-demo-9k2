@@ -3,8 +3,8 @@
 //  غيّر ACTIVE_BRAND لـ 'noor' عشان تشوف براند تاني بنفس الكود.
 //  (أو افتح الموقع بـ ?brand=noor للتجربة السريعة)
 // ============================================================
-import dema from './dema.v12261735.js';
-import noor from './noor.v12261735.js';
+import dema from './dema.v12261738.js';
+import noor from './noor.v12261738.js';
 
 export const ACTIVE_BRAND = 'dema';
 
