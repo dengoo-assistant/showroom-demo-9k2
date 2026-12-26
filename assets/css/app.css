@@ -748,3 +748,60 @@ body.has-pick{padding-top:0}
 /* estimated price note (custom-size pieces) */
 .est-note{display:block;font-size:.72rem;line-height:1.5;color:var(--accent);opacity:.85}
 .summary .est-note{color:rgba(12,11,10,.55)}
+
+/* ---------- materials comparison (PDP) ---------- */
+.mat-cmp{margin-top:.4rem;border:1px solid rgba(12,11,10,.1);border-radius:var(--radiusSm);background:rgba(255,255,255,.55);overflow:hidden}
+.mc-head{display:grid;gap:.3rem;padding:1rem 1rem .7rem}
+.mc-head b{font-family:var(--font-d);font-size:1.02rem;line-height:1.45}
+.mc-head .dim{font-size:.76rem;line-height:1.6}
+.mc-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.mc-scroll table{border-collapse:collapse;width:100%;min-width:700px;table-layout:fixed;font-size:.78rem}
+.mc-scroll col.c1{width:25%}.mc-scroll col.c2{width:21%}.mc-scroll col.c3{width:15%}.mc-scroll col.c4{width:21%}.mc-scroll col.c5{width:18%}
+.mc-scroll th,.mc-scroll td{padding:.62rem .7rem;text-align:right;vertical-align:top;border-top:1px solid rgba(12,11,10,.08)}
+.mc-scroll thead th{font-size:.68rem;font-weight:600;letter-spacing:.04em;color:rgba(12,11,10,.45);background:rgba(12,11,10,.03);border-top:0;white-space:nowrap}
+.mc-scroll tbody th{font-weight:700;white-space:nowrap;background:#fff}
+.mc-scroll tbody th i{display:block;font-style:normal;font-size:.6rem;font-weight:600;color:var(--accent);margin-top:.2rem}
+.mc-scroll tbody tr.on th,.mc-scroll tbody tr.on td{background:rgba(201,164,76,.1)}
+.mc-scroll td{color:rgba(12,11,10,.72);line-height:1.55;word-break:break-word}
+.mc-scroll td:nth-child(2),.mc-scroll td:nth-child(3){white-space:nowrap}
+@media(min-width:900px){.mc-scroll table{min-width:0}}
+
+/* ---------- footprint plan in the fit box ---------- */
+.fit-plan{margin-top:.6rem;background:rgba(255,255,255,.6);border:1px solid rgba(12,11,10,.09);border-radius:var(--radiusSm);padding:.5rem}
+.fit-plan svg{display:block;width:100%;height:auto}
+.fit-plan[hidden]{display:none}
+
+/* ---------- measure prep checklist ---------- */
+.prep{margin-top:clamp(1.4rem,4vw,2.4rem);background:var(--ink);color:var(--onDark);border-radius:var(--radius);padding:clamp(1.2rem,4vw,2rem)}
+.prep-head{display:grid;gap:.4rem;margin-bottom:1rem}
+.prep-head b{font-family:var(--font-d);font-size:clamp(1.1rem,3.6vw,1.5rem);font-weight:700}
+.prep-head .eyebrow{color:var(--gold)}
+.prep-list{display:grid;gap:.15rem}
+.prep-list label{display:grid;grid-template-columns:auto auto 1fr;align-items:start;gap:.7rem;padding:.75rem 0;border-top:1px solid rgba(247,242,233,.12);cursor:pointer;transition:.25s}
+.prep-list label:first-child{border-top:0}
+.prep-list .pn{width:1.6rem;height:1.6rem;border-radius:50%;display:grid;place-items:center;font-size:.72rem;font-weight:700;background:rgba(247,242,233,.12);color:var(--gold);flex:none}
+.prep-list span:last-child{font-size:.86rem;line-height:1.6;color:rgba(247,242,233,.82)}
+.prep-list label.done .pn{background:var(--gold);color:#12100e}
+.prep-list label.done span:last-child{color:rgba(247,242,233,.42);text-decoration:line-through}
+.prep-list input{appearance:none;width:1.15rem;height:1.15rem;margin:.2rem 0 0;border:1.4px solid rgba(247,242,233,.35);border-radius:5px;flex:none;position:relative;cursor:pointer;transition:.2s}
+.prep-list input:checked{background:var(--gold);border-color:var(--gold)}
+.prep-list input:checked::after{content:"";position:absolute;inset:0;background:no-repeat center/60% url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2312100e' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'><path d='M4 12.5l5.2 5L20 6.5'/></svg>")}
+.prep-foot{display:flex;flex-wrap:wrap;align-items:center;gap:.8rem;margin-top:1.1rem}
+.prep-foot .btn{border-color:rgba(247,242,233,.3);color:var(--onDark)}
+.prep-foot .dim{font-size:.74rem;color:rgba(247,242,233,.5)}
+
+/* materials table -> cards on mobile */
+@media(max-width:760px){
+  .mc-scroll{overflow:visible}
+  .mc-scroll table,.mc-scroll thead,.mc-scroll tbody,.mc-scroll tr,.mc-scroll th,.mc-scroll td{display:block;width:auto}
+  .mc-scroll table{min-width:0}
+  .mc-scroll thead{display:none}
+  .mc-scroll tbody tr{display:grid;grid-template-columns:1fr 1fr;gap:.45rem .9rem;padding:.85rem .95rem;border-top:1px solid rgba(12,11,10,.1)}
+  .mc-scroll tbody tr:first-child{border-top:0}
+  .mc-scroll tbody th{grid-column:1/-1;background:none;padding:0 0 .15rem;font-size:.9rem;white-space:normal}
+  .mc-scroll tbody th i{margin-top:.15rem}
+  .mc-scroll td{border:0;padding:0;font-size:.78rem;white-space:normal}
+  .mc-scroll td::before{content:attr(data-l);display:block;font-size:.62rem;letter-spacing:.02em;color:rgba(12,11,10,.4);margin-bottom:.12rem}
+  .mc-scroll td:nth-child(2),.mc-scroll td:nth-child(3){white-space:normal}
+  .mc-scroll tbody tr.on{background:rgba(201,164,76,.1)}
+}

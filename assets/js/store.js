@@ -1,7 +1,7 @@
 import { brand } from './brand/index.js';
 import { money } from './ui.js';
 
-const KEY = `cart:${brand.id}:v1`;
+const KEY = `cart:${brand.id}:v2`;
 
 let items = [];
 try { items = JSON.parse(localStorage.getItem(KEY) || '[]') || []; } catch { items = []; }
@@ -18,7 +18,12 @@ export const hasPriced = () => items.some(i => !!i.price);
 export function add(item) {
   const key = item.key || `${item.productId}:${item.finish || ''}`;
   const found = items.find(i => i.key === key);
-  if (found) found.qty += item.qty || 1;
+  if (found) {
+    found.qty += item.qty || 1;
+    if (item.price != null) { found.price = item.price; found.priceNote = item.priceNote || ''; }
+    if (item.size) found.size = item.size;
+    if (item.room) found.room = item.room;
+  }
   else items.push({ ...item, key, qty: item.qty || 1 });
   emit();
   return key;

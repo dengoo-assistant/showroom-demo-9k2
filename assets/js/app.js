@@ -245,6 +245,48 @@ function bindVisit() {
   });
 }
 
+/* ---------- footprint plan inside the fit box ---------- */
+function fitPlanSVG(rw, rd, w, d, need) {
+  const W = 340, H = 210, pad = 26;
+  const s = Math.min((W - pad * 2) / rw, (H - pad * 2) / rd);
+  const RW = rw * s, RD = rd * s;
+  const x0 = (W - RW) / 2, y0 = (H - RD) / 2;
+  const fits = w <= rw && d <= rd;
+  const PW = Math.min(w, rw) * s, PD = Math.min(d, rd) * s;
+  const px = x0 + (RW - PW) / 2, py = y0 + RD - PD;
+  const gap = Math.max(0, rd - d);
+  const gapPx = Math.min(gap, rd) * s;
+  const good = fits && gap >= need;
+  const col = !fits ? '#E6007E' : good ? '#4FA97C' : '#C9A44C';
+  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="مخطط بمقياس رسم">
+    <rect x="${x0}" y="${y0}" width="${RW}" height="${RD}" fill="rgba(12,11,10,.04)" stroke="rgba(12,11,10,.28)" stroke-width="1.4" rx="3"/>
+    <rect x="${px}" y="${py}" width="${PW}" height="${PD}" fill="${col}22" stroke="${col}" stroke-width="1.8" rx="3"/>
+    ${fits ? `<rect x="${px}" y="${py - gapPx}" width="${PW}" height="${gapPx}" fill="rgba(201,164,76,.12)" stroke="#C9A44C" stroke-dasharray="4 4" stroke-width="1"/>` : ''}
+    <text x="${px + PW / 2}" y="${py + PD / 2 + 4}" text-anchor="middle" fill="${col}" style="font-size:10px;font-weight:700">${w}×${d}</text>
+    <text x="${x0 + RW / 2}" y="${y0 + RD + 17}" text-anchor="middle" style="font-size:9.5px;fill:rgba(12,11,10,.55)">عرض الأوضة ${rw} سم</text>
+    <text x="${x0 - 8}" y="${y0 + RD / 2}" text-anchor="middle" transform="rotate(-90 ${x0 - 8} ${y0 + RD / 2})" style="font-size:9.5px;fill:rgba(12,11,10,.55)">${rd}</text>
+  </svg>`;
+}
+
+function bindPrep() {
+  const box = document.querySelector('[data-prep]');
+  if (!box) return;
+  const key = `prep:${brand.id}`;
+  let saved = {};
+  try { saved = JSON.parse(localStorage.getItem(key) || '{}') || {}; } catch { saved = {}; }
+  box.querySelectorAll('[data-prep-i]').forEach(cb => {
+    cb.checked = !!saved[cb.dataset.prepI];
+    cb.closest('label').classList.toggle('done', cb.checked);
+  });
+  box.addEventListener('change', e => {
+    const cb = e.target.closest('[data-prep-i]');
+    if (!cb) return;
+    saved[cb.dataset.prepI] = cb.checked;
+    cb.closest('label').classList.toggle('done', cb.checked);
+    localStorage.setItem(key, JSON.stringify(saved));
+  });
+}
+
 function bindProduct() {
   qty = 1; finish = null;
   const info = $('.pdp-info');
@@ -272,7 +314,8 @@ function bindProduct() {
     const calc = () => {
       const rw = Number(fit.querySelector('[data-fw]').value) || 0;
       const rd = Number(fit.querySelector('[data-fd]').value) || 0;
-      if (!rw || !rd) { out.className = 'fit-out'; out.textContent = 'لسه مفيش مقاس — اكتب العرض والعمق.'; return; }
+      const planEl = fit.querySelector('[data-fitplan]');
+      if (!rw || !rd) { out.className = 'fit-out'; out.textContent = 'لسه مفيش مقاس — اكتب العرض والعمق.'; if (planEl) { planEl.hidden = true; planEl.innerHTML = ''; } return; }
       const gap = Math.min(rw - w, rd - d);
       if (rw < w || rd < d) {
         out.className = 'fit-out bad';
@@ -285,6 +328,8 @@ function bindProduct() {
         out.innerHTML = `بتدخل بالعافية — مساحة الحركة ${gap} سم بس. الأفضل مقاس أصغر أو أوضة أوسع.`;
       }
       out.insertAdjacentHTML('beforeend', ' <a href="#/measure">جرّبها في حاسبة المقاس ←</a>');
+      const plan = fit.querySelector('[data-fitplan]');
+      if (plan) { plan.hidden = false; plan.innerHTML = fitPlanSVG(rw, rd, w, d, need); }
     };
     fit.querySelectorAll('input').forEach(i => i.addEventListener('input', calc));
   }
@@ -370,6 +415,7 @@ function route() {
   bindBuilder();
   bindVisit();
   bindCheckout();
+  bindPrep();
   bindHero();
   motion();
   bindHead();

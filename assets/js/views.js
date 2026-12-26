@@ -96,6 +96,37 @@ function sampleCta(p) {
   </div>`;
 }
 
+function materialsBlock(p) {
+  const c = brand.craft;
+  if (!c || !c.rows || !c.rows.length) return '';
+  const mine = name => (p.materials || []).some(m => m.includes(name) || name.includes(m));
+  return `<div class="mat-cmp">
+    <div class="mc-head">
+      <span class="eyebrow">${esc(brand.ui.materials || 'الخامات')} — مقارنة</span>
+      <b>قارن الخامات جنب بعض قبل ما تختار</b>
+      <span class="dim">العمر والتنضيف والأنسب لكل خامة — من غير ما تسأل حد.</span>
+    </div>
+    <div class="mc-scroll"><table>
+      <colgroup><col class="c1"><col class="c2"><col class="c3"><col class="c4"><col class="c5"></colgroup>
+      <thead><tr><th>الخامة</th><th>فين بتستخدم</th><th>العمر</th><th>التنضيف</th><th>الأنسب لـ</th></tr></thead>
+      <tbody>${c.rows.map(r => `<tr class="${mine(r.name) ? 'on' : ''}">
+        <th>${esc(r.name)}${mine(r.name) ? '<i>في القطعة دي</i>' : ''}</th>
+        <td data-l="فين بتستخدم">${esc(r.where)}</td><td data-l="العمر">${esc(r.life)}</td>
+        <td data-l="التنضيف">${esc(r.clean || '—')}</td><td data-l="الأنسب لـ">${esc(r.best || '—')}</td></tr>`).join('')}</tbody>
+    </table></div>
+  </div>`;
+}
+
+function prepBlock() {
+  const q = brand.measurePrep;
+  if (!q) return '';
+  return `<div class="prep" data-prep>
+    <div class="prep-head"><span class="eyebrow">${esc(q.kicker)}</span><b>${esc(q.title)}</b></div>
+    <div class="prep-list">${q.items.map((t, i) => `<label><input type="checkbox" data-prep-i="${i}"><span class="pn">${ar(i + 1)}</span><span>${esc(t)}</span></label>`).join('')}</div>
+    <div class="prep-foot"><a class="btn btn-ghost" href="${waLink(q.cta)}" target="_blank" rel="noopener">${esc(q.cta)}</a><span class="dim">${esc(q.note)}</span></div>
+  </div>`;
+}
+
 export function card(p) {
   return `<a class="card" href="#/p/${p.slug}" data-card="${p.id}">
     <div class="card-media">
@@ -451,11 +482,13 @@ export function viewProduct(slug) {
           <label>عمق الأوضة<input type="number" inputmode="numeric" data-fd placeholder="320" min="100" max="900"></label>
         </div>
         <div class="fit-out" data-fitout>لسه مفيش مقاس — اكتب العرض والعمق.</div>
+        <div class="fit-plan" data-fitplan hidden></div>
       </div>
       <div class="stack">
         <span style="font-size:.8rem;color:rgba(12,11,10,.55)">${esc(U.finishes)}</span>
         <div class="swatches" data-swatches>${p.finishes.map((f, i) => `<button class="swatch ${i === 0 ? 'on' : ''}" data-finish="${esc(f)}">${esc(f)}</button>`).join('')}</div>
       </div>
+      ${materialsBlock(p)}
       ${warrantyStrip()}
       ${deliveryBlock()}
       ${sampleCta(p)}
@@ -596,6 +629,7 @@ export function viewMeasure() {
       </div>
       <div class="steps">${steps.map(([n, t]) => `<div class="step"><span>${n}</span><p>${esc(t)}</p></div>`).join('')}</div>
       ${measureHTML()}
+      ${prepBlock()}
       <div class="close-band">
         <div>
           <span class="eyebrow">${esc(brand.delivery?.kicker || '')}</span>
