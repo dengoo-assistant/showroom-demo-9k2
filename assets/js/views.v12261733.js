@@ -1,7 +1,7 @@
-import { brand } from './brand/index.js';
-import { esc, money, icons, waLink } from './ui.js';
-import * as cart from './store.js';
-import { measureHTML } from './measure.js';
+import { brand } from './brand/index.v12261733.js';
+import { esc, money, icons, waLink, pieceCount } from './ui.v12261733.js';
+import * as cart from './store.v12261733.js';
+import { measureHTML } from './measure.v12261733.js';
 
 const U = brand.ui;
 const byRoom = id => brand.products.filter(p => p.room === id);
@@ -396,7 +396,7 @@ export function viewRoom(id) {
           <a class="btn btn-dark" style="justify-self:start" href="#/measure">${icons.ruler} ${esc(U.customCta)}</a>
         </div>` : `
         <div class="row" style="justify-content:space-between;margin-bottom:1.2rem">
-          <h2 class="h-md">${ar(items.length)} ${esc(U.pieces)}</h2>
+          <h2 class="h-md">${pieceCount(items.length, U)}</h2>
         </div>
         ${roomBuilder(room, items)}
         <div class="cards">${items.map(card).join('')}</div>`}
@@ -431,7 +431,7 @@ function bundleBar(room, items) {
     <div class="bundle-txt">
       <span class="eyebrow">${esc(U.bundleTitle)}</span>
       <b>${money(net)}</b> <s>${money(total)}</s>
-      <span class="dim">${esc(U.bundleSave)} ${money(save)} — ${ar(priced.length)} ${esc(U.pieces)} مع بعض</span>
+      <span class="dim">${esc(U.bundleSave)} ${money(save)} — ${pieceCount(priced.length, U)} مع بعض</span>
     </div>
     <button class="btn btn-gold" data-bundle="${room.id}">${esc(U.bundleCta)}</button>
   </div>`;

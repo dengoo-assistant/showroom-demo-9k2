@@ -66,6 +66,7 @@ export default {
     previewRoom: 'عرض الأوضة (سم)',
     previewPriv: 'الصورة بتفضل على جهازك.',
     previewSave: 'نزّل الصورة',
+    piecesForms: { one: 'قطعة', two: 'قطعتين', few: 'قطع', many: 'قطعة' },
     previewAdd: 'ضيف قطعة',
     previewRotate: 'لفّ القطعة',
     previewRemove: 'شيل القطعة',

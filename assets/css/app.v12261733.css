@@ -891,6 +891,18 @@ body.has-pick{padding-top:0}
 .pv-link{background:none;border:0;padding:0;font:inherit;font-size:.74rem;color:rgba(12,11,10,.62);text-decoration:underline;
   text-underline-offset:3px;cursor:pointer}
 .pv-hint.warn{color:#FFD9C8;background:linear-gradient(0deg,rgba(120,36,16,.92),rgba(120,36,16,0))}
+@media(min-width:700px) and (max-height:830px){
+  .pv-in{gap:.55rem;padding:1rem 1.2rem}
+    .pv-stage{max-height:29svh}
+  .pv-list{max-height:3.6rem}
+  .pv-rail-sc{gap:.35rem}
+  .pv-chip{width:4rem}
+}
+@media(min-width:700px){
+  .pv-in{width:min(780px,100%)}
+  .pv-stage{aspect-ratio:16/9;max-height:44svh}
+  .pv-list{max-height:6.2rem;overflow:auto}
+}
 body.pv-open{overflow:hidden}
 @media(max-width:520px){.pv-in{max-height:96svh}.pv-room{margin-inline-start:0}.pv-foot .btn{flex:1;justify-content:center}
   .pv-sum{flex:1 1 100%;grid-auto-flow:column;justify-content:space-between;align-items:baseline;display:flex}}

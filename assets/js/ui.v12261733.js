@@ -1,4 +1,4 @@
-import { brand } from './brand/index.js';
+import { brand } from './brand/index.v12261733.js';
 
 export const $ = (s, r = document) => r.querySelector(s);
 export const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -8,6 +8,15 @@ export const esc = (s = '') => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;
 export function money(v) {
   if (v === null || v === undefined || v === '') return '—';
   return `${Number(v).toLocaleString('ar-EG')} ${brand.currency.label}`;
+}
+
+export const arNum = n => String(n).replace(/[0-9]/g, d => '٠١٢٣٤٥٦٧٨٩'[d]);
+
+/* Arabic counts the piece forms the way a person would say them: قطعة / قطعتين / قطع */
+export function pieceCount(n, U = brand.ui) {
+  const f = U.piecesForms || {};
+  const word = n === 1 ? (f.one || U.pieces) : n === 2 ? (f.two || U.pieces) : n <= 10 ? (f.few || U.pieces) : (f.many || U.pieces);
+  return `${arNum(n)} ${word || ''}`.trim();
 }
 
 export function waLink(text = '') {

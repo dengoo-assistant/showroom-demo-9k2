@@ -1,6 +1,6 @@
-import { brand } from './brand/index.js';
-import * as cart from './store.js';
-import { esc, money, toast } from './ui.js';
+import { brand } from './brand/index.v12261733.js';
+import * as cart from './store.v12261733.js';
+import { esc, money, toast, pieceCount } from './ui.v12261733.js';
 
 const P = () => brand.ui;
 const T = () => brand.theme;
@@ -288,7 +288,7 @@ export function bindPreview() {
         productId: it.p.id, name: it.p.name, image: it.p.images[0], price: it.p.price,
         finish: it.p.finishes?.[0], room: brand.rooms.find(r => r.id === it.p.room)?.title
       }));
-      toast(`${P().added} — ${items.length} ${P().pieces}`);
+      toast(`${P().added} — ${pieceCount(items.length)}`);
       close();
       return;
     }

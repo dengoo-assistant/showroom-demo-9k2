@@ -1,9 +1,9 @@
-import { brand } from './brand/index.js';
-import { $, $$, esc, icons, toast, sheet, closeSheet, money, waLink } from './ui.js';
-import * as cart from './store.js';
-import { bindMeasure } from './measure.js';
-import { bindPreview, openPreview } from './preview.js';
-import { viewHome, viewRooms, viewRoom, viewProduct, viewCart, viewCheckout, viewAbout, viewMeasure, viewVisit } from './views.js';
+import { brand } from './brand/index.v12261733.js';
+import {  $, $$, esc, icons, toast, sheet, closeSheet, money, waLink, pieceCount } from './ui.v12261733.js';
+import * as cart from './store.v12261733.js';
+import { bindMeasure } from './measure.v12261733.js';
+import { bindPreview, openPreview } from './preview.v12261733.js';
+import { viewHome, viewRooms, viewRoom, viewProduct, viewCart, viewCheckout, viewAbout, viewMeasure, viewVisit } from './views.v12261733.js';
 
 /* ---------- theme ---------- */
 function applyTheme() {
@@ -459,7 +459,7 @@ document.addEventListener('click', e => {
         room: brand.rooms.find(r => r.id === p.room)?.title, qty: 1 });
     });
     if (picked.length) {
-      toast(`${brand.ui.added} — ${picked.length} ${brand.ui.pieces}`);
+      toast(`${brand.ui.added} — ${pieceCount(picked.length)}`);
       flyToCart(badd);
       paintCart();
     }
