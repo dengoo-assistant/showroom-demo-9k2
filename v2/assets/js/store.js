@@ -1,5 +1,5 @@
-import { brand } from './brand/index.v12262008.js';
-import { money } from './ui.v12262008.js';
+import { brand } from './brand/index.v12262012.js';
+import { money } from './ui.v12262012.js';
 
 const KEY = `cart:${brand.id}:v2`;
 
