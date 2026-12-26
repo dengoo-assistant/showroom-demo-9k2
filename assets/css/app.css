@@ -705,3 +705,10 @@ body.has-pick{padding-top:0}
 }
 .hero-badge{background:rgba(9,8,7,.42);backdrop-filter:blur(8px);border:1px solid rgba(247,242,233,.14);
   padding:.42rem .85rem;border-radius:999px;color:rgba(247,242,233,.92)}
+@media(min-width:901px) and (max-height:820px){
+  .hero{min-height:86svh}
+  .hero-title{font-size:clamp(2rem,3.8vw,3.4rem)}
+  .hero-in{padding-block:clamp(1.6rem,4vw,3rem) .6rem}
+  .hero-copy{gap:.8rem}
+  .hero-stats{padding-top:.7rem}
+}
