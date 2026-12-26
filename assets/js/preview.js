@@ -102,6 +102,7 @@ function draw() {
 export function openPreview(p) {
   prod = p; pos = { x: .5, y: .6 };
   const el = ensure();
+  bindPreview();          // listeners live on the sheet, which is created on first open
   el.hidden = false;
   document.body.classList.add('pv-open');
   if (!roomImg) setRoom(brand.about.gallery[0]);
