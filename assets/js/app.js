@@ -401,6 +401,8 @@ async function inlineLogos() {
     els.forEach(el => {
       const wrap = document.createElement('span');
       wrap.className = 'logo-svg';
+      const r = el.getBoundingClientRect();
+      if (r.width) { wrap.style.width = r.width + 'px'; wrap.style.height = r.height + 'px'; }
       wrap.innerHTML = txt.replace('<svg', '<svg style="width:100%;height:100%"');
       el.replaceWith(wrap);
     });
@@ -432,11 +434,17 @@ function runIntro() {
   inlineLogos();
   document.body.classList.add('locked');
   const dur = seen ? 520 : 1750;
+  // ?introhold=1 — بيسيب شاشة الإنترو مفتوحة (للفحص بالسكرين بس)
+  const hold = new URLSearchParams(location.search).has('introhold');
   const finish = () => {
-    el.classList.add('done');
     document.body.classList.remove('locked');
     document.body.classList.add('ready');
-    setTimeout(() => el.remove(), 1300);
+    if (hold) return;
+    // الهيرو يبدأ يطلع تحت الإنترو، وبعد ٢٦٠ مللي الشاشة تتشال — عشان مايتكشفش صفحة فاضية
+    setTimeout(() => {
+      el.classList.add('done');
+      setTimeout(() => el.remove(), 1300);
+    }, 260);
   };
   setTimeout(finish, dur);
   sessionStorage.setItem('intro-seen', '1');
