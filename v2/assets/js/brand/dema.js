@@ -2,7 +2,7 @@
 //  BRAND FILE — ديما فرنتشر (Dema Furniture)
 //  كل حاجة عن البراند هنا: الاسم، اللوجو، الألوان، الخطوط،
 //  الصور، النصوص، الأرقام، العملة، الأوض، المنتجات.
-//  لتغيير البراند: عدّل ملف brand/index.v12261854.js (سطر واحد).
+//  لتغيير البراند: عدّل ملف brand/index.v12261959.js (سطر واحد).
 // ============================================================
 export default {
   id: 'dema',
@@ -74,6 +74,15 @@ export default {
     piecesForms: { one: 'قطعة', two: 'قطعتين', few: 'قطع', many: 'قطعة' },
     removed: 'اتشال من السلة',
     undo: 'رجّعه',
+    instKicker: 'تقسيط بدون فوايد',
+    instTitle: 'قسّط أوضتك بالسحب',
+    instLead: 'اسحب لتختار عدد الشهور، وشوف القسط الشهري على طول.',
+    instPer: 'في الشهر',
+    instTotal: 'إجمالي القطعة',
+    instMonths: 'شهر',
+    rrKicker: 'من أوض ناس حقيقية',
+    rrTitle: 'القطعة دي في أوض ناس حقيقية',
+    rrLead: 'صور من تنفيذنا في بيوت العملاء وفي المعرض — من غير رتوش.',
     betaTag: 'v2',
     buildKicker: 'قطعة قطعة',
     buildTitle: 'شوف الأوضة وهي بتتبنى',
@@ -191,6 +200,12 @@ export default {
     { id: 'kitchens', title: 'مطابخ', sub: 'بالمقاس فقط', image: 'assets/img/plan-kitchen.svg', line: 'المطبخ بيتصمم على مساحة المطبخ.', customOnly: true }
   ],
 
+  realRooms: [
+    { img: 'img/clients.webp', t: 'أوضة عميل — دمياط', d: 'ركنة «ألماز» + كونسول «أورا»' },
+    { img: 'img/master-bedroom.webp', t: 'غرفة نوم — المنصورة', d: 'غرفة «إليجنت» بالتشطيب البيج' },
+    { img: 'img/showroom-wall.webp', t: 'المعرض — طريق رأس أبو هندية', d: 'الدولاب «شفيرون» على الطبيعة' },
+    { img: 'img/cabinet-crystal.webp', t: 'فاترينة «كريستال»', d: 'تنفيذ في بيوت العملاء' }
+  ],
   buildRoom: {
     room: 'living',
     spots: [{x:30,y:60},{x:74,y:33},{x:52,y:80}]

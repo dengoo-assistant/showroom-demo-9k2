@@ -69,6 +69,15 @@ export default {
     piecesForms: { one: 'قطعة', two: 'قطعتين', few: 'قطع', many: 'قطعة' },
     removed: 'اتشال من السلة',
     undo: 'رجّعه',
+    instKicker: 'تقسيط بدون فوايد',
+    instTitle: 'قسّط أوضتك بالسحب',
+    instLead: 'اسحب لتختار عدد الشهور، وشوف القسط الشهري على طول.',
+    instPer: 'في الشهر',
+    instTotal: 'إجمالي القطعة',
+    instMonths: 'شهر',
+    rrKicker: 'من أوض ناس حقيقية',
+    rrTitle: 'القطعة دي في أوض ناس حقيقية',
+    rrLead: 'صور من تنفيذنا في بيوت العملاء وفي المعرض — من غير رتوش.',
     betaTag: 'v2',
     buildKicker: 'قطعة قطعة',
     buildTitle: 'شوف الأوضة بتتكمل',
@@ -169,6 +178,12 @@ export default {
     { id: 'kitchens', title: 'مطابخ', sub: 'بالمقاس فقط', image: 'assets/img/plan-kitchen.svg', line: 'على مساحة المكان.', customOnly: true }
   ],
 
+  realRooms: [
+    { img: 'img/clients.webp', t: 'أوضة عميل — الإسكندرية', d: 'ركنة «ألماز» + كونسول «أورا»' },
+    { img: 'img/master-bedroom.webp', t: 'غرفة نوم — القاهرة', d: 'غرفة «إليجنت» بالتشطيب البيج' },
+    { img: 'img/showroom-wall.webp', t: 'المعرض — شارع الجيش', d: 'الدولاب «شفيرون» على الطبيعة' },
+    { img: 'img/cabinet-crystal.webp', t: 'فاترينة «كريستال»', d: 'تنفيذ في بيوت العملاء' }
+  ],
   buildRoom: {
     room: 'living',
     spots: [{x:30,y:60},{x:74,y:33},{x:52,y:80}]
