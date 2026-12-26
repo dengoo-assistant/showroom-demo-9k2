@@ -418,6 +418,7 @@ function route() {
   bindProduct();
   bindBuilder();
   bindVisit();
+  if (window.__chromeMetrics) requestAnimationFrame(window.__chromeMetrics);
   bindCheckout();
   bindPrep();
   bindPreview();
@@ -696,4 +697,24 @@ inlineLogos();
 runIntro();
 const noticeEl = $('.notice');
 if (noticeEl) document.documentElement.style.setProperty('--notice-h', noticeEl.offsetHeight + 'px');
+
+/* floating chrome: publish the real bottom-nav and buy-bar heights so nothing hides behind the nav
+   (fonts, browser zoom and the iOS safe area all change these) */
+function chromeMetrics() {
+  const nav = $('.bottom-nav');
+  const navH = nav && getComputedStyle(nav).display !== 'none' ? nav.getBoundingClientRect().height : 0;
+  const bar = $('.buy-bar');
+  const barH = bar ? bar.getBoundingClientRect().height : 0;
+  const st = document.documentElement.style;
+  st.setProperty('--nav-h', navH + 'px');
+  st.setProperty('--buy-h', barH + 'px');
+  document.body.classList.toggle('has-buybar', !!bar && barH > 0);
+  return { navH, barH };
+}
+window.__chromeMetrics = chromeMetrics;
+chromeMetrics();
+addEventListener('resize', () => { clearTimeout(window.__cmT); window.__cmT = setTimeout(chromeMetrics, 120); });
+addEventListener('orientationchange', () => setTimeout(chromeMetrics, 260));
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(chromeMetrics);
+
 route();
