@@ -474,3 +474,11 @@ body:not(.ready) .hero-title{animation:none}
 .bundle-txt .dim{font-size:.75rem;opacity:.6}
 @media (max-width:860px){.visit-wrap{grid-template-columns:1fr}}
 @media (max-width:520px){.vf-row{grid-template-columns:1fr}}
+
+/* ===== شريط دعوة الزيارة ===== */
+.visit-band{display:flex;gap:1.2rem;align-items:center;justify-content:space-between;flex-wrap:wrap;
+  background:linear-gradient(120deg,rgba(201,164,76,.16),rgba(201,164,76,.05));border:1px solid rgba(201,164,76,.45);
+  border-radius:var(--radius);padding:clamp(1.1rem,2.6vw,1.9rem)}
+.vb-txt{display:grid;gap:.35rem;max-width:46ch}
+.vb-txt b{font-family:var(--font-d);font-size:clamp(1.15rem,2.4vw,1.6rem)}
+.vb-txt p{font-size:.85rem;color:rgba(12,11,10,.6)}

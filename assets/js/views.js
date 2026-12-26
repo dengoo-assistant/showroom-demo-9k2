@@ -58,6 +58,19 @@ function marquee() {
   return `<div class="marquee"><div class="track">${run}${run}</div></div>`;
 }
 
+function visitBand() {
+  return `<section class="section" style="padding-top:0;padding-bottom:0"><div class="shell">
+    <div class="visit-band reveal">
+      <div class="vb-txt">
+        <span class="eyebrow">${esc(U.nav.about)}</span>
+        <b>${esc(U.visitTitle)}</b>
+        <p>${esc(brand.visit.note)}</p>
+      </div>
+      <a class="btn btn-gold" href="#/visit">${esc(U.visitCta)} ${icons.arrow}</a>
+    </div>
+  </div></section>`;
+}
+
 function roomsSection() {
   return `<section class="section" id="rooms">
     <div class="shell">
@@ -121,7 +134,7 @@ function showroomCta() {
           <p style="opacity:.7;font-size:.9rem">${esc(brand.contact.hours)}</p>
           <div class="row" style="margin-top:.4rem">
             <a class="btn btn-gold" href="${waLink(`مرحبًا ${brand.name.ar}، عايز أستفسر عن أثاث.`)}" target="_blank" rel="noopener">${esc(U.whatsappOrder)}</a>
-            <a class="btn" style="border-color:rgba(247,242,233,.3);color:var(--onDark)" href="${brand.contact.mapUrl}" target="_blank" rel="noopener">${esc(brand.contact.address.split('—')[0])}</a>
+            <a class="btn" style="border-color:rgba(247,242,233,.3);color:var(--onDark)" href="#/visit">${esc(U.visitCta)}</a>
           </div>
           <div class="row" style="gap:1.4rem;margin-top:.6rem;font-size:.85rem;opacity:.75">
             <span dir="ltr">${esc(brand.contact.phone)}</span>
@@ -140,6 +153,7 @@ export function viewHome() {
   const best = brand.products.filter(p => p.badge).concat(brand.products).slice(0, 4);
   return `${hero()}${marquee()}
     ${roomsSection()}
+    ${visitBand()}
     <section class="section" id="measure-sec" style="padding-top:clamp(2rem,4vw,3.4rem)"><div class="shell">${measureHTML()}</div></section>
     <section class="section" style="padding-top:0">
       <div class="shell">
