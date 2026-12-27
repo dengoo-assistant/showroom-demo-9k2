@@ -1,4 +1,4 @@
-import { brand } from './brand/index.v12262020.js';
+import { brand } from './brand/index.v12271249.js';
 
 export const $ = (s, r = document) => r.querySelector(s);
 export const $$ = (s, r = document) => [...r.querySelectorAll(s)];

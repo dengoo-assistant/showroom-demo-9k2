@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow,noarchive,nosnippet">
+<title>إتمام الطلب — ديما فرنتشر</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Noto+Kufi+Arabic:wght@400;500;600;700;800&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&display=swap">
+<link rel="stylesheet" href="../assets/a/a.v12271249.css">
+</head>
+<body>
+<div id="curtain"><span>DEMA</span></div>
+
+<header class="top">
+  <a class="wm" href="index.html"><span data-name></span> <i>· أثاث</i></a>
+  <nav>
+    <a href="index.html#rooms">الأوض</a>
+    <a href="index.html#pieces">القطع</a>
+    <a href="index.html#measure">بالمقاس</a>
+    <a href="visit.html">زيارة المعرض</a>
+  </nav>
+  <div class="tools">
+    <span class="dtag">Direction A · Editorial</span>
+    <button class="iconbtn" data-cart-open aria-label="السلة">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 7h12l-1 13H7L6 7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>
+      <span class="badge">0</span>
+    </button>
+  </div>
+</header>
+
+<main class="sec" style="border-top:0">
+  <div class="sec-head">
+    <div>
+      <span class="kick">الطلب</span>
+      <h2>إتمام الطلب</h2>
+      <p>مفيش دفع أونلاين. بتأكد الطلب هنا، وبيوصلنا على واتساب بالمقاسات والتفاصيل، وبنكلمك لتأكيد المقاس والموعد قبل أي تنفيذ.</p>
+    </div>
+    <div class="side"><a class="lnk" href="index.html#pieces">كمل تصفح</a></div>
+  </div>
+
+  <div class="checkout" data-checkout>
+    <div>
+      <form class="form" data-form novalidate>
+        <div class="grid2">
+          <div class="field"><label for="n">الاسم</label><input id="n" name="name" autocomplete="name" required placeholder="اسمك الكامل"></div>
+          <div class="field"><label for="ph">الموبايل (واتساب)</label><input id="ph" name="phone" type="tel" inputmode="tel" autocomplete="tel" required placeholder="01xxxxxxxxx" dir="ltr"></div>
+        </div>
+        <div class="grid2">
+          <div class="field"><label for="g">المحافظة</label><select id="g" name="gov" required data-gov></select></div>
+          <div class="field"><label for="c">المدينة / الحي</label><input id="c" name="city" required placeholder="مثال: دمياط الجديدة"></div>
+        </div>
+        <div class="field"><label for="a">العنوان بالتفصيل</label><textarea id="a" name="addr" required placeholder="الشارع، رقم العمارة، الدور، علامة مميزة"></textarea></div>
+        <div class="grid2">
+          <div class="field"><label for="d">ميعاد التسليم المناسب</label><input id="d" name="when" placeholder="مثال: بعد العيد / أول الشهر الجاي"></div>
+          <div class="field"><label for="w">محتاج قياس في البيت؟</label>
+            <select id="w" name="measure"><option value="أيوه — عايز قياس قبل التنفيذ">أيوه، عايز قياس قبل التنفيذ</option><option value="لأ — المقاسات جاهزة">لأ، المقاسات جاهزة</option></select>
+          </div>
+        </div>
+        <div class="field"><label for="note">ملاحظات (تشطيب، لون، أي تفاصيل)</label><textarea id="note" name="note" placeholder="اكتب أي حاجة تحب توضحها"></textarea></div>
+        <p class="hint mut" data-err style="font-size:.78rem;color:#B4482F;display:none"></p>
+        <button class="btn wide" type="submit" data-submit>إرسال الطلب على واتساب</button>
+        <p class="hint mut" style="font-size:.72rem;margin:0">بالضغط على الزر بيفتح واتساب برسالة فيها طلبك كامل — تقدر تراجعها قبل ما تبعتها.</p>
+      </form>
+
+      <div class="done" data-done>
+        <div class="tick"><svg viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg></div>
+        <h2>وصل طلبك</h2>
+        <p class="mut" style="font-size:.86rem;max-width:36ch;margin:.6rem auto 1.2rem">هنتواصل معاك على نفس الرقم لتأكيد المقاسات والموعد. لو واتساب مفتحش، ابعتلنا على <a data-tel dir="ltr" style="color:inherit"></a>.</p>
+        <div style="display:flex;gap:.6rem;justify-content:center;flex-wrap:wrap">
+          <a class="btn" data-wa-order target="_blank" rel="noopener">افتح الرسالة تاني</a>
+          <a class="btn ghost" href="index.html">كمل تصفح</a>
+        </div>
+      </div>
+    </div>
+
+    <aside>
+      <div class="ordercard">
+        <h3 style="margin-bottom:.6rem">ملخص الطلب</h3>
+        <div data-summary></div>
+        <div class="sum" style="margin-top:.8rem"><span>التوصيل والتركيب</span><span data-fee></span></div>
+        <div class="sum total" style="margin-top:.5rem;padding-top:.6rem;border-top:1px solid var(--line)"><span>الإجمالي</span><span data-total></span></div>
+        <div class="inst" data-inst></div>
+      </div>
+      <div class="panel" style="margin-top:1.2rem">
+        <h3>قبل ما تبعت</h3>
+        <ul>
+          <li>المقاس النهائي بيتأكد على الأرض أو بالقياس في البيت.</li>
+          <li>مدة التنفيذ بتبدأ من يوم تأكيد التشطيب والمقاس.</li>
+          <li>التركيب جوه دمياط مجاني، والمحافظات حسب الجدول.</li>
+        </ul>
+      </div>
+    </aside>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="foot-in">
+    <div class="brandcol">
+      <a class="wm" href="index.html"><span data-name></span></a>
+      <p data-desc></p>
+    </div>
+    <div>
+      <h4>المعرض</h4>
+      <ul>
+        <li><a href="index.html#rooms">الأوض</a></li>
+        <li><a href="index.html#pieces">القطع والأسعار</a></li>
+        <li><a href="visit.html">زيارة المعرض</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>التواصل</h4>
+      <ul>
+        <li><a data-wa target="_blank" rel="noopener">واتساب</a></li>
+        <li><a data-tel>اتصال</a></li>
+        <li><a data-map target="_blank" rel="noopener">الموقع على الخريطة</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>المكان</h4>
+      <ul>
+        <li><span class="mut" style="font-size:.82rem" data-addr></span></li>
+        <li><span class="mut" style="font-size:.82rem" data-hours></span></li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot-bot"><span data-disclaimer></span><span>دمياط — مصر</span></div>
+</footer>
+
+<div class="scrim" data-scrim></div>
+<aside class="drawer" data-drawer aria-label="السلة">
+  <div class="dr-head"><b>السلة (<span data-cart-count>0</span>)</b>
+    <button class="iconbtn" data-cart-close aria-label="إغلاق"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  </div>
+  <div class="dr-body" data-cart-body></div>
+  <div class="dr-foot" data-cart-foot>
+    <div class="sum total"><span>الإجمالي</span><span data-cart-total></span></div>
+    <a class="btn wide" href="checkout.html">إتمام الطلب</a>
+    <button class="lnk" data-cart-close style="justify-self:center">كمل تصفح</button>
+  </div>
+</aside>
+
+<script type="module">
+import { brand, $, $$, money, initChrome, playIntro, cart, waLink, toast } from '../assets/a/a.v12271249.js';
+initChrome();
+
+const govs = brand.delivery.governorates;
+$('[data-gov]').innerHTML = `<option value="">اختار المحافظة</option>` + govs.map(g => `<option value="${g.name}">${g.name}</option>`).join('');
+
+let fee = 0;
+function summary() {
+  const items = cart.read();
+  const sub = items.reduce((n, i) => n + i.price * i.qty, 0);
+  $('[data-summary]').innerHTML = items.length ? items.map(i => `
+    <div class="line"><img src="../${i.img}" alt="${i.name}">
+      <div class="t"><b>${i.name}</b><span>${i.qty} × ${money(i.price)}</span></div>
+      <div class="p">${money(i.price * i.qty)}</div></div>`).join('')
+    : `<p class="mut" style="font-size:.85rem">السلة فاضية — <a href="index.html#pieces" style="color:inherit">اختار قطعة الأول</a>.</p>`;
+  const total = sub + fee;
+  $('[data-fee]').textContent = fee ? money(fee) : 'مجاني';
+  $('[data-total]').textContent = money(total);
+  const perMonth = Math.round(total / brand.installments.months / 10) * 10;
+  $('[data-inst]').innerHTML = items.length ? `${brand.installments.label} <b>${money(perMonth)}</b> ${brand.installments.per} — ${brand.installments.note}` : '';
+  $('[data-submit]').disabled = !items.length;
+  return { items, sub, total };
+}
+summary();
+
+$('[data-gov]').addEventListener('change', e => {
+  const g = govs.find(x => x.name === e.target.value);
+  fee = g ? g.fee : 0;
+  summary();
+});
+
+function orderText(d, s) {
+  const lines = [
+    `${brand.name.ar} — طلب جديد من الموقع`,
+    '',
+    ...s.items.map(i => `• ${i.name} × ${i.qty} — ${money(i.price * i.qty)}`),
+    '',
+    `التوصيل: ${fee ? money(fee) : 'مجاني'} (${d.gov})`,
+    `الإجمالي: ${money(s.total)}`,
+    '',
+    `الاسم: ${d.name}`,
+    `الموبايل: ${d.phone}`,
+    `المحافظة: ${d.gov}`,
+    `المدينة: ${d.city}`,
+    `العنوان: ${d.addr}`,
+    d.when ? `ميعاد التسليم: ${d.when}` : '',
+    `قياس في البيت: ${d.measure}`,
+    d.note ? `ملاحظات: ${d.note}` : ''
+  ].filter(Boolean);
+  return lines.join('\n');
+}
+
+$('[data-form]').addEventListener('submit', e => {
+  e.preventDefault();
+  const f = e.target;
+  const d = Object.fromEntries(new FormData(f).entries());
+  const err = $('[data-err]');
+  const phoneOk = /^01[0-9]{9}$/.test((d.phone || '').replace(/\s/g, ''));
+  if (!d.name?.trim() || !d.gov || !d.city?.trim() || !d.addr?.trim() || !phoneOk) {
+    err.textContent = !phoneOk ? 'اكتب رقم موبايل مصري صحيح (11 رقم يبدأ بـ01).' : 'كمّل الاسم والموبايل والمحافظة والعنوان.';
+    err.style.display = 'block';
+    f.querySelector('input:invalid,select:invalid,textarea:invalid')?.focus();
+    return;
+  }
+  err.style.display = 'none';
+  const s = summary();
+  const url = waLink(orderText(d, s));
+  const recap = $('[data-summary]').innerHTML;
+  const shownTotal = money(s.total);
+  $('[data-wa-order]').href = url;
+  window.open(url, '_blank', 'noopener');
+  cart.clear();
+  // الطلب اللي اتبعت يفضل معروض في الملخص — السلة بتفضى بعد كده
+  $('[data-summary]').innerHTML = recap;
+  $('[data-fee]').textContent = fee ? money(fee) : 'مجاني';
+  $('[data-total]').textContent = shownTotal;
+  $('[data-form]').style.display = 'none';
+  $('[data-done]').classList.add('on');
+  $('[data-done]').scrollIntoView({ behavior: 'smooth', block: 'center' });
+});
+
+playIntro();
+</script>
+</body>
+</html>

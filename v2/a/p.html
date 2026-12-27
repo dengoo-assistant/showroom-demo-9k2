@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow,noarchive,nosnippet">
+<title>القطعة — ديما فرنتشر</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Noto+Kufi+Arabic:wght@400;500;600;700;800&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&display=swap">
+<link rel="stylesheet" href="../assets/a/a.v12271249.css">
+</head>
+<body>
+<div id="curtain"><span>DEMA</span></div>
+
+<header class="top">
+  <a class="wm" href="index.html"><span data-name></span> <i>· أثاث</i></a>
+  <nav>
+    <a href="index.html#rooms">الأوض</a>
+    <a href="index.html#pieces">القطع</a>
+    <a href="index.html#measure">بالمقاس</a>
+    <a href="visit.html">زيارة المعرض</a>
+  </nav>
+  <div class="tools">
+    <span class="dtag">Direction A · Editorial</span>
+    <button class="iconbtn" data-cart-open aria-label="السلة">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 7h12l-1 13H7L6 7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>
+      <span class="badge">0</span>
+    </button>
+  </div>
+</header>
+
+<div class="wrap"><div class="crumbs" data-crumbs></div></div>
+<main class="pdp" data-pdp>
+  <div class="gal" data-gal></div>
+  <div class="pdp-info" data-info></div>
+</main>
+
+<section class="sec" data-related-sec>
+  <div class="sec-head">
+    <div><span class="kick">قطع تانية</span><h2>من نفس الأوضة</h2></div>
+    <div class="side"><a class="lnk" href="index.html#pieces">كل القطع</a></div>
+  </div>
+  <div class="p-grid" data-related></div>
+</section>
+
+<footer class="foot">
+  <div class="foot-in">
+    <div class="brandcol">
+      <a class="wm" href="index.html"><span data-name></span></a>
+      <p data-desc></p>
+    </div>
+    <div>
+      <h4>المعرض</h4>
+      <ul>
+        <li><a href="index.html#rooms">الأوض</a></li>
+        <li><a href="index.html#pieces">القطع والأسعار</a></li>
+        <li><a href="index.html#measure">بالمقاس</a></li>
+        <li><a href="visit.html">زيارة المعرض</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>التواصل</h4>
+      <ul>
+        <li><a data-wa target="_blank" rel="noopener">واتساب</a></li>
+        <li><a data-tel>اتصال</a></li>
+        <li><a data-ig target="_blank" rel="noopener" dir="ltr"></a></li>
+        <li><a data-map target="_blank" rel="noopener">الموقع على الخريطة</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>المكان</h4>
+      <ul>
+        <li><span class="mut" style="font-size:.82rem" data-addr></span></li>
+        <li><span class="mut" style="font-size:.82rem" data-hours></span></li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot-bot"><span data-disclaimer></span><span>دمياط — مصر</span></div>
+</footer>
+
+<div class="scrim" data-scrim></div>
+<aside class="drawer" data-drawer aria-label="السلة">
+  <div class="dr-head"><b>السلة (<span data-cart-count>0</span>)</b>
+    <button class="iconbtn" data-cart-close aria-label="إغلاق"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  </div>
+  <div class="dr-body" data-cart-body></div>
+  <div class="dr-foot" data-cart-foot>
+    <div class="sum total"><span>الإجمالي</span><span data-cart-total></span></div>
+    <a class="btn wide" href="checkout.html">إتمام الطلب</a>
+    <button class="lnk" data-cart-close style="justify-self:center">كمل تصفح</button>
+  </div>
+</aside>
+
+<script type="module">
+import { brand, $, $$, money, roomOf, productBySlug, initChrome, playIntro, cart, itemFromProduct, waLink, toast } from '../assets/a/a.v12271249.js';
+initChrome();
+
+const slug = new URLSearchParams(location.search).get('slug') || brand.products[0].slug;
+const p = productBySlug(slug) || brand.products[0];
+document.title = `${p.name} — ${brand.name.ar}`;
+let qty = 1;
+const perMonth = Math.round(p.price / brand.installments.months / 10) * 10;
+
+/* crumbs */
+$('[data-crumbs]').innerHTML = `<a href="index.html">الرئيسية</a><span>·</span><a href="index.html#pieces">${roomOf(p)}</a><span>·</span><span>${p.name}</span>`;
+
+/* gallery */
+$('[data-gal]').innerHTML = `
+  <figure class="main"><img src="../${p.images[0]}" alt="${p.name}" data-main></figure>
+  <div class="thumbs">${p.images.map((im, i) => `<button class="${i ? '' : 'on'}" data-th="${i}" aria-label="صورة ${i + 1}"><img src="../${im}" alt=""></button>`).join('')}</div>`;
+
+/* info */
+$('[data-info]').innerHTML = `
+  ${p.badge ? `<span class="kick">${p.badge}</span>` : `<span class="kick">${roomOf(p)}</span>`}
+  <h1>${p.name}</h1>
+  <p class="mut" style="font-size:.88rem;margin:.2rem 0 1rem">${p.summary}</p>
+  <div class="price">${money(p.price)}<small>${p.priceNote}</small></div>
+  <div class="inst">${brand.installments.label} <b>${money(perMonth)}</b> ${brand.installments.per} — ${brand.installments.note}</div>
+  <div class="buy">
+    <div class="qty"><button data-dec aria-label="أقل">−</button><span data-qty>1</span><button data-inc aria-label="أكتر">+</button></div>
+    <div class="row">
+      <button class="btn" data-add>${brand.ui.addToCart}</button>
+      <a class="btn ghost" data-ask target="_blank" rel="noopener">اسأل عن القطعة</a>
+    </div>
+    <p class="mut" style="font-size:.74rem;margin:.2rem 0 0">${brand.ui.deliveryNote} · ${brand.ui.warranty}</p>
+  </div>
+  <div class="specs">
+    <div><span>${brand.ui.width}</span><span>${p.specs.width} ${brand.ui.cm}</span></div>
+    <div><span>${brand.ui.depth}</span><span>${p.specs.depth} ${brand.ui.cm}</span></div>
+    <div><span>${brand.ui.height}</span><span>${p.specs.height} ${brand.ui.cm}</span></div>
+    <div><span>${brand.ui.leadTime || 'مدة التنفيذ'}</span><span>${brand.delivery.productionDays} يوم + الشحن</span></div>
+  </div>
+  <div class="panel">
+    <h3>${brand.ui.materials}</h3>
+    <div class="chips">${p.materials.map(m => `<span class="chip">${m}</span>`).join('')}</div>
+  </div>
+  <div class="panel">
+    <h3>${brand.ui.finishes}</h3>
+    <div class="chips" data-fin>${p.finishes.map((f, i) => `<button class="chip ${i ? '' : 'on'}" data-f="${f}">${f}</button>`).join('')}</div>
+    <p class="mut" style="font-size:.74rem;margin:.5rem 0 0">التشطيب بيتأكد في المعرض بعيّنة تلمسها.</p>
+  </div>
+  <div class="panel">
+    <h3>القطعة بتشمل</h3>
+    <ul>${p.includes.map(x => `<li>${x}</li>`).join('')}</ul>
+  </div>`;
+
+/* related */
+const rel = brand.products.filter(x => x.room === p.room && x.id !== p.id).slice(0, 4);
+if (!rel.length) $('[data-related-sec]').remove();
+else $('[data-related]').innerHTML = rel.map((x, i) => `
+  <a class="card" href="p.html?slug=${x.slug}">
+    <span class="c-n">${String(i + 1).padStart(2, '0')}</span>
+    <span class="ph"><img src="../${x.images[0]}" alt="${x.name}" loading="lazy"></span>
+    <span class="c-meta"><b>${x.name}</b><em>${money(x.price)}</em><span class="c-room">${roomOf(x)}</span></span>
+  </a>`).join('');
+
+/* behaviour */
+let finish = p.finishes[0];
+$$('[data-th]').forEach(b => b.addEventListener('click', () => {
+  $$('[data-th]').forEach(x => x.classList.remove('on'));
+  b.classList.add('on');
+  $('[data-main]').src = `../${p.images[+b.dataset.th]}`;
+}));
+$$('[data-f]').forEach(b => b.addEventListener('click', () => {
+  $$('[data-f]').forEach(x => x.classList.remove('on'));
+  b.classList.add('on'); finish = b.dataset.f;
+}));
+$('[data-inc]').addEventListener('click', () => { qty = Math.min(qty + 1, 9); $('[data-qty]').textContent = qty; });
+$('[data-dec]').addEventListener('click', () => { qty = Math.max(qty - 1, 1); $('[data-qty]').textContent = qty; });
+$('[data-add]').addEventListener('click', () => {
+  cart.add(itemFromProduct(p), qty);
+  toast(brand.ui.added);
+  setTimeout(() => document.querySelector('[data-cart-open]').click(), 350);
+});
+const askText = `${brand.name.ar} — ${p.name}\nالسعر: ${money(p.price)}\nالتشطيب: ${finish}\nمحتاج أعرف المتاح والمقاس.`;
+$('[data-ask]').href = waLink(askText);
+$('[data-ask]').addEventListener('click', e => { e.currentTarget.href = waLink(askText); });
+
+$$('.card, .sec-head').forEach((el, i) => { el.style.opacity = 0; el.style.animation = `fadeUp .7s ${i * .06}s both`; });
+playIntro();
+</script>
+</body>
+</html>

@@ -1,9 +1,9 @@
-import { brand } from './brand/index.v12262020.js';
-import { esc, money, icons, waLink, pieceCount } from './ui.v12262020.js';
-import { buildRoomHTML } from './buildroom.v12262020.js';
-import { installmentHTML, realRoomsHTML, sizeSliderHTML, compareHTML } from './v2bits.v12262020.js';
-import * as cart from './store.v12262020.js';
-import { measureHTML } from './measure.v12262020.js';
+import { brand } from './brand/index.v12271249.js';
+import { esc, money, icons, waLink, pieceCount } from './ui.v12271249.js';
+import { buildRoomHTML } from './buildroom.v12271249.js';
+import { installmentHTML, realRoomsHTML, sizeSliderHTML, compareHTML } from './v2bits.v12271249.js';
+import * as cart from './store.v12271249.js';
+import { measureHTML } from './measure.v12271249.js';
 
 const U = brand.ui;
 const byRoom = id => brand.products.filter(p => p.room === id);

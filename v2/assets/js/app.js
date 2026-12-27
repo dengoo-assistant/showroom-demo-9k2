@@ -1,11 +1,11 @@
-import { brand } from './brand/index.v12262020.js';
-import {   $, $$, esc, icons, toast, sheet, closeSheet, money, waLink, pieceCount, toastAction } from './ui.v12262020.js';
-import * as cart from './store.v12262020.js';
-import { bindMeasure } from './measure.v12262020.js';
-import { bindPreview, openPreview } from './preview.v12262020.js';
-import { bindBuildRoom } from './buildroom.v12262020.js';
-import { bindInstallment, bindSizeSlider, bindCompare } from './v2bits.v12262020.js';
-import { viewHome, viewRooms, viewRoom, viewProduct, viewCart, viewCheckout, viewAbout, viewMeasure, viewVisit } from './views.v12262020.js';
+import { brand } from './brand/index.v12271249.js';
+import {   $, $$, esc, icons, toast, sheet, closeSheet, money, waLink, pieceCount, toastAction } from './ui.v12271249.js';
+import * as cart from './store.v12271249.js';
+import { bindMeasure } from './measure.v12271249.js';
+import { bindPreview, openPreview } from './preview.v12271249.js';
+import { bindBuildRoom } from './buildroom.v12271249.js';
+import { bindInstallment, bindSizeSlider, bindCompare } from './v2bits.v12271249.js';
+import { viewHome, viewRooms, viewRoom, viewProduct, viewCart, viewCheckout, viewAbout, viewMeasure, viewVisit } from './views.v12271249.js';
 
 /* ---------- theme ---------- */
 function applyTheme() {
